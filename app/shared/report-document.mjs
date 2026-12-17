@@ -1,3 +1,4 @@
+import {needsRemediationAtCutoff} from './issue-ledger.mjs';
 const YEAR_COLOR={今年:'#197B7C',去年:'#173747',本期:'#197B7C','上一年度':'#173747'};
 const SPECIES_COLOR={苍蝇:'#197B7C',蚊子:'#173747',绿化飞虫:'#E89B35',仓储害虫:'#C83C3C',卫生性飞虫:'#3D6B8A',蟑螂:'#8A5A2A',合计:'#253746',本期合计:'#253746',其他:'#64748B',追踪问题数:'#197B7C',改善数:'#198754',复发问题数:'#C83C3C',追踪问题:'#173747'};
 const PALETTE=['#197B7C','#173747','#E89B35','#C83C3C','#198754','#3D6B8A','#8A5A2A','#64748B'];
@@ -502,7 +503,7 @@ export function buildReportDocument(model){
     const details=issues.details||[];
     const rate=rateCard(snapshot,model);
     const cleared=cutoffCleared(snapshot,model);
-    const open=cleared?details.filter(item=>!item.confirmedImproved||item.recurredInPeriod):[];
+    const open=cleared?details.filter(needsRemediationAtCutoff):[];
     const groups=new Map();
     for(const photo of photos){
       const key=photo.issueNo||photo.id;

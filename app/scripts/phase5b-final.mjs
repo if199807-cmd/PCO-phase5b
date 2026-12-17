@@ -1,4 +1,4 @@
-import {spawn} from 'node:child_process';
+import {execFileSync,spawn} from 'node:child_process';
 import {copyFileSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -75,6 +75,41 @@ async function api(base,method,path,data,cookie,extra={}){
   return {value,cookie:setCookie?setCookie.split(';')[0]:cookie};
 }
 const server=start();
+// Sample the server and only its renderer descendants, excluding the UI test browser.
+function measurePdf(){
+  const start=performance.now();
+  let node=0,browser=0,nodePss=0,chromePss=0,combined=0,missed=0,children=0;
+  if(process.platform!=='linux')return ()=>{};
+  function sample(){
+    const rows=execFileSync('ps',['-eo','pid=,ppid=,rss=,comm='],{encoding:'utf8'}).trim().split('\n').map(row=>row.trim().split(/\s+/));
+    const tree=new Set([String(server.child.pid)]);
+    let size;
+    do{
+      size=tree.size;
+      for(const [pid,parent] of rows)if(tree.has(parent))tree.add(pid);
+    }while(size!==tree.size);
+    let rss=0,a=0,b=0;
+    children=tree.size-1;
+    for(const [pid,,kb] of rows){
+      if(!tree.has(pid))continue;
+      try{
+        const kbPss=Number(readFileSync('/proc/'+pid+'/smaps_rollup','utf8').match(/^Pss:\s+(\d+)/m)[1]);
+        if(pid===String(server.child.pid))a=kbPss;
+        else b+=kbPss;
+      }catch{missed++;}
+      if(pid===String(server.child.pid))node=Math.max(node,+kb);
+      else if(tree.has(pid))rss+=Number(kb);
+    }
+    nodePss=Math.max(nodePss,a);chromePss=Math.max(chromePss,b);combined=Math.max(combined,a+b);
+    browser=Math.max(browser,rss);
+  }
+  const timer=setInterval(sample,150);
+  timer.unref();
+  return (name,bytes)=>{
+    clearInterval(timer);sample();
+    console.log('PDF',JSON.stringify({name,bytes,ms:Math.round(performance.now()-start),nodePeakKiB:node,browserTreePeakKiB:browser,nodePss,chromePss,combined,missed,children}));
+  };
+}
 try{
   await waitUp(server);
   const login=await api(server.base,'POST','login',{username:'admin',password});
@@ -297,6 +332,15 @@ try{
   await ui.locator('#customer option',{hasText:'5B测试报告客户'}).waitFor({state:'attached',timeout:15000});
   await ui.locator('#facilities option').first().waitFor({state:'attached',timeout:20000});
   await ui.waitForTimeout(500);
+  const businessMonth=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date()).slice(0,7);
+  assert.equal(await ui.inputValue('#from'),businessMonth+'-01');
+  await ui.fill('#monthValue','2028-02');
+  for(const [button,end] of [['pickYear','12-31'],['pickQuarter','03-31'],['pickMonth','02-29']]){
+    await ui.click('#'+button);
+    assert.equal(await ui.inputValue('#to'),'2028-'+end);
+    assert.equal(await ui.inputValue('#monthValue'),'2028-02');
+  }
+  console.log('网页业务月、年季月切换和闰日通过');
   await ui.locator('#template').selectOption('standard');
   await ui.locator('#author').fill('编制人');
   await ui.locator('#reviewer').fill('审核人');
@@ -304,6 +348,10 @@ try{
   await ui.locator('#pickMonth').click();
   await ui.locator('#preview').click();
   await ui.frameLocator('#reportFrame').locator('h1').waitFor({timeout:30000});
+  const previewText=await ui.frameLocator('#reportFrame').locator('body').innerText();
+  assert.match(previewText,/WT-0001/);
+  assert.doesNotMatch(previewText,/待整改问题/);
+  console.log('预览复发后改善清单通过');
   await ui.screenshot({path:join(pagesDir,'preview-standard.png')});
   async function saveDraft(shot){
     await ui.locator('#message').evaluate(node=>{node.textContent='';});
@@ -312,10 +360,18 @@ try{
     if(shot)await ui.screenshot({path:join(pagesDir,shot)});
   }
   await saveDraft();
+  await ui.fill('#from','2024-02-01');
+  await ui.locator('#history tr').filter({hasText:'2026-11-01'}).first().locator('button').click();
+  await ui.locator('#message').filter({hasText:'业务版本'}).waitFor();
+  assert.equal(await ui.inputValue('#from'),'2026-11-01');
+  assert.equal(await ui.inputValue('#to'),'2026-11-30');
+  assert.equal(await ui.inputValue('#monthValue'),'2026-11');
+  console.log('历史草稿日期恢复通过');
   await ui.locator('#template').selectOption('brief');
   await saveDraft('template-brief.png');
   await ui.locator('#template').selectOption('standard');
   await saveDraft();
+  const webMetric=measurePdf();
   await ui.locator('#omit').click();
   try{
     await ui.locator('#message').getByText('正式归档').waitFor({timeout:90000});
@@ -323,6 +379,7 @@ try{
     await ui.screenshot({path:join(pagesDir,'archive-failed.png'),fullPage:true});
     throw new Error((await ui.locator('#message').textContent())+' | '+error.message);
   }
+  webMetric('网页正式版',null);
   await ui.screenshot({path:join(pagesDir,'formal-archived.png'),fullPage:true});
   const popup=ui.waitForEvent('popup');
   const downloaded=context.waitForEvent('response',r=>r.url().includes('file'+'s/')&&r.url().includes('inline=1'));
@@ -339,6 +396,12 @@ try{
   await ui.locator('#mailDialog button',{hasText:'确认模拟发送'}).click();
   await ui.locator('#mailDialog').getByText('模拟发送完成').waitFor({timeout:20000});
   await ui.screenshot({path:join(pagesDir,'mail-sent.png')});
+  await ui.reload({waitUntil:'domcontentloaded'});
+  await ui.locator('#history tr').filter({hasText:'2026-11-01'}).first().locator('button').click();
+  await ui.locator('#message').filter({hasText:'正式归档'}).waitFor();
+  assert.equal(await ui.inputValue('#from'),'2026-11-01');
+  assert.equal(await ui.inputValue('#to'),'2026-11-30');
+  console.log('重新打开正式归档日期通过');
   const viewer=await browser.newContext({viewport:{width:1280,height:900}});
   const viewerPage=await viewer.newPage();
   await viewerPage.goto(server.base+'/PCO工作台.html',{waitUntil:'domcontentloaded'});
@@ -379,12 +442,17 @@ try{
     const draft=(await api(server.base,'POST','service-reports',{
       customerId:customer.id,template,type,from,to,facilityIds,authorName:'编制人',reviewerName:'审核人',narrative,chartMode:facilityIds?.length?'device':'both',
     },cookie,{'Idempotency-Key':randomUUID()})).value;
+    const record=measurePdf();
     const saved=(await api(server.base,'POST','service-reports/'+draft.id+'/archive',{version:draft.version,ruleDecision:'omit-pending',narrative},cookie,{'Idempotency-Key':randomUUID()})).value;
+    record(fileName,saved.pdfBytes);
     if(saved.status!=='formal')throw new Error(fileName+' 没有成为正式报告：'+saved.status+' '+saved.releaseNote);
     copyFileSync(join(dataDir,'files',saved.pdfFileId),join(samples,fileName));
     console.log(fileName,saved.status,saved.pdfBytes,saved.template);
     return saved;
   }
+  await browser.close();
+  await new Promise(resolve=>setTimeout(resolve,5000));
+  measurePdf()('baseline',0);
   const lamps=facilities.filter(item=>item.type==='灭蝇灯').map(item=>item.id);
   await archiveReport('brief','monthly','2026-11-01','2026-11-30',[],'简明版月报.pdf');
   await archiveReport('standard','monthly','2026-11-01','2026-11-30',[],'专业标准版月报.pdf');
@@ -393,7 +461,12 @@ try{
   await archiveReport('standard','annual','2026-01-01','2026-12-31',[],'年报-2026.pdf');
   await archiveReport('full','monthly','2026-11-01','2026-11-30',lamps,'多设备独立分析.pdf');
   await archiveReport('standard','monthly','2026-11-01','2026-11-30',[],'整改照片报告.pdf');
-  await browser.close();
+  await new Promise(resolve=>setTimeout(resolve,8000));
+  measurePdf()('idle8s',0);
+  if(process.env.SIMAX_LONG_SAMPLE==='1'){
+    await new Promise(resolve=>setTimeout(resolve,52000));
+    measurePdf()('idle60s',0);
+  }
   console.log('phase5b render ok');
 }finally{
   if(server.child.exitCode===null){

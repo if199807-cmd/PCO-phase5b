@@ -1,3 +1,4 @@
+import {needsRemediationAtCutoff} from './issue-ledger.mjs';
 import {createHash} from 'node:crypto';
 import {formatComparison} from './monitoring-stats.mjs';
 
@@ -441,7 +442,7 @@ export function presentReport({snapshot,sections,narrative,decision,chartMode,sc
       ?(item.no||item.id)+' '+(item.title||'')+' 当前状态 '+(item.currentStatus||'未填写')
       :(item.no||item.id)+' '+(item.title||'')+' 截止状态 '+(item.statusAtPeriodEnd||'')+(item.confirmedImproved?'，已确认改善':'，未确认改善')+(item.recurredInPeriod?'，本期复发':''));
   }
-  const unimproved=hideCutoff?[]:(issues.details||[]).filter(item=>!item.confirmedImproved);
+  const unimproved=hideCutoff?[]:(issues.details||[]).filter(needsRemediationAtCutoff);
   if(unimproved.length)issueLines.push('未改善问题：'+unimproved.map(item=>item.no||item.title||item.id).join('、'));
   const photos=(issues.details||[]).flatMap(item=>[...(item.photoIds||[]),...(item.reviewPhotos||[]).flatMap(photo=>photo.photoIds||[])]);
   if(photos.length)issueLines.push('重点问题照片 '+[...new Set(photos)].slice(0,8).join('、'));

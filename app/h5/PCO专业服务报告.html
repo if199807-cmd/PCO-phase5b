@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script src="js/local-entry.js"></script>
+<script src="js/report-period.js"></script>
 <script src="js/shared-api.js"></script>
 <script src="js/mail-dialog.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -36,8 +37,8 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px
 <label>合同（可多选）<select id="contracts" multiple size="4"></select></label>
 <label>报告类型<select id="type"><option value="monthly">月度</option><option value="quarterly">季度</option><option value="annual">年度</option><option value="custom">自定义</option></select></label>
 <label>模板<select id="template"><option value="brief">简明版</option><option value="standard" selected>专业标准版</option><option value="full">完整分析版</option></select></label>
-<label>开始日期<input id="from" type="date" value="2026-11-01"></label>
-<label>结束日期<input id="to" type="date" value="2026-11-30"></label>
+<label>开始日期<input id="from" type="date"></label>
+<label>结束日期<input id="to" type="date"></label>
 <label>报告标题<input id="title"></label>
 <label>编制人员<input id="author"></label>
 <label>审核人员<input id="reviewer"></label>
@@ -46,7 +47,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px
 <button type="button" id="pickMonth">自然月</button>
 <button type="button" class="alt" id="pickQuarter">自然季度</button>
 <button type="button" class="alt" id="pickYear">自然年</button>
-<input id="monthValue" type="month" value="2026-11">
+<input id="monthValue" type="month">
 </p>
 </section>
 <section class="card"><h2>二、报告统计范围</h2>
@@ -112,8 +113,6 @@ const SECTION_LIST=[['cover','封面'],['execution','执行概况'],['facilities
 const COLORS=['#0f7b6c','#123a5f','#8c5220','#73404a','#335588','#3d6b3a'];
 let current=null,viewed=null,facilities=[],draftKey=crypto.randomUUID(),dirty=false,previousCustomer='',scale=1,pageIndex=0,pages=[];
 function mark(){dirty=true;}
-function pad(value){return String(value).padStart(2,'0');}
-function monthEnd(month){return new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5,7)),0)).toISOString().slice(0,10);}
 function selectedValues(id){return [...$(id).selectedOptions].map(item=>item.value);}
 function checkedSections(){return [...document.querySelectorAll('#sections input:checked')].map(item=>item.value);}
 function payload(){
@@ -271,7 +270,8 @@ function setLocked(locked){
 }
 function applyReport(report){
   current=report;dirty=false;
-  $('type').value=report.type||'monthly';$('template').value=report.template||'standard';$('from').value=report.from||'';$('to').value=report.to||'';
+  ReportPeriod.restore($,report);
+  $('template').value=report.template||'standard';
   $('title').value=report.title||'';$('author').value=report.authorName||'';$('reviewer').value=report.reviewerName||'';
   $('pest').value=report.pest||'';$('chartMode').value=report.chartMode||'both';$('changeNote').value=report.changeNote||'';
   for(const [id,key] of [['site','site'],['building','building'],['floor','floor'],['area','area'],['defense','defenseLine'],['facilityType','facilityType']]){
@@ -343,6 +343,17 @@ async function loadCustomer(clearReport){
   await history();
 }
 async function boot(){
+  if(!$('from').value&&!$('to').value){
+    ReportPeriod.restore($,ReportPeriod.period('monthly',$('monthValue').value||undefined));
+  }
+  for(const [button,type] of [['pickMonth','monthly'],['pickQuarter','quarterly'],['pickYear','annual']]){
+    $(button).onclick=()=>{
+      const month=$('monthValue').value||ReportPeriod.businessMonth();
+      ReportPeriod.restore($,ReportPeriod.period(type,month));
+      $('monthValue').value=month;
+      mark();
+    };
+  }
   $('sections').replaceChildren(...SECTION_LIST.map(([value,label])=>{const wrap=document.createElement('label');const box=document.createElement('input');box.type='checkbox';box.value=value;box.checked=true;box.onchange=mark;wrap.append(box,document.createTextNode(label));return wrap;}));
   for(const id of ['monitor','cause','measure','client','plan','title','changeNote'])$(id).oninput=mark;
   const customers=await SimaxShared.request('customers');
@@ -365,9 +376,6 @@ async function boot(){
       $('message').textContent='口径已留痕。这不是系统自动确认。请重新计算预览后再归档。';
     }catch(error){$('message').textContent=error.message;}
   };
-  $('pickMonth').onclick=()=>{const month=$('monthValue').value||'2026-11';$('type').value='monthly';$('from').value=month+'-01';$('to').value=monthEnd(month);mark();};
-  $('pickQuarter').onclick=()=>{const month=$('monthValue').value||'2026-11';const quarter=Math.floor((Number(month.slice(5,7))-1)/3)*3+1;const start=month.slice(0,4)+'-'+pad(quarter);$('type').value='quarterly';$('from').value=start+'-01';$('to').value=monthEnd(month.slice(0,4)+'-'+pad(quarter+2));mark();};
-  $('pickYear').onclick=()=>{const year=($('monthValue').value||'2026-11').slice(0,4);$('type').value='annual';$('from').value=year+'-01-01';$('to').value=year+'-12-31';mark();};
   for(const id of ['site','building','floor','area','defense','facilityType'])$(id).onchange=()=>{fillFacilities();mark();};
   $('deviceSearch').oninput=()=>fillFacilities();
   $('selectAll').onclick=()=>{for(const option of $('facilities').options)option.selected=true;mark();};

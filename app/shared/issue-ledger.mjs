@@ -55,6 +55,10 @@ export function replayIssue(foundOn,reviews){
   return {foundOn,status,recurCount,lastReviewAt,applied};
 }
 
+export function needsRemediationAtCutoff(item){
+  return OPEN_ISSUE_STATUSES.includes(item.statusAtPeriodEnd);
+}
+
 export function statusAsOf(issue,reviews,cutoff){
   if(!issue?.foundOn||!cutoff||issue.foundOn>cutoff)return null;
   const applicable=(reviews||[]).filter(item=>item.issueId===issue.id&&item.reviewedOn&&item.reviewedOn<=cutoff);
