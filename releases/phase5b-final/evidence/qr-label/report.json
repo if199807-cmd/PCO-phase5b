@@ -1,0 +1,18 @@
+{
+  "officialBlocked": "当前使用HTTPS公网IP测试环境，请切换至测试标签模式。正式标签需配置稳定的HTTPS域名。",
+  "previewBlocked": 0,
+  "page1": "1 / 7 页 · 28 枚 · 测试标签",
+  "page7": "7 / 7 页 · 28 枚 · 测试标签",
+  "pdfBytes": 12801902,
+  "pdfPages": 7,
+  "pdfName": "Simax_测试_设施标签_28.pdf",
+  "testUrlCount": 28,
+  "testUrlSample": "https://122.51.218.126/PCO%E5%85%B1%E4%BA%AB%E5%B7%A1%E6%9F%A5.html?facility=7uBT07x5-gNN7r__7CX3zFgZFCDAABsy",
+  "localUrlCount": 0,
+  "officialStatus": "1 / 7 页 · 28 枚",
+  "officialOrigin": "https://simax.xicopco.cn",
+  "officialHasTestMark": false,
+  "facilityCount": 28,
+  "tokensUnchanged": true,
+  "authStillRequired": true
+}

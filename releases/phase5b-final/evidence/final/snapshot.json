@@ -1,0 +1,5062 @@
+{
+  "computedAt": "2026-12-17T06:28:28.069Z",
+  "customerName": "5B测试报告客户",
+  "serviceUnitName": "测试乙方",
+  "formalCapture": 348,
+  "internalCapture": 348,
+  "validWorkorderCount": 1,
+  "workorderIds": [
+    "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9"
+  ],
+  "historyDigest": "6c8b4e9b3bc61caa8432915717e374ba9222ff3e87412db6d1839e3941406cff",
+  "inspectionRefs": [
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "078ce965fb3193c72f010cf6855b57b95af1501aa92705eed470ed2ceda1c856",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "0e1a2eeff41127d83dc77a128a07fd0033b6379a48f80bb346a364b80e441735",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "19b93b29c337ab053620a001b344232749e9ebe16712d713ae123d0300b2a309",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "2d4812f12681d839b6fee4b621842a2a8356ceb851f71bcc6797c9789a40b609",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "3b4f0e6cbdca1ef9871608bd941af771dc71613821242bedbb722ad87185291d",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "481baf3e3fafda57c04487073ce7392928f5b9f1ce4c1e0509bd1b353d03e984",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "6f6869dff21f9f0927b6a0d669e9d3c2e11d99380574918c53fc1469e127e882",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "7173997e8332ccdc3eb833890c3558b0bd66d651ac188575354ee05dd98955e1",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "7dc09a5615601aa9e953f3848c450eeb10150d01649b3eb15e809bd8d99acff7",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "81fd9cc61d7a1e94a9e7c1012636dc8ba38d3f6d3c7869f235e67c7265966330",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "90c5541b49dd91faa63b4a49164675091eef839cafed7e32e4729cb1cc75b1b9",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    },
+    {
+      "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+      "facilityId": "e686e88df98997fd937e812345d6457fcbd731833283d59b9395f52241813107",
+      "version": 1,
+      "observedOn": "2026-11-12"
+    }
+  ],
+  "coverage": {
+    "hasData": true,
+    "assignedFacilityCount": 12,
+    "checkedFacilityCount": 12,
+    "validMonitoringFacilityCount": 12,
+    "inspectionRecordCount": 12,
+    "validMonitoringRecordCount": 12,
+    "pestRecordCount": 12,
+    "uninspectedOrUnmonitorableCount": 0,
+    "countableRecordCount": 12,
+    "abnormalRecordCount": 0,
+    "unknownExcluded": 0,
+    "missingPest": null,
+    "note": "应检设施、已检查设施、有效监测设施、检查记录和有效监测记录分开计数。已检查只表示有提交记录，不等于有有效监测数据。设施数不是记录数。"
+  },
+  "totals": {
+    "苍蝇": 270,
+    "蚊子": 8,
+    "绿化飞虫": 66,
+    "仓储害虫": 0,
+    "卫生性飞虫": 0,
+    "其他": 0,
+    "老鼠": 4
+  },
+  "series": [
+    {
+      "period": "2026-11",
+      "values": {
+        "苍蝇": 270,
+        "蚊子": 8,
+        "绿化飞虫": 66,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": 4
+      },
+      "flyLampTotal": 344,
+      "applicableTotal": 348,
+      "hasData": true,
+      "recordCount": 12
+    }
+  ],
+  "devices": [
+    {
+      "facilityId": "078ce965fb3193c72f010cf6855b57b95af1501aa92705eed470ed2ceda1c856",
+      "code": "MY-2",
+      "type": "灭蝇灯",
+      "applicableTotal": 26,
+      "flyLampTotal": 26,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": 26,
+        "蚊子": 0,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "苍蝇": 26,
+            "蚊子": 0,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0
+          },
+          "defenseLine": "passage",
+          "defenseLineLabel": "第二道防线（人流物流通道）",
+          "area": "成品区",
+          "site": "厂一",
+          "building": "楼2",
+          "floor": "3",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": 26,
+            "蚊子": 0,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0,
+            "老鼠": null
+          },
+          "applicableTotal": 26,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "0e1a2eeff41127d83dc77a128a07fd0033b6379a48f80bb346a364b80e441735",
+      "code": "MY-4",
+      "type": "灭蝇灯",
+      "applicableTotal": 30,
+      "flyLampTotal": 30,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": 30,
+        "蚊子": 0,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "苍蝇": 30,
+            "蚊子": 0,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0
+          },
+          "defenseLine": "passage",
+          "defenseLineLabel": "第二道防线（人流物流通道）",
+          "area": "原料区",
+          "site": "厂一",
+          "building": "楼1",
+          "floor": "2",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": 30,
+            "蚊子": 0,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0,
+            "老鼠": null
+          },
+          "applicableTotal": 30,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "19b93b29c337ab053620a001b344232749e9ebe16712d713ae123d0300b2a309",
+      "code": "MY-6",
+      "type": "灭蝇灯",
+      "applicableTotal": 56,
+      "flyLampTotal": 56,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": 34,
+        "蚊子": 0,
+        "绿化飞虫": 22,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "苍蝇": 34,
+            "蚊子": 0,
+            "绿化飞虫": 22,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0
+          },
+          "defenseLine": "passage",
+          "defenseLineLabel": "第二道防线（人流物流通道）",
+          "area": "办公区",
+          "site": "厂一",
+          "building": "楼0",
+          "floor": "1",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": 34,
+            "蚊子": 0,
+            "绿化飞虫": 22,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0,
+            "老鼠": null
+          },
+          "applicableTotal": 56,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "2d4812f12681d839b6fee4b621842a2a8356ceb851f71bcc6797c9789a40b609",
+      "code": "MY-5",
+      "type": "灭蝇灯",
+      "applicableTotal": 34,
+      "flyLampTotal": 34,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": 32,
+        "蚊子": 2,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "苍蝇": 32,
+            "蚊子": 2,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0
+          },
+          "defenseLine": "passage",
+          "defenseLineLabel": "第二道防线（人流物流通道）",
+          "area": "原料区",
+          "site": "厂一",
+          "building": "楼2",
+          "floor": "3",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": 32,
+            "蚊子": 2,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0,
+            "老鼠": null
+          },
+          "applicableTotal": 34,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "3b4f0e6cbdca1ef9871608bd941af771dc71613821242bedbb722ad87185291d",
+      "code": "MY-8",
+      "type": "灭蝇灯",
+      "applicableTotal": 38,
+      "flyLampTotal": 38,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": 38,
+        "蚊子": 0,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "苍蝇": 38,
+            "蚊子": 0,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0
+          },
+          "defenseLine": "passage",
+          "defenseLineLabel": "第二道防线（人流物流通道）",
+          "area": "办公区",
+          "site": "厂一",
+          "building": "楼2",
+          "floor": "3",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": 38,
+            "蚊子": 0,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0,
+            "老鼠": null
+          },
+          "applicableTotal": 38,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "481baf3e3fafda57c04487073ce7392928f5b9f1ce4c1e0509bd1b353d03e984",
+      "code": "MY-0",
+      "type": "灭蝇灯",
+      "applicableTotal": 44,
+      "flyLampTotal": 44,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": 22,
+        "蚊子": 0,
+        "绿化飞虫": 22,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "苍蝇": 22,
+            "蚊子": 0,
+            "绿化飞虫": 22,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0
+          },
+          "defenseLine": "passage",
+          "defenseLineLabel": "第二道防线（人流物流通道）",
+          "area": "成品区东侧物流通道及原料接收区",
+          "site": "厂一",
+          "building": "楼0",
+          "floor": "1",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": 22,
+            "蚊子": 0,
+            "绿化飞虫": 22,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0,
+            "老鼠": null
+          },
+          "applicableTotal": 44,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "6f6869dff21f9f0927b6a0d669e9d3c2e11d99380574918c53fc1469e127e882",
+      "code": "MY-1",
+      "type": "灭蝇灯",
+      "applicableTotal": 26,
+      "flyLampTotal": 26,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": 24,
+        "蚊子": 2,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "苍蝇": 24,
+            "蚊子": 2,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0
+          },
+          "defenseLine": "passage",
+          "defenseLineLabel": "第二道防线（人流物流通道）",
+          "area": "成品区",
+          "site": "厂一",
+          "building": "楼1",
+          "floor": "2",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": 24,
+            "蚊子": 2,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0,
+            "老鼠": null
+          },
+          "applicableTotal": 26,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "7173997e8332ccdc3eb833890c3558b0bd66d651ac188575354ee05dd98955e1",
+      "code": "MY-7",
+      "type": "灭蝇灯",
+      "applicableTotal": 38,
+      "flyLampTotal": 38,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": 36,
+        "蚊子": 2,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "苍蝇": 36,
+            "蚊子": 2,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0
+          },
+          "defenseLine": "passage",
+          "defenseLineLabel": "第二道防线（人流物流通道）",
+          "area": "办公区",
+          "site": "厂一",
+          "building": "楼1",
+          "floor": "2",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": 36,
+            "蚊子": 2,
+            "绿化飞虫": 0,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0,
+            "老鼠": null
+          },
+          "applicableTotal": 38,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "7dc09a5615601aa9e953f3848c450eeb10150d01649b3eb15e809bd8d99acff7",
+      "code": "SB-内",
+      "type": "粘鼠板",
+      "applicableTotal": 0,
+      "flyLampTotal": null,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": null,
+        "蚊子": null,
+        "绿化飞虫": null,
+        "仓储害虫": null,
+        "卫生性飞虫": null,
+        "其他": null,
+        "老鼠": 0
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "老鼠": 0
+          },
+          "defenseLine": "buffer",
+          "defenseLineLabel": "第三道防线（内部缓冲区）",
+          "area": "内部缓冲区",
+          "site": "厂一",
+          "building": "仓库",
+          "floor": "2",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": null,
+            "蚊子": null,
+            "绿化飞虫": null,
+            "仓储害虫": null,
+            "卫生性飞虫": null,
+            "其他": null,
+            "老鼠": 0
+          },
+          "applicableTotal": 0,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "81fd9cc61d7a1e94a9e7c1012636dc8ba38d3f6d3c7869f235e67c7265966330",
+      "code": "SB-外",
+      "type": "粘鼠板",
+      "applicableTotal": 3,
+      "flyLampTotal": null,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": null,
+        "蚊子": null,
+        "绿化飞虫": null,
+        "仓储害虫": null,
+        "卫生性飞虫": null,
+        "其他": null,
+        "老鼠": 3
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "老鼠": 3
+          },
+          "defenseLine": "outer",
+          "defenseLineLabel": "第一道防线（建筑外环境）",
+          "area": "建筑外环境",
+          "site": "厂一",
+          "building": "主楼",
+          "floor": "1",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": null,
+            "蚊子": null,
+            "绿化飞虫": null,
+            "仓储害虫": null,
+            "卫生性飞虫": null,
+            "其他": null,
+            "老鼠": 3
+          },
+          "applicableTotal": 3,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "90c5541b49dd91faa63b4a49164675091eef839cafed7e32e4729cb1cc75b1b9",
+      "code": "MY-3",
+      "type": "灭蝇灯",
+      "applicableTotal": 52,
+      "flyLampTotal": 52,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": 28,
+        "蚊子": 2,
+        "绿化飞虫": 22,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "苍蝇": 28,
+            "蚊子": 2,
+            "绿化飞虫": 22,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0
+          },
+          "defenseLine": "passage",
+          "defenseLineLabel": "第二道防线（人流物流通道）",
+          "area": "原料区",
+          "site": "厂一",
+          "building": "楼0",
+          "floor": "1",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": 28,
+            "蚊子": 2,
+            "绿化飞虫": 22,
+            "仓储害虫": 0,
+            "卫生性飞虫": 0,
+            "其他": 0,
+            "老鼠": null
+          },
+          "applicableTotal": 52,
+          "hasData": true
+        }
+      ]
+    },
+    {
+      "facilityId": "e686e88df98997fd937e812345d6457fcbd731833283d59b9395f52241813107",
+      "code": "SB-通道",
+      "type": "粘鼠板",
+      "applicableTotal": 1,
+      "flyLampTotal": null,
+      "status": null,
+      "qrTokenPreserved": true,
+      "total": {
+        "苍蝇": null,
+        "蚊子": null,
+        "绿化飞虫": null,
+        "仓储害虫": null,
+        "卫生性飞虫": null,
+        "其他": null,
+        "老鼠": 1
+      },
+      "points": [
+        {
+          "observedOn": "2026-11-12",
+          "workorderId": "pco-3d9007380706f330398db034599347daabdec4d247194f4fefd4a510bff817a9",
+          "workorderNo": "HT-TEST-202611-01",
+          "version": 1,
+          "counts": {
+            "老鼠": 1
+          },
+          "defenseLine": "passage",
+          "defenseLineLabel": "第二道防线（人流物流通道）",
+          "area": "人流物流通道",
+          "site": "厂一",
+          "building": "主楼",
+          "floor": "1",
+          "attributeUncertain": true
+        }
+      ],
+      "series": [
+        {
+          "period": "2026-11",
+          "values": {
+            "苍蝇": null,
+            "蚊子": null,
+            "绿化飞虫": null,
+            "仓储害虫": null,
+            "卫生性飞虫": null,
+            "其他": null,
+            "老鼠": 1
+          },
+          "applicableTotal": 1,
+          "hasData": true
+        }
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "site": "厂一",
+      "building": "楼2",
+      "floor": "3",
+      "area": "成品区",
+      "label": "厂一 / 楼2 / 3 / 成品区",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": 26,
+        "蚊子": 0,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "楼1",
+      "floor": "2",
+      "area": "原料区",
+      "label": "厂一 / 楼1 / 2 / 原料区",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": 30,
+        "蚊子": 0,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "楼0",
+      "floor": "1",
+      "area": "办公区",
+      "label": "厂一 / 楼0 / 1 / 办公区",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": 34,
+        "蚊子": 0,
+        "绿化飞虫": 22,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "楼2",
+      "floor": "3",
+      "area": "原料区",
+      "label": "厂一 / 楼2 / 3 / 原料区",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": 32,
+        "蚊子": 2,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "楼2",
+      "floor": "3",
+      "area": "办公区",
+      "label": "厂一 / 楼2 / 3 / 办公区",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": 38,
+        "蚊子": 0,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "楼0",
+      "floor": "1",
+      "area": "成品区东侧物流通道及原料接收区",
+      "label": "厂一 / 楼0 / 1 / 成品区东侧物流通道及原料接收区",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": 22,
+        "蚊子": 0,
+        "绿化飞虫": 22,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "楼1",
+      "floor": "2",
+      "area": "成品区",
+      "label": "厂一 / 楼1 / 2 / 成品区",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": 24,
+        "蚊子": 2,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "楼1",
+      "floor": "2",
+      "area": "办公区",
+      "label": "厂一 / 楼1 / 2 / 办公区",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": 36,
+        "蚊子": 2,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "仓库",
+      "floor": "2",
+      "area": "内部缓冲区",
+      "label": "厂一 / 仓库 / 2 / 内部缓冲区",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": null,
+        "蚊子": null,
+        "绿化飞虫": null,
+        "仓储害虫": null,
+        "卫生性飞虫": null,
+        "其他": null,
+        "老鼠": 0
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "主楼",
+      "floor": "1",
+      "area": "建筑外环境",
+      "label": "厂一 / 主楼 / 1 / 建筑外环境",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": null,
+        "蚊子": null,
+        "绿化飞虫": null,
+        "仓储害虫": null,
+        "卫生性飞虫": null,
+        "其他": null,
+        "老鼠": 3
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "楼0",
+      "floor": "1",
+      "area": "原料区",
+      "label": "厂一 / 楼0 / 1 / 原料区",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": 28,
+        "蚊子": 2,
+        "绿化飞虫": 22,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": null
+      }
+    },
+    {
+      "site": "厂一",
+      "building": "主楼",
+      "floor": "1",
+      "area": "人流物流通道",
+      "label": "厂一 / 主楼 / 1 / 人流物流通道",
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": null,
+        "蚊子": null,
+        "绿化飞虫": null,
+        "仓储害虫": null,
+        "卫生性飞虫": null,
+        "其他": null,
+        "老鼠": 1
+      }
+    }
+  ],
+  "defense": {
+    "outer": {
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": null,
+        "蚊子": null,
+        "绿化飞虫": null,
+        "仓储害虫": null,
+        "卫生性飞虫": null,
+        "其他": null,
+        "老鼠": 3
+      },
+      "flyLampTotal": null
+    },
+    "passage": {
+      "facilityCount": 10,
+      "recordCount": 10,
+      "byPest": {
+        "苍蝇": 270,
+        "蚊子": 8,
+        "绿化飞虫": 66,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0,
+        "老鼠": 1
+      },
+      "flyLampTotal": 344
+    },
+    "buffer": {
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": null,
+        "蚊子": null,
+        "绿化飞虫": null,
+        "仓储害虫": null,
+        "卫生性飞虫": null,
+        "其他": null,
+        "老鼠": 0
+      },
+      "flyLampTotal": null
+    },
+    "unset": {
+      "facilityCount": 0,
+      "recordCount": 0,
+      "byPest": {
+        "苍蝇": null,
+        "蚊子": null,
+        "绿化飞虫": null,
+        "仓储害虫": null,
+        "卫生性飞虫": null,
+        "其他": null,
+        "老鼠": null
+      },
+      "flyLampTotal": null
+    },
+    "unrecorded": {
+      "facilityCount": 0,
+      "recordCount": 0,
+      "byPest": {
+        "苍蝇": null,
+        "蚊子": null,
+        "绿化飞虫": null,
+        "仓储害虫": null,
+        "卫生性飞虫": null,
+        "其他": null,
+        "老鼠": null
+      },
+      "flyLampTotal": null
+    }
+  },
+  "defenseTrends": {
+    "outer": [
+      {
+        "period": "2026-11",
+        "defenseLine": "outer",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "未纳入正式稿"
+        },
+        "rodent": {
+          "trapFacilityCount": 1,
+          "monitoredCount": 1,
+          "positiveCount": 1,
+          "actualCount": 3,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "未纳入正式稿",
+          "recommendedRateReason": null,
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "passage": [
+      {
+        "period": "2026-11",
+        "defenseLine": "passage",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "未纳入正式稿"
+        },
+        "rodent": {
+          "trapFacilityCount": 1,
+          "monitoredCount": 1,
+          "positiveCount": 1,
+          "actualCount": 1,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "未纳入正式稿",
+          "recommendedRateReason": null,
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "buffer": [
+      {
+        "period": "2026-11",
+        "defenseLine": "buffer",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "未纳入正式稿"
+        },
+        "rodent": {
+          "trapFacilityCount": 1,
+          "monitoredCount": 1,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "未纳入正式稿",
+          "recommendedRateReason": null,
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "unset": [
+      {
+        "period": "2026-11",
+        "defenseLine": "unset",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "未纳入正式稿"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "未纳入正式稿",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "unrecorded": [
+      {
+        "period": "2026-11",
+        "defenseLine": "unrecorded",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "未纳入正式稿"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "未纳入正式稿",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      }
+    ]
+  },
+  "defenseTrendsPreviousYear": {
+    "outer": [
+      {
+        "period": "2025-11",
+        "defenseLine": "outer",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "未纳入正式稿"
+        },
+        "rodent": {
+          "trapFacilityCount": 1,
+          "monitoredCount": 1,
+          "positiveCount": 1,
+          "actualCount": 3,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "未纳入正式稿",
+          "recommendedRateReason": null,
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "passage": [
+      {
+        "period": "2025-11",
+        "defenseLine": "passage",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "未纳入正式稿"
+        },
+        "rodent": {
+          "trapFacilityCount": 1,
+          "monitoredCount": 1,
+          "positiveCount": 1,
+          "actualCount": 2,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "未纳入正式稿",
+          "recommendedRateReason": null,
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "buffer": [
+      {
+        "period": "2025-11",
+        "defenseLine": "buffer",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "未纳入正式稿"
+        },
+        "rodent": {
+          "trapFacilityCount": 1,
+          "monitoredCount": 1,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "未纳入正式稿",
+          "recommendedRateReason": null,
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "unset": [
+      {
+        "period": "2025-11",
+        "defenseLine": "unset",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "未纳入正式稿"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "未纳入正式稿",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "unrecorded": [
+      {
+        "period": "2025-11",
+        "defenseLine": "unrecorded",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "未纳入正式稿"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "未纳入正式稿",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      }
+    ]
+  },
+  "bait": {
+    "assignedCount": 0,
+    "inspectedCount": 0,
+    "judgedCount": 0,
+    "stolenCount": 0,
+    "uninspectedCount": 0,
+    "unknownOnlyCount": 0,
+    "fewCount": 0,
+    "manyCount": 0,
+    "noneCount": 0,
+    "rate": null,
+    "rateDisplay": "未纳入正式稿",
+    "stolenFacilityIds": [],
+    "unknownOnlyFacilityIds": [],
+    "uninspectedFacilityIds": [],
+    "formula": "stolenUniqueFacilities / judgedUniqueFacilities",
+    "rule": {
+      "uniqueByFacilityId": "confirmed",
+      "sameFacilityManyVisitsCountAsOne": "confirmed",
+      "unknownIsNotNone": "confirmed",
+      "monthlyHighestClass": "suggested",
+      "unknownOnlyInDenominator": "pending",
+      "uninspectedInDenominator": "pending"
+    },
+    "ruleStatus": {
+      "formula": "suggested",
+      "uniqueFacility": "confirmed",
+      "highestClass": "suggested"
+    }
+  },
+  "rodent": {
+    "trapFacilityCount": 3,
+    "byType": {
+      "sticky-board": 3,
+      "cage": 0,
+      "catcher": 0
+    },
+    "baitStationExcludedCount": 0,
+    "monitoredCount": 3,
+    "positiveCount": 2,
+    "actualCount": 4,
+    "recommendedRate": null,
+    "recommendedRateDisplay": "未纳入正式稿",
+    "recommendedRateReason": null,
+    "abnormalFacilityIds": [],
+    "dataGaps": {
+      "snapTrapCount": 0,
+      "otherRodentCount": 0,
+      "catcherMappedFrom": "视窗捕鼠器/SC 及名称含捕鼠器的类型"
+    },
+    "formula": "positiveUniqueFacilities / assignedRodentFacilities",
+    "rule": {
+      "denominatorTypes": "confirmed",
+      "baitStationExcluded": "confirmed",
+      "positivePointNumerator": "suggested",
+      "officialCustomerReportFormula": "pending"
+    },
+    "snapTrapCaptured": 0,
+    "snapTrapNote": "捕鼠夹不进入老板确认的分母，捕获只数单独列出。",
+    "ruleStatus": {
+      "denominator": "confirmed",
+      "rateFormula": "suggested"
+    }
+  },
+  "flyLampTotal": 344,
+  "speciesMap": {
+    "flyLampTotal": [
+      "苍蝇",
+      "蚊子",
+      "绿化飞虫",
+      "仓储害虫",
+      "卫生性飞虫"
+    ],
+    "flyLampExcluded": [
+      "其他"
+    ],
+    "separate": [
+      "蝇",
+      "其他",
+      "数量"
+    ],
+    "notCapture": [
+      "盗食情况",
+      "鼠饵用量",
+      "问题数量"
+    ],
+    "note": "灭蝇灯飞虫合计包含苍蝇、蚊子、绿化飞虫、仓储害虫、卫生性飞虫，不包含灭蝇灯「其他」。捕蝇笼「蝇」单独统计，不并入灭蝇灯合计。鼠饵盗食、耗材和问题数量不计入捕获总数。"
+  },
+  "dateBasis": {
+    "id": "observed-or-uninspected-plan",
+    "status": "pending",
+    "note": "跨月归属尚未由老板确认。当前候选口径：已有巡查的任务按实际巡查日期计入；完全没有巡查的任务按计划日期计入。总体、单月、分防线和分区域使用同一规则。服务日期和完工日期仍随记录返回，供对照。",
+    "candidates": [
+      "observed-or-uninspected-plan",
+      "planned-date",
+      "completed-date"
+    ]
+  },
+  "ruleStatus": {
+    "captureSum": "confirmed",
+    "baitUnique": "confirmed",
+    "rodentDenominator": "confirmed",
+    "formalCompletedOnly": "confirmed",
+    "baitRateFormula": "suggested",
+    "rodentRateFormula": "suggested",
+    "crossMonthFormal": "pending"
+  },
+  "codes": {
+    "81fd9cc61d7a1e94a9e7c1012636dc8ba38d3f6d3c7869f235e67c7265966330": "SB-外",
+    "e686e88df98997fd937e812345d6457fcbd731833283d59b9395f52241813107": "SB-通道",
+    "7dc09a5615601aa9e953f3848c450eeb10150d01649b3eb15e809bd8d99acff7": "SB-内",
+    "481baf3e3fafda57c04487073ce7392928f5b9f1ce4c1e0509bd1b353d03e984": "MY-0",
+    "6f6869dff21f9f0927b6a0d669e9d3c2e11d99380574918c53fc1469e127e882": "MY-1",
+    "078ce965fb3193c72f010cf6855b57b95af1501aa92705eed470ed2ceda1c856": "MY-2",
+    "90c5541b49dd91faa63b4a49164675091eef839cafed7e32e4729cb1cc75b1b9": "MY-3",
+    "0e1a2eeff41127d83dc77a128a07fd0033b6379a48f80bb346a364b80e441735": "MY-4",
+    "2d4812f12681d839b6fee4b621842a2a8356ceb851f71bcc6797c9789a40b609": "MY-5",
+    "19b93b29c337ab053620a001b344232749e9ebe16712d713ae123d0300b2a309": "MY-6",
+    "7173997e8332ccdc3eb833890c3558b0bd66d651ac188575354ee05dd98955e1": "MY-7",
+    "3b4f0e6cbdca1ef9871608bd941af771dc71613821242bedbb722ad87185291d": "MY-8"
+  },
+  "chartMode": "both",
+  "from": "2026-11-01",
+  "to": "2026-11-30",
+  "type": "monthly",
+  "trendScope": {
+    "from": "2026-01-01",
+    "to": "2026-11-30"
+  },
+  "periodScope": {
+    "from": "2026-11-01",
+    "to": "2026-11-30"
+  },
+  "issues": {
+    "rate": 100,
+    "rateDisplay": "100%",
+    "trackedCount": 1,
+    "improvedCount": 1,
+    "recurrence": {
+      "recurredIssueCount": 1,
+      "recurrenceEventCount": 1,
+      "reimprovedCount": 1,
+      "stillRecurredCount": 0,
+      "rule": {
+        "eventsAreNotIssues": "confirmed"
+      },
+      "unresolvedAfterRecurrenceCount": 0,
+      "unresolvedAfterRecurrenceIds": []
+    },
+    "closedWithoutImprovementCount": 0,
+    "closedAfterImprovementCount": 0,
+    "areas": [
+      {
+        "area": "成品区",
+        "tracked": 1,
+        "improved": 1,
+        "recurredIssues": 1,
+        "recurrenceEvents": 1,
+        "unresolvedAfterRecurrence": 0,
+        "reimproved": 1
+      }
+    ],
+    "details": [
+      {
+        "id": "598f0eb1-32fb-49b9-8256-c6d217738be7",
+        "no": "WT-0001",
+        "title": "物流门缝",
+        "area": "成品区",
+        "site": "",
+        "building": "",
+        "floor": "",
+        "statusAtPeriodEnd": "已改善",
+        "currentStatus": "已改善",
+        "confirmedImproved": true,
+        "recurredInPeriod": true,
+        "photoIds": [
+          "f94dcae7-fe72-4956-871c-e7ad3a9d6e47",
+          "2834bcfa-50e1-45fc-a087-caef26c81759"
+        ],
+        "reviewPhotos": [
+          {
+            "reviewedOn": "2026-11-10",
+            "result": "待复查",
+            "note": "测试记录 待复查",
+            "photoIds": []
+          },
+          {
+            "reviewedOn": "2026-11-20",
+            "result": "已改善",
+            "note": "测试记录 已改善",
+            "photoIds": [
+              "9da4b98e-899e-42d3-99b9-4064b79c9970",
+              "01c034c8-5a98-4c27-868c-e1ae1c437279",
+              "35b1a3a4-0928-424b-acc3-da4495162885"
+            ]
+          },
+          {
+            "reviewedOn": "2026-11-21",
+            "result": "已复发",
+            "note": "测试记录 已复发",
+            "photoIds": []
+          },
+          {
+            "reviewedOn": "2026-11-22",
+            "result": "已改善",
+            "note": "测试记录 已改善",
+            "photoIds": []
+          }
+        ]
+      }
+    ]
+  },
+  "scopeNote": "正式报告候选：仅已完工工单。跨月归属尚未最终确认，同时返回巡查月、服务月和完工月。",
+  "rules": [
+    {
+      "id": "crossMonth",
+      "name": "跨月工单归属",
+      "status": "logged",
+      "detail": "跨月归属尚未由老板确认。当前候选口径：已有巡查的任务按实际巡查日期计入；完全没有巡查的任务按计划日期计入。总体、单月、分防线和分区域使用同一规则。服务日期和完工日期仍随记录返回，供对照。 已由 admin 于 2026-12-17 留痕。这不是系统自动认定。",
+      "execution": "已有巡查的任务按实际巡查日期计入统计月；完全没有巡查的任务按计划日期计入。服务日期和完工日期只作对照。未留痕时，这份口径会挡住整份正式客户报告。",
+      "blocksFormal": true,
+      "log": {
+        "actorName": "admin",
+        "confirmedAt": "2026-12-17T06:28:25.159Z",
+        "note": "测试留痕，不是系统自动确认"
+      }
+    },
+    {
+      "id": "baitRate",
+      "name": "鼠饵盗食率",
+      "status": "suggested",
+      "numerator": "去重盗食点位",
+      "denominator": "已判定点位。无法判断不计入无盗食。",
+      "detail": "当前执行的比率公式尚未由授权人员留痕。系统不会自动认定已经确认。",
+      "execution": "分子是去重后的盗食点位，分母是已判定点位。无法判断不计入无盗食，也不计入分母。"
+    },
+    {
+      "id": "baitClass",
+      "name": "同点位多次盗食分类",
+      "status": "suggested",
+      "detail": "同一点位一个月内多次盗食时，当前按当月最高等级归类。这个规则尚未留痕确认。",
+      "execution": "同一点位在同一个统计月内出现多次盗食时，按当月最高等级归入少量或大量。"
+    },
+    {
+      "id": "rodentRate",
+      "name": "鼠类捕获率",
+      "status": "suggested",
+      "numerator": "阳性点位，尚未确认",
+      "denominator": "粘鼠板、鼠笼、捕鼠器。毒饵站不进入分母。",
+      "detail": "分母已确认。阳性点位分子和比率公式尚未留痕确认。",
+      "execution": "分母只计粘鼠板、鼠笼和捕鼠器。毒饵站不进入分母。分子按阳性点位计数。实际捕获只数单独累计，不由这个比率代替。"
+    },
+    {
+      "id": "improvementCutoff",
+      "name": "问题期末改善判断",
+      "status": "logged",
+      "detail": "改善率公式已确认。截止日状态判断仍是实施建议，空追踪不是 100%。未留痕前不得进入正式客户报告。 已由 admin 于 2026-12-17 留痕。这不是系统自动认定。",
+      "execution": "期末状态由截止日前回放复查记录得到，不是直接抄录问题当前状态。确认改善只计截止日为已改善，或由已改善关闭的问题。部分改善、待复查、未整改、关闭但未确认改善，以及截止时仍未解决的复发，都不计入确认改善。追踪集合为空时改善率不适用，不按 100% 计算。",
+      "log": {
+        "actorName": "admin",
+        "confirmedAt": "2026-12-17T06:28:25.172Z",
+        "note": "测试留痕，不是系统自动确认"
+      }
+    }
+  ],
+  "charts": [
+    {
+      "id": "rodent-outer-actual",
+      "title": "第一道防线 建筑外环境 实际捕获数量",
+      "type": "line",
+      "unit": "只",
+      "metric": "实际捕获数量",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "今年",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "去年",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "今年",
+        "去年"
+      ],
+      "missing": false,
+      "section": "rodent",
+      "rule": "confirmed",
+      "scope": "趋势 2026-01-01 至 2026-11-30。本期合计只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.defenseTrends",
+      "note": "实际捕获只数是有效记录合计，不是捕获率，也不是平均数。没有监测记录的月份留空。"
+    },
+    {
+      "id": "rodent-passage-actual",
+      "title": "第二道防线 人流物流通道 实际捕获数量",
+      "type": "line",
+      "unit": "只",
+      "metric": "实际捕获数量",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "今年",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "去年",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "今年",
+        "去年"
+      ],
+      "missing": false,
+      "section": "rodent",
+      "rule": "confirmed",
+      "scope": "趋势 2026-01-01 至 2026-11-30。本期合计只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.defenseTrends",
+      "note": "实际捕获只数是有效记录合计，不是捕获率，也不是平均数。没有监测记录的月份留空。"
+    },
+    {
+      "id": "rodent-buffer-actual",
+      "title": "第三道防线 内部缓冲区 实际捕获数量",
+      "type": "line",
+      "unit": "只",
+      "metric": "实际捕获数量",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "今年",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "去年",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "今年",
+        "去年"
+      ],
+      "missing": false,
+      "section": "rodent",
+      "rule": "confirmed",
+      "scope": "趋势 2026-01-01 至 2026-11-30。本期合计只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.defenseTrends",
+      "note": "实际捕获只数是有效记录合计，不是捕获率，也不是平均数。没有监测记录的月份留空。"
+    },
+    {
+      "id": "flying-yoy",
+      "title": "灭蝇灯飞虫年度同比",
+      "type": "line",
+      "unit": "只",
+      "metric": "灭蝇灯飞虫合计",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "今年",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            224,
+            248,
+            272,
+            296,
+            320,
+            344
+          ]
+        },
+        {
+          "name": "去年",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            112,
+            124,
+            136,
+            148,
+            160,
+            172
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "今年",
+        "去年"
+      ],
+      "missing": false,
+      "section": "flying",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.series",
+      "note": "两条序列分别是今年和去年。没有有效监测的月份断开，不连成 0。单月只有一个值时仍标出该点。"
+    },
+    {
+      "id": "flying-species",
+      "title": "灭蝇灯各虫种趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "虫种捕获数量",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            180,
+            198,
+            216,
+            234,
+            252,
+            270
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            36,
+            42,
+            48,
+            54,
+            60,
+            66
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫"
+      ],
+      "missing": false,
+      "section": "flying",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.series",
+      "note": "各虫种是实际捕获合计。适用虫种总合计不能代替这里的分虫种曲线。"
+    },
+    {
+      "id": "flying-period",
+      "title": "本期灭蝇灯飞虫",
+      "type": "combo",
+      "unit": "只",
+      "metric": "本期飞虫",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            270
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            8
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            66
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            344
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "flying",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。历史月份不进入本图。",
+      "source": "monitoring-stats.series",
+      "note": "柱为各虫种，线为灭蝇灯飞虫合计。这个合计不是各次巡查的平均数。"
+    },
+    {
+      "id": "area-species",
+      "title": "各区域虫种捕获量",
+      "type": "bar",
+      "unit": "只",
+      "metric": "区域捕获量",
+      "labels": [
+        "厂一 / 楼2 / 3 / 成品区",
+        "厂一 / 楼1 / 2 / 原料区",
+        "厂一 / 楼0 / 1 / 办公区",
+        "厂一 / 楼2 / 3 / 原料区",
+        "厂一 / 楼2 / 3 / 办公区",
+        "厂一 / 楼0 / 1 / 成品区东侧物流通道及原料接收区",
+        "厂一 / 楼1 / 2 / 成品区",
+        "厂一 / 楼1 / 2 / 办公区",
+        "厂一 / 仓库 / 2 / 内部缓冲区",
+        "厂一 / 主楼 / 1 / 建筑外环境",
+        "厂一 / 楼0 / 1 / 原料区",
+        "厂一 / 主楼 / 1 / 人流物流通道"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            26,
+            30,
+            34,
+            32,
+            38,
+            22,
+            24,
+            36,
+            null,
+            null,
+            28,
+            null
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            2,
+            null,
+            null,
+            2,
+            null
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            0,
+            0,
+            22,
+            0,
+            0,
+            22,
+            0,
+            0,
+            null,
+            null,
+            22,
+            null
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            null,
+            0,
+            null
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            null,
+            0,
+            null
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫"
+      ],
+      "missing": false,
+      "section": "areas",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。同名区域按厂区、建筑、楼层分开。",
+      "source": "monitoring-stats.areas.byPest",
+      "note": "这是捕获只数，不是检查记录数。检查记录只在覆盖率文字中单独列出。"
+    },
+    {
+      "id": "area-苍蝇-months",
+      "title": "苍蝇 最近三个月区域捕获",
+      "type": "bar",
+      "unit": "只",
+      "metric": "苍蝇",
+      "labels": [
+        "厂一 / 楼2 / 3 / 成品区",
+        "厂一 / 楼1 / 2 / 原料区",
+        "厂一 / 楼0 / 1 / 办公区",
+        "厂一 / 楼2 / 3 / 原料区",
+        "厂一 / 楼2 / 3 / 办公区",
+        "厂一 / 楼0 / 1 / 成品区东侧物流通道及原料接收区",
+        "厂一 / 楼1 / 2 / 成品区",
+        "厂一 / 楼1 / 2 / 办公区",
+        "厂一 / 仓库 / 2 / 内部缓冲区",
+        "厂一 / 主楼 / 1 / 建筑外环境",
+        "厂一 / 楼0 / 1 / 原料区",
+        "厂一 / 主楼 / 1 / 人流物流通道"
+      ],
+      "series": [
+        {
+          "name": "9月",
+          "values": [
+            22,
+            26,
+            30,
+            28,
+            34,
+            18,
+            20,
+            32,
+            null,
+            null,
+            24,
+            null
+          ]
+        },
+        {
+          "name": "10月",
+          "values": [
+            24,
+            28,
+            32,
+            30,
+            36,
+            20,
+            22,
+            34,
+            null,
+            null,
+            26,
+            null
+          ]
+        },
+        {
+          "name": "11月",
+          "values": [
+            26,
+            30,
+            34,
+            32,
+            38,
+            22,
+            24,
+            36,
+            null,
+            null,
+            28,
+            null
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "missing": false,
+      "section": "areas",
+      "rule": "confirmed",
+      "scope": "2026-09 至 2026-11。同名区域按厂区、建筑、楼层分开。",
+      "source": "monitoring-stats.records",
+      "note": "分组柱是捕获只数的分月合计，不是检查次数，也不是平均值。"
+    },
+    {
+      "id": "area-蚊子-months",
+      "title": "蚊子 最近三个月区域捕获",
+      "type": "bar",
+      "unit": "只",
+      "metric": "蚊子",
+      "labels": [
+        "厂一 / 楼2 / 3 / 成品区",
+        "厂一 / 楼1 / 2 / 原料区",
+        "厂一 / 楼0 / 1 / 办公区",
+        "厂一 / 楼2 / 3 / 原料区",
+        "厂一 / 楼2 / 3 / 办公区",
+        "厂一 / 楼0 / 1 / 成品区东侧物流通道及原料接收区",
+        "厂一 / 楼1 / 2 / 成品区",
+        "厂一 / 楼1 / 2 / 办公区",
+        "厂一 / 仓库 / 2 / 内部缓冲区",
+        "厂一 / 主楼 / 1 / 建筑外环境",
+        "厂一 / 楼0 / 1 / 原料区",
+        "厂一 / 主楼 / 1 / 人流物流通道"
+      ],
+      "series": [
+        {
+          "name": "9月",
+          "values": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            2,
+            null,
+            null,
+            2,
+            null
+          ]
+        },
+        {
+          "name": "10月",
+          "values": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            2,
+            null,
+            null,
+            2,
+            null
+          ]
+        },
+        {
+          "name": "11月",
+          "values": [
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            2,
+            2,
+            null,
+            null,
+            2,
+            null
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "missing": false,
+      "section": "areas",
+      "rule": "confirmed",
+      "scope": "2026-09 至 2026-11。同名区域按厂区、建筑、楼层分开。",
+      "source": "monitoring-stats.records",
+      "note": "分组柱是捕获只数的分月合计，不是检查次数，也不是平均值。"
+    },
+    {
+      "id": "area-绿化飞虫-months",
+      "title": "绿化飞虫 最近三个月区域捕获",
+      "type": "bar",
+      "unit": "只",
+      "metric": "绿化飞虫",
+      "labels": [
+        "厂一 / 楼2 / 3 / 成品区",
+        "厂一 / 楼1 / 2 / 原料区",
+        "厂一 / 楼0 / 1 / 办公区",
+        "厂一 / 楼2 / 3 / 原料区",
+        "厂一 / 楼2 / 3 / 办公区",
+        "厂一 / 楼0 / 1 / 成品区东侧物流通道及原料接收区",
+        "厂一 / 楼1 / 2 / 成品区",
+        "厂一 / 楼1 / 2 / 办公区",
+        "厂一 / 仓库 / 2 / 内部缓冲区",
+        "厂一 / 主楼 / 1 / 建筑外环境",
+        "厂一 / 楼0 / 1 / 原料区",
+        "厂一 / 主楼 / 1 / 人流物流通道"
+      ],
+      "series": [
+        {
+          "name": "9月",
+          "values": [
+            0,
+            0,
+            18,
+            0,
+            0,
+            18,
+            0,
+            0,
+            null,
+            null,
+            18,
+            null
+          ]
+        },
+        {
+          "name": "10月",
+          "values": [
+            0,
+            0,
+            20,
+            0,
+            0,
+            20,
+            0,
+            0,
+            null,
+            null,
+            20,
+            null
+          ]
+        },
+        {
+          "name": "11月",
+          "values": [
+            0,
+            0,
+            22,
+            0,
+            0,
+            22,
+            0,
+            0,
+            null,
+            null,
+            22,
+            null
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "missing": false,
+      "section": "areas",
+      "rule": "confirmed",
+      "scope": "2026-09 至 2026-11。同名区域按厂区、建筑、楼层分开。",
+      "source": "monitoring-stats.records",
+      "note": "分组柱是捕获只数的分月合计，不是检查次数，也不是平均值。"
+    },
+    {
+      "id": "area-仓储害虫-months",
+      "title": "仓储害虫 最近三个月区域捕获",
+      "type": "bar",
+      "unit": "只",
+      "metric": "仓储害虫",
+      "labels": [
+        "厂一 / 楼2 / 3 / 成品区",
+        "厂一 / 楼1 / 2 / 原料区",
+        "厂一 / 楼0 / 1 / 办公区",
+        "厂一 / 楼2 / 3 / 原料区",
+        "厂一 / 楼2 / 3 / 办公区",
+        "厂一 / 楼0 / 1 / 成品区东侧物流通道及原料接收区",
+        "厂一 / 楼1 / 2 / 成品区",
+        "厂一 / 楼1 / 2 / 办公区",
+        "厂一 / 仓库 / 2 / 内部缓冲区",
+        "厂一 / 主楼 / 1 / 建筑外环境",
+        "厂一 / 楼0 / 1 / 原料区",
+        "厂一 / 主楼 / 1 / 人流物流通道"
+      ],
+      "series": [
+        {
+          "name": "9月",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            null,
+            0,
+            null
+          ]
+        },
+        {
+          "name": "10月",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            null,
+            0,
+            null
+          ]
+        },
+        {
+          "name": "11月",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            null,
+            0,
+            null
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "missing": false,
+      "section": "areas",
+      "rule": "confirmed",
+      "scope": "2026-09 至 2026-11。同名区域按厂区、建筑、楼层分开。",
+      "source": "monitoring-stats.records",
+      "note": "分组柱是捕获只数的分月合计，不是检查次数，也不是平均值。"
+    },
+    {
+      "id": "area-卫生性飞虫-months",
+      "title": "卫生性飞虫 最近三个月区域捕获",
+      "type": "bar",
+      "unit": "只",
+      "metric": "卫生性飞虫",
+      "labels": [
+        "厂一 / 楼2 / 3 / 成品区",
+        "厂一 / 楼1 / 2 / 原料区",
+        "厂一 / 楼0 / 1 / 办公区",
+        "厂一 / 楼2 / 3 / 原料区",
+        "厂一 / 楼2 / 3 / 办公区",
+        "厂一 / 楼0 / 1 / 成品区东侧物流通道及原料接收区",
+        "厂一 / 楼1 / 2 / 成品区",
+        "厂一 / 楼1 / 2 / 办公区",
+        "厂一 / 仓库 / 2 / 内部缓冲区",
+        "厂一 / 主楼 / 1 / 建筑外环境",
+        "厂一 / 楼0 / 1 / 原料区",
+        "厂一 / 主楼 / 1 / 人流物流通道"
+      ],
+      "series": [
+        {
+          "name": "9月",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            null,
+            0,
+            null
+          ]
+        },
+        {
+          "name": "10月",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            null,
+            0,
+            null
+          ]
+        },
+        {
+          "name": "11月",
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            null,
+            null,
+            0,
+            null
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "missing": false,
+      "section": "areas",
+      "rule": "confirmed",
+      "scope": "2026-09 至 2026-11。同名区域按厂区、建筑、楼层分开。",
+      "source": "monitoring-stats.records",
+      "note": "分组柱是捕获只数的分月合计，不是检查次数，也不是平均值。"
+    },
+    {
+      "id": "device-078ce965fb3193c72f010cf6855b57b95af1501aa92705eed470ed2ceda1c856",
+      "title": "MY-2 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            26
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            26
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 078ce965fb3193c72f010cf6855b57b95af1501aa92705eed470ed2ceda1c856。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-078ce965fb3193c72f010cf6855b57b95af1501aa92705eed470ed2ceda1c856-trend",
+      "title": "MY-2 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-0e1a2eeff41127d83dc77a128a07fd0033b6379a48f80bb346a364b80e441735",
+      "title": "MY-4 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            30
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            30
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 0e1a2eeff41127d83dc77a128a07fd0033b6379a48f80bb346a364b80e441735。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-0e1a2eeff41127d83dc77a128a07fd0033b6379a48f80bb346a364b80e441735-trend",
+      "title": "MY-4 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-19b93b29c337ab053620a001b344232749e9ebe16712d713ae123d0300b2a309",
+      "title": "MY-6 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            34
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            22
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            56
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 19b93b29c337ab053620a001b344232749e9ebe16712d713ae123d0300b2a309。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-19b93b29c337ab053620a001b344232749e9ebe16712d713ae123d0300b2a309-trend",
+      "title": "MY-6 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            24,
+            26,
+            28,
+            30,
+            32,
+            34
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            36,
+            40,
+            44,
+            48,
+            52,
+            56
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-2d4812f12681d839b6fee4b621842a2a8356ceb851f71bcc6797c9789a40b609",
+      "title": "MY-5 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            32
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            2
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            34
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 2d4812f12681d839b6fee4b621842a2a8356ceb851f71bcc6797c9789a40b609。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-2d4812f12681d839b6fee4b621842a2a8356ceb851f71bcc6797c9789a40b609-trend",
+      "title": "MY-5 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            22,
+            24,
+            26,
+            28,
+            30,
+            32
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            24,
+            26,
+            28,
+            30,
+            32,
+            34
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-3b4f0e6cbdca1ef9871608bd941af771dc71613821242bedbb722ad87185291d",
+      "title": "MY-8 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            38
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            38
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 3b4f0e6cbdca1ef9871608bd941af771dc71613821242bedbb722ad87185291d。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-3b4f0e6cbdca1ef9871608bd941af771dc71613821242bedbb722ad87185291d-trend",
+      "title": "MY-8 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-481baf3e3fafda57c04487073ce7392928f5b9f1ce4c1e0509bd1b353d03e984",
+      "title": "MY-0 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            22
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            22
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            44
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 481baf3e3fafda57c04487073ce7392928f5b9f1ce4c1e0509bd1b353d03e984。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-481baf3e3fafda57c04487073ce7392928f5b9f1ce4c1e0509bd1b353d03e984-trend",
+      "title": "MY-0 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            24,
+            28,
+            32,
+            36,
+            40,
+            44
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-6f6869dff21f9f0927b6a0d669e9d3c2e11d99380574918c53fc1469e127e882",
+      "title": "MY-1 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            24
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            2
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            26
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 6f6869dff21f9f0927b6a0d669e9d3c2e11d99380574918c53fc1469e127e882。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-6f6869dff21f9f0927b6a0d669e9d3c2e11d99380574918c53fc1469e127e882-trend",
+      "title": "MY-1 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-7173997e8332ccdc3eb833890c3558b0bd66d651ac188575354ee05dd98955e1",
+      "title": "MY-7 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            36
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            2
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            38
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 7173997e8332ccdc3eb833890c3558b0bd66d651ac188575354ee05dd98955e1。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-7173997e8332ccdc3eb833890c3558b0bd66d651ac188575354ee05dd98955e1-trend",
+      "title": "MY-7 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            26,
+            28,
+            30,
+            32,
+            34,
+            36
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            28,
+            30,
+            32,
+            34,
+            36,
+            38
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-7dc09a5615601aa9e953f3848c450eeb10150d01649b3eb15e809bd8d99acff7",
+      "title": "SB-内 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "老鼠",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            0
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "老鼠",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 7dc09a5615601aa9e953f3848c450eeb10150d01649b3eb15e809bd8d99acff7。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-7dc09a5615601aa9e953f3848c450eeb10150d01649b3eb15e809bd8d99acff7-trend",
+      "title": "SB-内 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "老鼠",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "老鼠",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-81fd9cc61d7a1e94a9e7c1012636dc8ba38d3f6d3c7869f235e67c7265966330",
+      "title": "SB-外 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "老鼠",
+          "values": [
+            3
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            3
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "老鼠",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 81fd9cc61d7a1e94a9e7c1012636dc8ba38d3f6d3c7869f235e67c7265966330。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-81fd9cc61d7a1e94a9e7c1012636dc8ba38d3f6d3c7869f235e67c7265966330-trend",
+      "title": "SB-外 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "老鼠",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            2,
+            3,
+            0,
+            1,
+            2,
+            3
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "老鼠",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-90c5541b49dd91faa63b4a49164675091eef839cafed7e32e4729cb1cc75b1b9",
+      "title": "MY-3 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            28
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            2
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            22
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            52
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 90c5541b49dd91faa63b4a49164675091eef839cafed7e32e4729cb1cc75b1b9。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-90c5541b49dd91faa63b4a49164675091eef839cafed7e32e4729cb1cc75b1b9-trend",
+      "title": "MY-3 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "苍蝇",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28
+          ]
+        },
+        {
+          "name": "蚊子",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "name": "绿化飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22
+          ]
+        },
+        {
+          "name": "仓储害虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "卫生性飞虫",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            32,
+            36,
+            40,
+            44,
+            48,
+            52
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "device-e686e88df98997fd937e812345d6457fcbd731833283d59b9395f52241813107",
+      "title": "SB-通道 本期各虫种",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备捕获",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "老鼠",
+          "values": [
+            1
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "老鼠",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。点位 e686e88df98997fd937e812345d6457fcbd731833283d59b9395f52241813107。",
+      "source": "monitoring-stats.devices",
+      "note": "各虫种曲线和合计曲线同时给出。合计是本期有效巡查的累计只数，不是算术平均。"
+    },
+    {
+      "id": "device-e686e88df98997fd937e812345d6457fcbd731833283d59b9395f52241813107-trend",
+      "title": "SB-通道 年度趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "单设备趋势",
+      "labels": [
+        "1月",
+        "2月",
+        "3月",
+        "4月",
+        "5月",
+        "6月",
+        "7月",
+        "8月",
+        "9月",
+        "10月",
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "老鼠",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "name": "合计",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "老鼠",
+        "合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "年度趋势从 2026-01-01 至 2026-11-30，不计入本期合计。本期只统计 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "本图可包含本期之前的月份，那些月份不进入本期合计。"
+    },
+    {
+      "id": "devices-compare",
+      "title": "选中设备本期合计对比",
+      "type": "bar",
+      "unit": "只",
+      "metric": "设备合计",
+      "labels": [
+        "MY-2",
+        "MY-4",
+        "MY-6",
+        "MY-5",
+        "MY-8",
+        "MY-0",
+        "MY-1",
+        "MY-7",
+        "SB-内",
+        "SB-外",
+        "MY-3",
+        "SB-通道"
+      ],
+      "series": [
+        {
+          "name": "本期合计",
+          "values": [
+            26,
+            30,
+            56,
+            34,
+            38,
+            44,
+            26,
+            38,
+            0,
+            3,
+            52,
+            1
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "本期合计"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "每台设备一个柱。设备超过 8 台时分页，不删点位。"
+    },
+    {
+      "id": "devices-rollup",
+      "title": "选中设备按虫种汇总",
+      "type": "bar",
+      "unit": "只",
+      "metric": "虫种汇总",
+      "labels": [
+        "苍蝇",
+        "蚊子",
+        "绿化飞虫",
+        "仓储害虫",
+        "卫生性飞虫",
+        "老鼠"
+      ],
+      "series": [
+        {
+          "name": "全部选中设备",
+          "values": [
+            270,
+            8,
+            66,
+            0,
+            0,
+            4
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "全部选中设备"
+      ],
+      "missing": false,
+      "section": "devices",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.devices",
+      "note": "这是各设备该虫种的合计，不是单灯平均。"
+    },
+    {
+      "id": "other-老鼠",
+      "title": "老鼠 捕获趋势",
+      "type": "line",
+      "unit": "只",
+      "metric": "老鼠",
+      "labels": [
+        "11月"
+      ],
+      "series": [
+        {
+          "name": "老鼠",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "老鼠"
+      ],
+      "missing": false,
+      "section": "otherPests",
+      "rule": "confirmed",
+      "scope": "本期 2026-11-01 至 2026-11-30。",
+      "source": "monitoring-stats.series",
+      "note": "只在有实际监测数量时生成。"
+    },
+    {
+      "id": "other-老鼠-area",
+      "title": "老鼠 区域分布",
+      "type": "bar",
+      "unit": "只",
+      "metric": "老鼠",
+      "labels": [
+        "厂一 / 楼2 / 3 / 成品区",
+        "厂一 / 楼1 / 2 / 原料区",
+        "厂一 / 楼0 / 1 / 办公区",
+        "厂一 / 楼2 / 3 / 原料区",
+        "厂一 / 楼2 / 3 / 办公区",
+        "厂一 / 楼0 / 1 / 成品区东侧物流通道及原料接收区",
+        "厂一 / 楼1 / 2 / 成品区",
+        "厂一 / 楼1 / 2 / 办公区",
+        "厂一 / 仓库 / 2 / 内部缓冲区",
+        "厂一 / 主楼 / 1 / 建筑外环境",
+        "厂一 / 楼0 / 1 / 原料区",
+        "厂一 / 主楼 / 1 / 人流物流通道"
+      ],
+      "series": [
+        {
+          "name": "老鼠",
+          "values": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            0,
+            3,
+            null,
+            1
+          ]
+        }
+      ],
+      "ruleId": "",
+      "legend": [
+        "老鼠"
+      ],
+      "missing": false,
+      "section": "otherPests",
+      "rule": "confirmed",
+      "scope": "",
+      "source": "monitoring-stats",
+      "note": "没有监测数据的区域留空。"
+    },
+    {
+      "id": "issue-pie",
+      "title": "问题区域分布",
+      "type": "pie",
+      "unit": "项",
+      "metric": "追踪问题",
+      "labels": [
+        "成品区"
+      ],
+      "series": [
+        {
+          "name": "追踪问题",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "ruleId": "improvementCutoff",
+      "legend": [
+        "追踪问题"
+      ],
+      "missing": false,
+      "section": "issues",
+      "rule": "logged",
+      "scope": "",
+      "source": "issue-stats.areas",
+      "note": "按截止日纳入追踪的问题数。截止状态判断尚未由老板确认。"
+    },
+    {
+      "id": "issue-bars",
+      "title": "各区域追踪、改善与复发",
+      "type": "bar",
+      "unit": "项",
+      "metric": "问题改善",
+      "labels": [
+        "成品区"
+      ],
+      "series": [
+        {
+          "name": "追踪问题数",
+          "values": [
+            1
+          ]
+        },
+        {
+          "name": "改善数",
+          "values": [
+            1
+          ]
+        },
+        {
+          "name": "复发问题数",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "ruleId": "improvementCutoff",
+      "legend": [
+        "追踪问题数",
+        "改善数",
+        "复发问题数"
+      ],
+      "missing": false,
+      "section": "issues",
+      "rule": "logged",
+      "scope": "",
+      "source": "issue-stats.areas",
+      "note": "复发问题数按问题编号去重。复发事件次数在文字中单独列出，两者不相等时以文字为准。"
+    }
+  ],
+  "comparison": {
+    "periodNote": "月报的上期是上一自然月，去年同期是上年同月。",
+    "applicable": {
+      "current": 348,
+      "yoy": {
+        "absolute": 171,
+        "relative": 96.61016949152543,
+        "pointChange": null,
+        "display": "96.61%",
+        "text": "+171只，+96.61%",
+        "baseline": 177,
+        "percent": "+96.61%"
+      },
+      "mom": {
+        "absolute": 25,
+        "relative": 7.739938080495357,
+        "pointChange": null,
+        "display": "7.74%",
+        "text": "+25只，+7.74%",
+        "baseline": 323,
+        "percent": "+7.74%"
+      }
+    },
+    "fly": {
+      "current": 344,
+      "yoy": {
+        "absolute": 172,
+        "relative": 100,
+        "pointChange": null,
+        "display": "100%",
+        "text": "+172只，+100%",
+        "baseline": 172,
+        "percent": "+100%"
+      },
+      "mom": {
+        "absolute": 24,
+        "relative": 7.5,
+        "pointChange": null,
+        "display": "7.5%",
+        "text": "+24只，+7.5%",
+        "baseline": 320,
+        "percent": "+7.5%"
+      }
+    },
+    "rodent": {
+      "current": 4,
+      "yoy": {
+        "absolute": -1,
+        "relative": -20,
+        "pointChange": null,
+        "display": "-20%",
+        "text": "-1只，-20%",
+        "baseline": 5,
+        "percent": "-20%"
+      },
+      "mom": {
+        "absolute": 1,
+        "relative": 33.33333333333333,
+        "pointChange": null,
+        "display": "33.333%",
+        "text": "+1只，+33.333%",
+        "baseline": 3,
+        "percent": "+33.333%"
+      }
+    },
+    "cockroach": {
+      "current": null,
+      "yoy": {
+        "absolute": null,
+        "relative": null,
+        "pointChange": null,
+        "display": "暂无对比数据",
+        "text": "暂无对比数据",
+        "baseline": null,
+        "percent": "暂无对比数据"
+      },
+      "mom": {
+        "absolute": null,
+        "relative": null,
+        "pointChange": null,
+        "display": "暂无对比数据",
+        "text": "暂无对比数据",
+        "baseline": null,
+        "percent": "暂无对比数据"
+      }
+    },
+    "issues": {
+      "current": 1,
+      "yoy": {
+        "absolute": 1,
+        "relative": null,
+        "pointChange": null,
+        "display": "不适用",
+        "text": "+1项，比例不适用",
+        "baseline": 0,
+        "percent": "不适用"
+      },
+      "mom": {
+        "absolute": 1,
+        "relative": null,
+        "pointChange": null,
+        "display": "不适用",
+        "text": "+1项，比例不适用",
+        "baseline": 0,
+        "percent": "不适用"
+      }
+    },
+    "current": 348,
+    "previous": 172,
+    "absolute": 171,
+    "yoyDisplay": "+96.61%",
+    "flyCurrent": 344,
+    "flyPrevious": 172,
+    "momAbsolute": 25,
+    "momDisplay": "+7.74%",
+    "mainSpecies": {
+      "name": "苍蝇",
+      "value": 270
+    },
+    "abnormal": [],
+    "stolen": []
+  },
+  "objectiveText": "本期适用捕获合计 348 只。上期 323 只。环比 +25只，+7.74%。去年同期 177 只。同比 +171只，+96.61%。主要捕获虫种 苍蝇 270 只。以上只说明统计结果，不解释天气、环境或虫害入侵原因。",
+  "narrative": {
+    "monitor": "",
+    "cause": "",
+    "analysis": "",
+    "measure": "",
+    "client": "",
+    "plan": ""
+  }
+}

@@ -98,6 +98,7 @@ await page.goto(server.base+'/PCO虫害监测分析.html',{waitUntil:'domcontent
 await page.locator('#customer').waitFor({timeout:15000});
 await page.locator('#customer').selectOption(customer.id);
 await page.locator('#preset').selectOption('custom');
+await page.locator('details summary').click();
 await page.locator('#grain').selectOption('day');
 await page.locator('#from').fill('2026-12-01');
 await page.locator('#to').fill('2026-12-31');

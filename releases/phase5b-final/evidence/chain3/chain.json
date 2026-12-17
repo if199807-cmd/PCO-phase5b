@@ -1,0 +1,121 @@
+{
+  "dataDir": "/tmp/simax-phase5b-8WeZX4",
+  "port": 32105,
+  "steps": [
+    {
+      "name": "员工账号",
+      "pass": true,
+      "input": "staff-a 与 staff-b",
+      "actual": "接口创建后由页面登录。当前页面没有单独的员工开户表单。",
+      "expected": "员工只能访问被授权客户",
+      "at": "2026-12-17T06:20:31.948Z"
+    },
+    {
+      "name": "流程A 乙方服务单位",
+      "pass": true,
+      "input": "阶段5B乙方 / LIC-5B",
+      "expected": "页面保存后共享库存在同一单位",
+      "actual": "28a7c7bf-eed9-49be-a1d6-4519d2781057",
+      "screenshot": "01-service-unit.png",
+      "at": "2026-12-17T06:20:41.664Z"
+    },
+    {
+      "name": "流程A 员工建客户并自动授权",
+      "pass": true,
+      "input": "阶段5B客户，关联阶段5B乙方",
+      "expected": "客户、乙方 ID 一致，员工甲自动获得该客户",
+      "actual": {
+        "customerId": "726fb6d5-bed5-43ff-bb5f-6bfbf51bca47",
+        "serviceUnitId": "28a7c7bf-eed9-49be-a1d6-4519d2781057",
+        "selectedUnit": "28a7c7bf-eed9-49be-a1d6-4519d2781057",
+        "grants": [
+          "726fb6d5-bed5-43ff-bb5f-6bfbf51bca47"
+        ]
+      },
+      "screenshot": "02-employee-customer.png",
+      "at": "2026-12-17T06:20:44.664Z"
+    },
+    {
+      "name": "员工乙不能访问员工甲的客户",
+      "pass": true,
+      "expected": "页面列表和直接接口都不返回该客户",
+      "actual": {
+        "api": 403,
+        "pageCount": 0
+      },
+      "screenshot": "03-staff-b-customers.png",
+      "at": "2026-12-17T06:20:47.334Z"
+    },
+    {
+      "name": "流程A 风险勘察带入",
+      "pass": true,
+      "expected": "勘察页客户和乙方与档案一致，并可以暂存",
+      "actual": {
+        "surveyName": "阶段5B客户",
+        "surveyLabel": "阶段5B乙方",
+        "saved": 200
+      },
+      "screenshot": "04-survey.png",
+      "at": "2026-12-17T06:20:48.893Z"
+    },
+    {
+      "name": "流程A 技术方案页面",
+      "pass": true,
+      "expected": "打开技术方案页",
+      "actual": "http://127.0.0.1:32105/PCO%E6%96%B9%E6%A1%88%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html",
+      "screenshot": "05-proposal.png",
+      "note": "本页未代填并归档正式方案",
+      "at": "2026-12-17T06:20:50.076Z"
+    },
+    {
+      "name": "流程A 合同页面带入乙方",
+      "pass": true,
+      "expected": "合同乙方名称来自所选服务单位",
+      "actual": "阶段5B乙方",
+      "screenshot": "06-contract.png",
+      "note": "未在本轮把合同签章归档。签章需要上传正式 PDF，本轮没有伪造签署。",
+      "at": "2026-12-17T06:20:51.522Z"
+    },
+    {
+      "name": "报告口径页面",
+      "pass": true,
+      "expected": "确认前能看到实际执行规则",
+      "actual": " 跨月工单归属：待确认。执行规则：已有巡查的任务按实际巡查日期计入统计月；完全没有巡查的任务按计划日期计入。服务日期和完工日期只作对照。未留痕时，这份口径会挡住整份正式客户报告。\n 鼠饵盗食率：待确认。执行规则：分子是去重后的盗食点位，分母是已判定点位。无法判断不计入无盗食，也不计入分母。 分子 去重盗食点位。分母 已判定点位。无法判断不计入无盗食。。\n 同",
+      "screenshot": "07-report-rules.png",
+      "at": "2026-12-17T06:20:51.772Z"
+    },
+    {
+      "name": "流程F 报告预览",
+      "pass": true,
+      "expected": "按该客户期间计算预览",
+      "actual": "已按当前期间和筛选重新计算。",
+      "screenshot": "08-report-preview.png",
+      "note": "该客户还没有完工巡检，预览不会含捕获量。",
+      "at": "2026-12-17T06:20:53.434Z"
+    },
+    {
+      "name": "固定样例",
+      "pass": true,
+      "expected": "344 对 172 为增加 172 只、增长 100%",
+      "actual": "+172只，+100%",
+      "file": "同比样例-344对172.pdf",
+      "at": "2026-12-17T06:20:55.246Z"
+    }
+  ],
+  "pages": [
+    "01-service-unit.png",
+    "02-employee-customer.png",
+    "03-staff-b-customers.png",
+    "04-survey.png",
+    "05-proposal.png",
+    "06-contract.png",
+    "07-report-rules.png",
+    "08-report-preview.png"
+  ],
+  "limits": [
+    "手机扫码和 HTTPS 标签没有在本机执行，不记为通过。",
+    "真实 SMTP 没有连接，邮件仍为 mock。",
+    "历史数据库未提供。"
+  ],
+  "status": "PASS"
+}

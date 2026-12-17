@@ -146,6 +146,9 @@ export function createServiceReportStore({run,get,all,transaction,fail,authorize
       internalCapture:internal.applicableTotal,
       validWorkorderCount:stats.validWorkorderCount,
       workorderIds:includedOrders.map(item=>item.id),
+      // Include revisions even if corrected counts leave the aggregate unchanged.
+      historyDigest:hash(JSON.stringify([trend,previousTrend,previousPeriod,momPeriod].map(window=>
+        window?.records.map(row=>[row.workorderId,row.facilityId,row.version,row.observedOn,row.counts])))),
       inspectionRefs:stats.records.map(row=>({workorderId:row.workorderId,facilityId:row.facilityId,version:row.version,observedOn:row.observedOn})),
       coverage:stats.coverage,
       totals:stats.totals,
@@ -181,7 +184,11 @@ export function createServiceReportStore({run,get,all,transaction,fail,authorize
       formalCapture:snapshot?.formalCapture??null,
       totals:snapshot?.totals||{},
       refs:(snapshot?.inspectionRefs||[]).map(item=>[item.workorderId,item.facilityId,item.version,item.observedOn]),
-      issues:[snapshot?.issues?.trackedCount??null,snapshot?.issues?.improvedCount??null,snapshot?.issues?.rate??null,snapshot?.issues?.recurrence?.recurredIssueCount??null],
+      history:snapshot.historyDigest,
+      comparison:snapshot.comparison,
+      issues:snapshot.issues,
+      coverage:snapshot.coverage,
+      charts:snapshot.charts?.map(({rule,...data})=>data),
     }));
   }
   function nextRevision(u,groupId){

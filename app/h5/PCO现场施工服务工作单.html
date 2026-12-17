@@ -1769,6 +1769,10 @@ async function pickPlan(){
         dialog.close();
         if(done){
           try{
+            if(sharedServiceEnabled&&wo.sharedId&&wo.sharedStatus==='done'){
+              await enterHistory(await sharedArchiveItem(wo));
+              return;
+            }
             const item=await ServiceArchive.get(archiveKey(plan.meta.cust,plan.meta.cNo,wo.no));
             const legacy=BusinessRecords.records(LS).find(row=>row.meta?.workorderNo===wo.no&&row.meta?.contractNo===plan.meta.cNo&&row.meta?.cust===plan.meta.cust&&isCompletedService(row));
             if(item||legacy) await enterHistory(item||{record:legacy});

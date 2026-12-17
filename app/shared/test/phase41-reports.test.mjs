@@ -197,6 +197,16 @@ test('phase 4.1 report permissions, versions, charts and pdf',async t=>{
     lastOrder=await inspect(previewContract.id,'WO-'+name,date,[{facilityId:previewLamp.id,counts:counts({苍蝇:amount})}]);
     await finish(previewCustomer.id,previewContract.id,lastOrder,date);
   }
+  const prior=await inspect(previewContract.id,'WO-history','2025-11-03',[{facilityId:previewLamp.id,counts:counts({苍蝇:7})}]);
+  await finish(previewCustomer.id,previewContract.id,prior,'2025-11-03');
+  const historical=await ok('POST','service-reports',{customerId:previewCustomer.id,type:'monthly',from:'2026-11-01',to:'2026-11-30'},admin,{'Idempotency-Key':'history-draft'});
+  assert.equal(historical.snapshot.comparison.fly.yoy.baseline,7);
+  const priorData=JSON.parse(backend.db.prepare('SELECT data FROM inspections WHERE workorder=? AND facility=?').get(prior.id,previewLamp.id).data);
+  priorData.counts.苍蝇=9;
+  backend.db.prepare('UPDATE inspections SET version=version+1,data=? WHERE workorder=? AND facility=?').run(JSON.stringify(priorData),prior.id,previewLamp.id);
+  const staleHistory=await call('POST','service-reports/'+historical.id+'/archive',{version:historical.version,ruleDecision:'internal-candidate'},admin,{'Idempotency-Key':'history-archive'});
+  assert.equal(staleHistory.status,409);
+  assert.equal(staleHistory.value.code,'DATA_CHANGED');
   const changeDraft=await ok('POST','service-reports',{customerId:previewCustomer.id,type:'monthly',from:'2026-11-01',to:'2026-11-30',narrative:{monitor:'保留说明'},sections:['cover','flying','devices']},admin,{'Idempotency-Key':'p41-change-draft'});
   assert.equal(changeDraft.snapshot.formalCapture,53);
   const point=changeDraft.charts.find(chart=>chart.id==='device-'+previewLamp.id).series.find(item=>item.name==='合计').values;

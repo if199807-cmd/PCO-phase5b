@@ -1,0 +1,71 @@
+{
+  "archivedVersion": 1,
+  "fileId": "cc314504-0b1f-4d93-9517-99daf40366b8",
+  "failed": {
+    "id": "660ed23e-0ea9-4db8-b31d-3835de312ea6",
+    "customerId": "bb7ee83e-03d4-4dec-9f12-1a34a3a77fb5",
+    "customerName": "阶段35验收客户",
+    "contractId": "5a43c743-8d06-43e5-937e-58e0c74cad3d",
+    "workorderId": "4c894a8f-0d8d-4d4d-9e7a-d745d975b4f7",
+    "workorderNo": "WO-MAIL",
+    "serviceDate": "2026-12-02",
+    "recordType": "service-record",
+    "recordId": "4c894a8f-0d8d-4d4d-9e7a-d745d975b4f7",
+    "fileId": "cc314504-0b1f-4d93-9517-99daf40366b8",
+    "archiveVersion": 1,
+    "pdfDigest": "95839d7aa037dfb3a2d1dc7995da09da3d5eb4c317220ae60c356ef7e41f5edc",
+    "reportRevision": null,
+    "reportGroupId": null,
+    "filename": "WO-MAIL_V1.pdf",
+    "size": 26,
+    "from": "sxico@xicopco.cn",
+    "fromName": "希科智控",
+    "to": [
+      "owner@example.com"
+    ],
+    "cc": [
+      "cc@example.com"
+    ],
+    "subject": "失败样例",
+    "body": "模拟失败",
+    "createdBy": "b13ed92e-7ae9-4ad1-bfcb-2ecab9f4af58",
+    "createdByName": "admin",
+    "createdAt": "2026-12-17T06:19:02.048Z",
+    "updatedAt": "2026-12-17T06:19:02.055Z",
+    "startedAt": "2026-12-17T06:19:02.048Z",
+    "finishedAt": "2026-12-17T06:19:02.055Z",
+    "status": "发送失败",
+    "messageId": "",
+    "accepted": [],
+    "rejected": [],
+    "failureReason": "邮件服务器拒绝发送",
+    "attemptCount": 1,
+    "attempts": [
+      {
+        "at": "2026-12-17T06:19:02.048Z",
+        "status": "发送中"
+      },
+      {
+        "at": "2026-12-17T06:19:02.055Z",
+        "status": "发送失败",
+        "messageId": "",
+        "failureReason": "邮件服务器拒绝发送"
+      }
+    ],
+    "simulated": true,
+    "mailMode": "mock",
+    "resendOf": null,
+    "requestKey": "3f8d8ab0-61f0-486d-ac3e-c8d3be5016d2",
+    "version": 2,
+    "redirectedToTest": false,
+    "intendedTo": [
+      "owner@example.com"
+    ],
+    "intendedCc": [
+      "cc@example.com"
+    ],
+    "actualTo": [],
+    "actualCc": [],
+    "smtpAccepted": false
+  }
+}

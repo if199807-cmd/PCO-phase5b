@@ -1,7 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {existsSync,mkdtempSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {existsSync,readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {buildReportDocument} from './report-document.mjs';
 
@@ -133,6 +131,7 @@ export async function closeReportRenderer(){
 
 function printJob(task){
   const run=queue.then(async()=>{
+    clearTimeout(closeTimer);
     stats.active+=1;
     if(stats.active>stats.maxActive)stats.maxActive=stats.active;
     rememberMemory();
@@ -186,11 +185,14 @@ export function buildReportPdf(model={}){
     if(signal?.cancelled){await closeReportRenderer();throw Object.assign(new Error('报告 PDF 生成超时，已停止本次任务并释放浏览器。'),{status:409,code:'PDF_RENDER_TIMEOUT'});}
     stats.browserPid=browser.process?.()?.pid||stats.browserPid;
     const page=await browser.newPage();
-    const dir=mkdtempSync(join(tmpdir(),'simax-report-'));
-    const file=join(dir,'report.html');
     try{
-      writeFileSync(file,styled);
-      await page.goto(pathToFileURL(file).href,{waitUntil:'load',timeout:printTimeout()});
+      // Render in memory. Only the configured font is available to the print page.
+      const fontUrl='https://report.invalid/font.ttf';
+      await page.route('**/*',route=>route.request().url()===fontUrl
+        ?route.fulfill({path:font.path,contentType:'font/ttf',headers:{'Access-Control-Allow-Origin':'*'}})
+        :route.abort());
+      await page.setContent(styled.replaceAll(pathToFileURL(font.path).href,fontUrl),{waitUntil:'load',timeout:printTimeout()});
+      await page.evaluate(()=>document.fonts.ready.then(()=>true));
       const pdf=await page.pdf({
         format:'A4',printBackground:true,preferCSSPageSize:true,
         margin:{top:'0',right:'0',bottom:'0',left:'0'},
@@ -199,7 +201,6 @@ export function buildReportPdf(model={}){
       return Buffer.from(pdf);
     }finally{
       await page.close().catch(()=>{});
-      rmSync(dir,{recursive:true,force:true});
     }
   });
 }

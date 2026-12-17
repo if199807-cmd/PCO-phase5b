@@ -10,20 +10,20 @@
   #detailWrap table{width:max-content;min-width:100%;border-collapse:collapse}
   #detailWrap th,#detailWrap td{border-bottom:1px solid #d7e3ea;padding:6px 8px;text-align:left;font-size:13px;white-space:nowrap}
 </style>
+<link rel="stylesheet" href="web.css">
+<link rel="stylesheet" href="report-pages.css">
 </head>
-<body class="stage5-patrol">
-<header class="s5-patrol-header">
-  <a class="s5-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span>Simax 1.0</span></a>
-  <div class="s5-inline"><a class="s5-button" href="PCO报告智能模块.html">服务报告</a><a class="s5-button" href="PCO工作台.html">返回工作台</a></div>
-</header>
+<body class="web business stage5-patrol"><nav class="web-nav" data-current="report" aria-label="业务导航"><a class="web-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span><strong>Simax1.0</strong><small>虫害防制作业系统</small></span></a><div class="web-links"></div></nav>
+
 <main class="s5-patrol-main">
   <div class="s5-page-title"><div><h1>虫害监测分析</h1><p id="scopeNote">内部监测与正式报告候选分开计算，数据来自共享巡查当前记录。</p></div></div>
+  <div class="shortcuts"><a class="s5-button" href="PCO专业服务报告.html">专业服务报告</a><a class="s5-button" href="PCO报告智能模块.html">服务报告</a><a class="s5-button" href="PCO工作台.html">返回工作台</a></div>
   <p id="status" class="s5-message" role="status">正在连接共享服务…</p>
   <section class="s5-card">
-    <div class="s5-grid s5-scope">
-      <label>客户<select id="customer"></select></label>
-      <label>合同<select id="contract"><option value="">全部合同</option></select></label>
-      <label>时间<select id="preset">
+    <h2>统计筛选</h2>
+<div class="s5-grid s5-scope"><label>客户<select id="customer"></select></label>
+<label>合同<select id="contract"><option value="">全部合同</option></select></label>
+<label>时间<select id="preset">
         <option value="month">本月</option>
         <option value="last-month">上月</option>
         <option value="quarter">本季度</option>
@@ -32,30 +32,40 @@
         <option value="twelve">最近12个月</option>
         <option value="custom">自定义</option>
       </select></label>
-      <label>开始<input id="from" type="date"></label>
-      <label>结束<input id="to" type="date"></label>
-      <label>范围<select id="scope"><option value="internal">内部监测</option><option value="formal">正式报告候选</option></select></label>
+<label>范围<select id="scope"><option value="internal">内部监测</option><option value="formal">正式报告候选</option></select></label>
+<label>虫种<select id="pest"><option value="">全部虫种</option></select></label>
+<label>设施类型<select id="facilityType"><option value="">全部类型</option></select></label>
+<label>开始<input id="from" type="date"></label>
+<label>结束<input id="to" type="date"></label></div>
+<details><summary>高级筛选</summary><div class="s5-grid s5-scope">
+
+
+
+
+
+
       <label>粒度<select id="grain"><option value="month">月</option><option value="quarter">季</option><option value="year">年</option><option value="day">日</option></select></label>
       <label>对比<select id="compare"><option value="">不对比</option><option value="mom">环比</option><option value="yoy">同比</option></select></label>
-      <label>虫种<select id="pest"><option value="">全部虫种</option></select></label>
+
       <label>防线<select id="defense"><option value="">全部防线</option><option value="outer">第一道防线</option><option value="passage">第二道防线</option><option value="buffer">第三道防线</option><option value="unset">未划分</option><option value="unrecorded">当时未记录</option></select></label>
       <label>厂区<select id="site"><option value="">全部厂区</option></select></label>
       <label>建筑<select id="building"><option value="">全部建筑</option></select></label>
       <label>楼层<select id="floor"><option value="">全部楼层</option></select></label>
-      <label>设施类型<select id="facilityType"><option value="">全部类型</option></select></label>
+
       <label>工单<select id="workorder"><option value="">全部工单</option></select></label>
       <label>区域<select id="areaPick"><option value="">全部区域</option></select></label>
       <label>区域搜索<input id="areaSearch" type="search" placeholder="按厂区、建筑、楼层或区域筛选"></label>
       <label>点位搜索<input id="facilitySearch" type="search" placeholder="设备编号或名称"></label>
-    </div>
+    </div></details>
     <p class="s5-muted">未勾选任何点位时，统计当前筛选下的全部设备。勾选后只统计已勾选设备。</p>
     <div class="s5-inline">
       <button id="reload" type="button" class="s5-primary">刷新统计</button>
       <button id="selectAll" type="button">全选点位</button>
       <button id="clearFacilities" type="button">清空点位</button>
     </div>
-    <div id="facilities" class="s5-grid"></div>
+    <span id="picked" aria-live="polite"></span><div id="facilities" class="s5-grid"></div>
   </section>
+  <div id="metrics" class="s5-metrics"></div>
   <nav class="s5-tabs" aria-label="分析分类">
     <button type="button" data-tab="overview" aria-pressed="true">综合监测概览</button>
     <button type="button" data-tab="device">单设备历史</button>
@@ -66,7 +76,7 @@
     <button type="button" data-tab="detail">监测数据明细</button>
   </nav>
   <section class="s5-card">
-    <div id="metrics" class="s5-metrics"></div>
+
     <p id="rules" class="s5-muted"></p>
     <p id="traceNote" class="s5-muted"></p>
     <p id="curveNote" class="s5-muted"></p>
@@ -338,15 +348,17 @@ function fillSelect(id,values,blank){
   $(id).replaceChildren(new Option(blank,''),...values.map(value=>new Option(value,value)));
   if(values.includes(current))$(id).value=current;
 }
+function showPicked(){$('picked').textContent='已选 '+state.selectedIds.size+' 个点位';}
 function renderFacilities(){
+  showPicked();
   const word=$('facilitySearch').value.trim();
   const rows=state.facilities.filter(row=>!word||[row.code,row.name,row.id,row.type].some(value=>String(value||'').includes(word)));
   $('facilities').replaceChildren(...rows.map(row=>{
     const label=document.createElement('label');
     const input=document.createElement('input');
     input.type='checkbox';input.value=row.id;input.checked=state.selectedIds.has(row.id);
-    input.onchange=()=>{if(input.checked)state.selectedIds.add(row.id);else state.selectedIds.delete(row.id);};
-    label.append(input,document.createTextNode((row.code||row.id)+' '+(row.type||'')));
+    input.onchange=()=>{if(input.checked)state.selectedIds.add(row.id);else state.selectedIds.delete(row.id);showPicked();};
+    label.append(input,document.createTextNode([row.code||row.id,row.type,row.area].filter(Boolean).join(' · ')));
     return label;
   }));
 }
@@ -410,7 +422,7 @@ $('customer').onchange=async()=>{
   await refreshContracts();await loadFacilities();await loadWorkorders();
 };
 $('reload').onclick=()=>{state.page=1;state.trace=null;loadStats().catch(error=>{$('status').textContent=error.message;});};
-$('selectAll').onclick=()=>{document.querySelectorAll('#facilities input').forEach(item=>{item.checked=true;state.selectedIds.add(item.value);});};
+$('selectAll').onclick=()=>{document.querySelectorAll('#facilities input').forEach(item=>{item.checked=true;state.selectedIds.add(item.value);});showPicked();};
 $('clearFacilities').onclick=()=>{state.selectedIds.clear();renderFacilities();};
 $('facilitySearch').oninput=()=>renderFacilities();
 $('areaSearch').oninput=()=>renderAreas();
@@ -426,5 +438,10 @@ $('chartLine').onclick=()=>{
 };
 boot().catch(error=>{$('status').textContent=error.message||'无法连接共享服务';});
 </script>
+<script src="js/module-catalog.js"></script>
+<script src="js/account-forms.js"></script>
+<script src="js/simax-auth.js"></script>
+<script src="js/auth-guard.js" data-module="report"></script>
+<script src="js/report-nav.js"></script>
 </body>
 </html>

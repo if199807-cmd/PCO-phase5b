@@ -1,0 +1,50 @@
+@media screen {
+  .report-actions,.shortcuts {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .web .report-actions :is(a,#btnPreview),.business .shortcuts a,.business button.alt {
+    display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;
+    background:#e5f5f2;color:#086b63;border:1px solid #94ccc4;border-radius:8px;
+    text-decoration:none;font:600 14px/20px var(--web-font);padding:9px 13px;margin:0;min-height:40px;
+  }
+  .web .report-actions :is(a,#btnPreview):hover,.business .shortcuts a:hover{background:#d0ede8}
+  .business .shortcuts [hidden]{display:none}
+  body.business{background:#edf4f9;color:#19354a}
+  .business main{max-width:1380px;margin:auto;padding:20px clamp(12px,2vw,28px);box-sizing:border-box}
+  .business :is(.card,.s5-card){background:white;border:1px solid #d9e4eb;border-radius:12px;padding:16px;margin:14px 0;overflow:auto}
+  .business h1{font-size:24px;margin:0}
+  .business h2{font-size:18px;margin:0 0 12px}
+  .business :is(.grid,.s5-scope){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+  .business label{min-width:0;font-size:14px;color:#44596a;margin:0}
+  .business :is(select,input:not([type=checkbox],[type=radio]),textarea){max-width:100%;min-width:0;min-height:40px;border:1px solid #cfdae2;border-radius:7px;font-size:15px;padding:7px}
+  .business input[type=checkbox]{width:18px;height:18px;flex:none;margin:0}
+  .business summary{cursor:pointer;color:#08796e;padding:12px 0}
+  .business .s5-metrics{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+  .business .s5-metrics div{background:white;border:1px solid #d9e4eb;padding:14px}
+  .business .s5-metrics strong{color:#08796e}
+  .business:has(#bucket) #metrics div:nth-child(2) strong,td[data-status="待整改"]{color:#ab5108}
+  .business:has(#bucket) #metrics div:nth-child(3) strong,td[data-status="待复查"]{color:#215ab4}
+  .business:has(#bucket) #metrics div:nth-child(4) strong{color:#b52632}
+  td[data-status="已改善"]{color:#08796e}
+  td[data-status]{font-weight:700;white-space:nowrap}
+  .business button:is(#create,#preview,#reload,.s5-primary):not(:disabled){--button-bg:#08796e;--button-ink:white;--button-border:#08796e}
+  .web .report-actions{flex-wrap:wrap;justify-content:flex-start}
+  .web .report-actions :is(.web-button-link,#btnPreview){height:42px;white-space:nowrap}
+  .business div#facilities{max-height:240px;overflow:auto;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+  .business div#facilities label{display:flex;align-items:center;gap:8px;padding:10px;background:#f3f8fb;overflow-wrap:anywhere;border-radius:8px}
+  .business div#facilities label:has(:checked){background:#dcf3ed}
+  .business .s5-tabs{display:flex;overflow:auto;flex-wrap:nowrap}
+  .business .s5-tabs button{flex:none}
+  .business .note,.business .s5-muted{font-size:14px;line-height:1.6}
+  .business .preview-scroll{overflow:auto;max-height:80vh}
+  .professional #monthValue{width:auto}
+  .professional table{min-width:760px;font-size:14px}
+  .business dialog{max-height:88vh;overflow:auto}
+}
+@media screen and (max-width:650px){
+  .web .report-actions :is(.web-button-link,#btnPreview){font-size:13px;padding:0 8px}
+  .business .s5-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .business :is(.grid,.s5-scope){grid-template-columns:1fr}
+  .business .web-links{overflow-x:auto}
+  .business .web-links a{flex:none}
+  .business h1{font-size:21px}
+  .business :is(button,.s5-button){min-height:42px}
+}

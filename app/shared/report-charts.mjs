@@ -113,13 +113,13 @@ export function ruleDigest(rule){
 export function ruleLogMatches(log,rule){
   return !!log&&log.status==='logged'&&!!log.ruleDigest&&log.ruleDigest===ruleDigest(rule);
 }
-function comparedSide(enabled,current,baseline){
+function comparedSide(enabled,current,baseline,unit){
   if(!enabled)return {baseline:null,absolute:null,relative:null,display:'不适用',percent:'不适用',text:'不适用'};
-  const change=formatComparison(current,baseline);
+  const change=formatComparison(current,baseline,unit);
   return {...change,baseline:baseline??null,percent:change.relative==null?change.display:change.text.slice(change.text.lastIndexOf('，')+1)};
 }
-function metricChange(enabled,current,yoyValue,momValue,yoyOn,momOn){
-  return {current:current??null,yoy:comparedSide(enabled&&yoyOn,current??null,yoyValue??null),mom:comparedSide(enabled&&momOn,current??null,momValue??null)};
+function metricChange(enabled,current,yoyValue,momValue,yoyOn,momOn,unit){
+  return {current:current??null,yoy:comparedSide(enabled&&yoyOn,current??null,yoyValue??null,unit),mom:comparedSide(enabled&&momOn,current??null,momValue??null,unit)};
 }
 export function buildReportModel({period,trend,previousTrend,previousPeriod,momPeriod,compareWindows,reportType,codes,from,to}){
   const charts=[];
@@ -327,10 +327,10 @@ export function buildReportModel({period,trend,previousTrend,previousPeriod,momP
   const momOn=compareWindows?compareWindows.mom!==false:true;
   const applicable=metricChange(true,period.applicableTotal??null,previousPeriod?.applicableTotal??null,momPeriod?.applicableTotal??null,yoyOn,momOn);
   const fly=metricChange(true,period.flyLampTotal??null,previousPeriod?.flyLampTotal??null,momPeriod?.flyLampTotal??null,yoyOn,momOn);
-  const rodent=metricChange(true,period.rodent?.actualCount??null,previousPeriod?.rodent?.actualCount??null,momPeriod?.rodent?.actualCount??null,yoyOn,momOn);
+  const rodent=metricChange(true,rodentActual(period),rodentActual(previousPeriod),rodentActual(momPeriod),yoyOn,momOn);
   const cockroach=metricChange(true,period.totals?.蟑螂??null,previousPeriod?.totals?.蟑螂??null,momPeriod?.totals?.蟑螂??null,yoyOn,momOn);
   const issueCurrent=period.issues?.trackedCount??null;
-  const issues=metricChange(true,issueCurrent,compareWindows?.yoyIssues??null,compareWindows?.momIssues??null,yoyOn,momOn);
+  const issues=metricChange(true,issueCurrent,compareWindows?.yoyIssues??null,compareWindows?.momIssues??null,yoyOn,momOn,'项');
   let mainSpecies=null;
   for(const [name,value] of Object.entries(period.totals||{})){
     if(SKIP.has(name)||value==null)continue;
@@ -408,7 +408,7 @@ export function presentReport({snapshot,sections,narrative,decision,chartMode,sc
     const cell=(snapshot?.defenseTrends?.[key]||[]).find(item=>item.period===String(snapshot?.to||'').slice(0,7));
     if(!omit&&cell?.bait?.rateDisplay)rodentLines.push(line(label+' 本期建议盗食率 '+cell.bait.rateDisplay+'。分子为去重盗食点位，分母为已判定点位。','bait-rate'));
     if(!omit&&cell?.rodent?.recommendedRateDisplay)rodentLines.push(line(label+' 本期建议捕获率 '+cell.rodent.recommendedRateDisplay+'。分母为粘鼠板、鼠笼、捕鼠器。','capture-rate'));
-    if(cell?.rodent?.actualCount!=null&&cell?.rodent?.trapFacilityCount)rodentLines.push(label+' 本期实际捕获 '+cell.rodent.actualCount+' 只。');
+    if(rodentActual(cell)!=null)rodentLines.push(label+' 本期实际捕获 '+cell.rodent.actualCount+' 只。');
     const abnormal=(cell?.rodent?.abnormalFacilityIds||[]).map(id=>codeOf(snapshot?.codes,id));
     if(abnormal.length)rodentLines.push(label+' 异常设备 '+abnormal.join('、')+'。');
   }

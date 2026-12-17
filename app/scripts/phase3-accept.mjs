@@ -93,6 +93,7 @@ await page.getByRole('button',{name:'详情'}).first().click();
 await page.getByText('整改与复查').waitFor({timeout:10000});
 await page.screenshot({path:join(evidence,'issue-detail.png')});
 await page.locator('#closeDetail').click();
+await page.locator('details summary').click();
 await page.locator('#from').fill('2026-12-01');
 await page.locator('#to').fill('2026-12-31');
 await page.getByRole('button',{name:'整改统计分析'}).click();

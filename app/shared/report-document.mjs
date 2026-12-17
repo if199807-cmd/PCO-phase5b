@@ -311,11 +311,13 @@ function changeText(side){
 }
 function comparisonTable(snapshot,model){
   const compare=snapshot?.comparison||{};
+  const captured=compare.rodent ? compare.rodent.current : (snapshot?.rodent?.monitoredCount ? snapshot.rodent.actualCount : null);
+  const rodentText=captured==null?'暂无数据':String(captured);
   const headers=['监测项目','本期','上期','环比','去年同期','同比'];
   if(!compare.fly){
     const rows=[
       ['飞虫捕获',countText(compare.flyCurrent??snapshot?.flyLampTotal),'暂无对比数据','暂无对比数据',num(compare.flyPrevious)==null?'暂无对比数据':String(compare.flyPrevious),compare.yoyDisplay||'暂无对比数据'],
-      ['鼠类捕获',countText(snapshot?.rodent?.actualCount),'暂无对比数据','暂无对比数据','暂无对比数据','暂无对比数据'],
+      ['鼠类捕获',rodentText,'暂无对比数据','暂无对比数据','暂无对比数据','暂无对比数据'],
       ['蟑螂捕获',countText(snapshot?.totals?.蟑螂),'暂无对比数据','暂无对比数据','暂无对比数据','暂无对比数据'],
       ['检核问题',cutoffCleared(snapshot,model)?countText(snapshot?.issues?.trackedCount):'未纳入正式稿','未纳入正式稿','未纳入正式稿','未纳入正式稿','未纳入正式稿'],
     ];
@@ -324,7 +326,7 @@ function comparisonTable(snapshot,model){
   const issue=cutoffCleared(snapshot,model)?compare.issues:null;
   const rows=[
     ['飞虫捕获',countText(compare.fly.current),baseText(compare.fly.mom),changeText(compare.fly.mom),baseText(compare.fly.yoy),changeText(compare.fly.yoy)],
-    ['鼠类捕获',countText(compare.rodent?.current??snapshot?.rodent?.actualCount),baseText(compare.rodent?.mom),changeText(compare.rodent?.mom),baseText(compare.rodent?.yoy),changeText(compare.rodent?.yoy)],
+    ['鼠类捕获',rodentText,baseText(compare.rodent?.mom),changeText(compare.rodent?.mom),baseText(compare.rodent?.yoy),changeText(compare.rodent?.yoy)],
     ['蟑螂捕获',countText(compare.cockroach?.current??snapshot?.totals?.蟑螂),baseText(compare.cockroach?.mom),changeText(compare.cockroach?.mom),baseText(compare.cockroach?.yoy),changeText(compare.cockroach?.yoy)],
     issue?['检核问题',countText(issue.current),baseText(issue.mom),changeText(issue.mom),baseText(issue.yoy),changeText(issue.yoy)]:['检核问题','未纳入正式稿','未纳入正式稿','未纳入正式稿','未纳入正式稿','未纳入正式稿'],
   ];

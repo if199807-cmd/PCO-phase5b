@@ -136,3 +136,15 @@ test('checked facilities without monitoring fields are not valid monitoring faci
   assert.equal(stats.totals.苍蝇,4);
   assert.equal(stats.applicableTotal,4);
 });
+
+test('检核问题按项对比，鼠类无监测与零捕获分开呈现',()=>{
+  for(const monitoredCount of [0,1]){
+    const period={totals:{},devices:[],series:[],issues:{trackedCount:3},rodent:{trapFacilityCount:1,monitoredCount,actualCount:0}};
+    const {comparison}=buildReportModel({period,trend:{series:[]},compareWindows:{yoyIssues:1,momIssues:2},codes:{},from:'2026-11-01',to:'2026-11-30'});
+    assert.equal(comparison.issues.yoy.text,'+2项，+200%');
+    assert.equal(comparison.issues.mom.text,'+1项，+50%');
+    assert.equal(comparison.rodent.current,monitoredCount?0:null);
+    const html=buildReportDocument({template:'standard',snapshot:{...period,comparison,coverage:{}},blocks:[{tag:'execution'}],charts:[]});
+    assert.ok(html.includes('鼠类捕获</td><td>'+(monitoredCount?'0':'暂无数据')+'</td>'));
+  }
+});

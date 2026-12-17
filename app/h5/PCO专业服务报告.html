@@ -25,11 +25,12 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px
 #previewBox{transform-origin:top left}
 .page{border:1px solid #d5deea;border-radius:12px;padding:16px;margin:10px 0;background:#fff;min-height:240px}
 </style>
+<link rel="stylesheet" href="web.css">
+<link rel="stylesheet" href="report-pages.css">
 </head>
-<body>
-<header><img src="assets/xico-print-logo.png" alt="希科智控" style="height:64px;width:auto;background:#fff;border-radius:6px;padding:4px"><h1>专业服务报告</h1><p>月报、季报和年报按已完工工单统计。尚未确认的口径会标明，不能自动变成正式确认口径。<a href="PCO报告智能模块.html">返回原服务报告</a></p></header>
-<main>
-<section class="card" id="step1"><h2>报告设置</h2>
+<body class="web business professional"><nav class="web-nav" data-current="report" aria-label="业务导航"><a class="web-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span><strong>Simax1.0</strong><small>虫害防制作业系统</small></span></a><div class="web-links"></div></nav>
+<main><h1>专业服务报告</h1><div class="shortcuts"><a href="PCO报告智能模块.html">返回服务报告</a><a href="PCO虫害监测分析.html">虫害监测分析</a></div><p class="note">按已完工工单统计，未确认的口径不能自动转为正式确认。</p>
+<section class="card" id="step1"><h2>一、报告基本信息</h2>
 <div class="grid">
 <label>客户<select id="customer"></select></label>
 <label>合同（可多选）<select id="contracts" multiple size="4"></select></label>
@@ -48,7 +49,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px
 <input id="monthValue" type="month" value="2026-11">
 </p>
 </section>
-<section class="card"><h2>统计筛选</h2>
+<section class="card"><h2>二、报告统计范围</h2>
 <div class="grid">
 <label>厂区<select id="site"><option value="">全部</option></select></label>
 <label>建筑<select id="building"><option value="">全部</option></select></label>
@@ -64,16 +65,16 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px
 <p><button type="button" id="selectAll">全选当前设备</button><button type="button" class="alt" id="clearDevices">清空设备</button></p>
 <p class="note">这里的条件会传给统一统计服务。趋势图可以包含年初至报告月，本期合计只统计上面的起止日期。</p>
 </section>
-<section class="card"><h2>章节</h2>
+<section class="card"><h2>三、报告章节</h2>
 <div class="checks" id="sections"></div>
 </section>
-<section class="card"><h2>统计口径确认</h2>
+<section class="card"><h2>四、统计口径确认</h2>
 <div id="rules" class="note"></div>
 <label>确认说明<textarea id="ruleNote" placeholder="至少 4 个字。这是授权人员留痕，不是系统自动确认。"></textarea></label>
 <button type="button" id="confirmRule">留痕确认所选项</button>
 <p class="note">口径确认一次后，后续报告沿用同一留痕。未留痕的指标可以出现在内部候选，不能进入正式客户报告，也不能通过正式邮件发送。</p>
 </section>
-<section class="card"><h2>分章节说明</h2>
+<section class="card"><h2>五、人工分析及应对计划</h2>
 <label>监测说明<textarea id="monitor"></textarea></label>
 <label>原因分析<textarea id="cause"></textarea></label>
 <label>应对措施<textarea id="measure"></textarea></label>
@@ -82,7 +83,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px
 <label>客观统计说明<textarea id="objective" readonly></textarea></label>
 <p class="note">刷新统计会保留这些文字。系统不自动编写天气、环境或入侵原因。</p>
 </section>
-<section class="card"><h2>预览、草稿与归档</h2>
+<section class="card"><h2>六、预览、草稿与归档</h2>
 <button type="button" id="preview">计算预览</button>
 <button type="button" class="alt" id="draft">保存草稿</button>
 <button type="button" id="refresh" disabled>刷新统计</button>
@@ -99,8 +100,9 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px
 <button type="button" id="nextPage">下一页</button>
 </p>
 <p id="message"></p>
-<div id="previewBox"></div>
-<h3>报告版本</h3>
+<div class="preview-scroll"><div id="previewBox"></div></div></section>
+<section class="card">
+<h2>七、历史报告及版本</h2>
 <table><thead><tr><th>编号</th><th>业务版本</th><th>期间</th><th>状态</th><th>说明</th><th></th></tr></thead><tbody id="history"></tbody></table>
 </section>
 </main>
@@ -409,5 +411,10 @@ async function boot(){
 }
 boot().catch(error=>{$('message').textContent=error.message||'请先登录。';});
 </script>
+<script src="js/module-catalog.js"></script>
+<script src="js/account-forms.js"></script>
+<script src="js/simax-auth.js"></script>
+<script src="js/auth-guard.js" data-module="report"></script>
+<script src="js/report-nav.js"></script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+{
+  "labels": [
+    "SE-2 · 鼠饵站",
+    "SE-10 · 鼠饵站",
+    "SE-1 · 鼠饵站"
+  ],
+  "badges": [
+    "待巡检",
+    "待巡检",
+    "已巡检"
+  ],
+  "pendingColor": "rgb(253, 232, 232)",
+  "doneColor": "rgb(220, 252, 231)",
+  "baitValue": "20",
+  "product": "chem:溴敌隆蜡块毒饵",
+  "actual": "8",
+  "modes": [
+    "测试标签",
+    "正式标签"
+  ],
+  "errors": []
+}
