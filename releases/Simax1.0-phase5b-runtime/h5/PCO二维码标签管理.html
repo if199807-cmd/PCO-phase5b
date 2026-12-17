@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>二维码标签管理 · Simax</title>
+<link rel="stylesheet" href="web.css"><link rel="stylesheet" href="stage5.css">
+</head><body class="stage5-labels">
+<header class="s5-patrol-header"><a class="s5-brand" href="PCO工作台.html">Simax 1.0</a><a class="s5-button" href="PCO工作台.html">返回工作台</a></header>
+<main class="s5-patrol-main">
+<div class="s5-page-title"><h1>二维码标签管理</h1><span class="s5-badge" id="labelMode">检测共享服务</span></div>
+<p class="s5-message" id="labelStatus" role="status"></p>
+<div class="s5-label-layout">
+<section class="s5-card"><div class="s5-heading"><h2>标签设置</h2><button id="labelRefresh">刷新</button></div>
+<div class="s5-grid" id="labelFilters">
+<label>客户<select id="labelCustomer"></select></label><label>图纸<select id="labelDrawing"></select></label>
+<label>厂区<select id="labelSite"></select></label><label>建筑<select id="labelBuilding"></select></label>
+<label>楼层<select id="labelFloor"></select></label><label>设施搜索<input id="labelQuery" type="search" placeholder="编号、类型、区域"></label>
+<label>标签宽度（mm）<input id="labelWidth" type="number" min="46" max="150" value="65"></label>
+<label>标签高度（mm）<input id="labelHeight" type="number" min="120" max="190" value="180"></label>
+<label>每页列数<input id="labelColumns" type="number" min="1" max="4" value="4"></label>
+<label>标签间距（mm）<input id="labelGap" type="number" min="0" max="15" value="3"></label>
+<label>标签模式<select id="labelKind"><option value="test">测试标签</option><option value="official">正式标签</option></select></label>
+</div>
+<p class="s5-message" id="labelModeHint"></p>
+<p class="s5-muted">纸张采用 A4 横向。实际打印使用 100% 比例。</p>
+<div class="s5-inline"><button id="labelAllCustomer">全选当前客户在用设施</button><button id="labelAll">全选当前筛选结果</button><button id="labelClear">清除全部选择</button><span id="labelCount"></span></div>
+<div class="s5-label-choices" id="labelChoices"></div>
+</section>
+<section class="s5-card"><div class="s5-heading"><h2>A4 排版预览</h2><span id="labelPages"></span></div>
+<div id="labelPreview" class="s5-label-paper"><p class="s5-muted">选择设施后生成标签。</p></div>
+<div class="s5-inline s5-label-actions"><button data-primary id="labelGenerate">生成标签</button></div>
+</section></div></main>
+<script src="js/shared-api.js"></script><script src="js/qrcode-generator.js"></script><script src="js/image-pdf.js"></script>
+<script src="js/facility-labels.js"></script><script src="js/label-management.js"></script></body></html>

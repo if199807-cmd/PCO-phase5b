@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>员工与权限管理 · Simax 1.0</title>
+<link rel="stylesheet" href="stage5.css">
+<link rel="stylesheet" href="staff-management.css">
+</head>
+<body class="stage5-patrol">
+<header class="s5-patrol-header"><a class="s5-brand" href="PCO工作台.html">Simax 1.0</a><a class="s5-button" href="PCO工作台.html">返回工作台</a></header>
+<main class="s5-shell staff-shell">
+  <h1>员工与权限管理</h1>
+  <nav id="staffTabs" class="s5-inline staff-tabs" aria-label="员工管理">
+    <button type="button" data-tab="applications" aria-pressed="true">员工申请审批 <span id="pendingCount"></span></button>
+    <button type="button" data-tab="employees" aria-pressed="false">正式员工</button>
+    <button type="button" data-tab="legacy" aria-pressed="false">旧账号核对</button>
+  </nav>
+  <p id="staffNotice" role="status"></p>
+  <section class="s5-card">
+    <div class="staff-toolbar">
+      <label>搜索<input id="staffSearch" type="search" placeholder="姓名、用户名或手机号"></label>
+      <label id="applicationFilter">申请状态<select id="staffStatus"><option value="">全部</option><option value="pending_approval">待审批</option><option value="needs_info">待补充资料</option><option value="rejected">已拒绝</option><option value="active">已通过</option><option value="disabled">已禁用</option></select></label>
+      <button id="staffCreate" type="button" hidden>新建员工</button>
+      <button id="stageLegacy" type="button" hidden>读取本浏览器的旧账号</button>
+      <button id="refreshStaff" type="button">刷新</button>
+    </div>
+    <div id="staffRows"></div>
+  </section>
+</main>
+<script src="js/module-catalog.js"></script>
+<script src="js/shared-api.js"></script>
+<script src="js/account-forms.js"></script>
+<script src="js/simax-auth.js"></script>
+<script src="js/staff-management.js"></script>
+</body>
+</html>

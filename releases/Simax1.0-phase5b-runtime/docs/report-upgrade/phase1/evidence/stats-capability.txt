@@ -1,0 +1,11 @@
+node --test --test-timeout=120000 shared/test/*.test.mjs
+tests 38
+pass 38
+fail 0
+date 2026-12-16
+
+Test A: 10+18+25=53; revise third to 20 → 48 not 73
+Test B: unique bait theft points 2/10 = 20%; same facility 3 visits count as 1
+Test C: 60+30+10=100 trap points; recommended rate 5% pending official formula; bait excluded; snap-trap gap
+Test D: 15+10+5=30 tracked, 24 improved = 80%; empty → 不适用
+Test E: internal 115, formal 95; archived report stays 95 after later completion

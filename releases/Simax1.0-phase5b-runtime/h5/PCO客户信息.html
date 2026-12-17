@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script src="js/local-entry.js"></script>
+<script src="js/workflow-session.js"></script>
+<script src="js/service-unit-directory.js"></script>
+<script src="js/shared-party-adapter.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Simax1.0 客户档案</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='36' font-family='-apple-system,Segoe UI,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f4f6f9;color:#1a2332;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.5;padding-bottom:96px}
+.wrap{max-width:560px;margin:0 auto;padding:0 12px}
+header{background:linear-gradient(135deg,#1f3b63,#2c5282);color:#fff;padding:14px 12px 11px;
+  position:sticky;top:0;z-index:30;box-shadow:0 2px 12px rgba(31,59,99,.25)}
+header h1{margin:0;font-size:16px;font-weight:600}
+header p{margin:2px 0 0;font-size:11px;opacity:.75}
+.tools{display:flex;gap:7px;margin-top:10px}
+.tools button{flex:1;padding:8px 4px;border:1px solid rgba(255,255,255,.35);border-radius:8px;
+  background:rgba(255,255,255,.12);color:#fff;font-size:12.5px;font-family:inherit;font-weight:500}
+.tools button.hl{background:#fff;color:#1f3b63;border-color:#fff;font-weight:600}
+.tools button:active{opacity:.8}
+.card{background:#fff;border-radius:12px;padding:13px;margin-top:11px;box-shadow:0 1px 4px rgba(26,35,50,.06)}
+.card h2{margin:0 0 11px;font-size:14px;color:#1f3b63;font-weight:600;display:flex;align-items:center;gap:6px}
+.card h2::before{content:"";width:3px;height:14px;background:#1f3b63;border-radius:2px}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.row label{flex:0 0 84px;font-size:13px;color:#6b7686}
+.row input,.row select,.row textarea{flex:1;min-width:0;padding:9px 10px;font-size:15px;border:1px solid #e3e8ef;
+  border-radius:8px;background:#fafbfc;font-family:inherit;color:#1a2332}
+.row textarea{resize:vertical;min-height:44px}
+.row input:focus,.row select:focus,.row textarea:focus{outline:none;border-color:#0f7b6c;background:#fff}
+.search{position:relative}
+.search input{width:100%;padding:10px 12px 10px 30px;font-size:14px;border:1px solid #e3e8ef;border-radius:9px;
+  background:#fff;font-family:inherit}
+.search input:focus{outline:none;border-color:#0f7b6c}
+.search::before{content:"🔍";position:absolute;left:9px;top:9px;font-size:13px;opacity:.6}
+.cc{border:1px solid #eef1f5;border-radius:11px;padding:11px 12px;margin-top:9px;background:#fcfdfe}
+.cc.customer-selected{border-color:#0f7b6c;box-shadow:0 0 0 2px rgba(15,123,108,.18)}
+.cc .hd{display:flex;align-items:flex-start;gap:8px}
+.cc .nm{flex:1;font-size:15px;font-weight:600;color:#1f3b63;line-height:1.35}
+.cc .site{flex:none;font-size:10.5px;padding:2px 7px;border-radius:10px;background:#eef2f8;color:#4a5a70;
+  border:1px solid #d7e0ec;white-space:nowrap}
+.empty{text-align:center;color:#8b96a5;font-size:13px;padding:34px 12px}
+.empty b{display:block;font-size:15px;color:#4a5a70;margin-bottom:5px}
+.tip{font-size:11.5px;color:#6b7686;background:#f7f9fc;border-radius:7px;padding:8px;line-height:1.6;margin-top:9px}
+#bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e3e8ef;
+  box-shadow:0 -4px 20px rgba(26,35,50,.1);z-index:30;padding:9px 12px 12px}
+#bar .in{max-width:560px;margin:0 auto}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;text-align:center}
+.stat div{font-size:10.5px;color:#6b7686}
+.stat b{display:block;font-size:17px;color:#1f3b63;font-variant-numeric:tabular-nums}
+/* 表单 */
+#form{display:none}
+#form.on{display:block}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.formGrid .full{grid-column:1/-1}
+.req{color:#c0392b}
+.acts2{display:flex;gap:7px;margin-top:6px}
+.acts2 button{flex:1;padding:10px;font-size:14px;font-family:inherit;border-radius:8px;font-weight:600;
+  border:1px solid #e3e8ef;background:#fff;color:#6b7686}
+.acts2 button.pri{background:#1f3b63;border-color:#1f3b63;color:#fff}
+.acts2 button:active{opacity:.85}
+</style>
+<link rel="stylesheet" href="web.css">
+<script src="js/shared-api.js"></script>
+<script src="js/shared-business-bridge.js"></script>
+</head>
+<body class="web"><nav class="web-nav" aria-label="业务导航"><a class="web-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span><strong>Simax1.0</strong><small>虫害防制作业系统</small></span></a><div class="web-links"><a href="PCO%E5%B7%A5%E4%BD%9C%E5%8F%B0.html">业务工作台</a><a href="PCO%E5%AE%A2%E6%88%B7%E4%BF%A1%E6%81%AF.html" aria-current="page">客户档案</a><a href="PCO%E5%8B%98%E5%AF%9F%E9%A3%8E%E6%8E%A7.html">勘察风控</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%8A%A5%E4%BB%B7%E5%99%A8.html">报价测算</a><a href="PCO%E6%96%B9%E6%A1%88%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">技术方案</a><a href="PCO%E5%90%88%E5%90%8C%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">合同签订</a><a href="PCO%E5%B7%A5%E5%8D%95%E8%AE%A1%E5%88%92.html">工单计划</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%96%BD%E5%B7%A5%E6%9C%8D%E5%8A%A1%E5%B7%A5%E4%BD%9C%E5%8D%95.html">现场施工</a><a href="PCO%E8%99%AB%E6%8E%A7%E8%AE%BE%E6%96%BD%E5%B9%B3%E9%9D%A2%E5%9B%BE.html">设施平面图</a><a href="PCO%E9%97%AE%E9%A2%98%E6%95%B4%E6%94%B9%E7%AE%A1%E7%90%86.html">问题整改管理</a><a href="PCO%E6%8A%A5%E5%91%8A%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">服务报告</a><a href="PCO%E5%BC%80%E7%A5%A8%E4%B8%8E%E5%BA%94%E6%94%B6.html">开票应收</a><a href="PCO%E5%85%AC%E5%8F%B8%E8%90%A5%E8%BF%90%E7%AE%A1%E7%90%86.html">公司营运管理</a><a href="PCO%E5%AE%A2%E6%88%B7%E7%9C%8B%E6%9D%BF.html">客户看板</a></div></nav>
+<div id="sxaload" style="position:fixed;inset:0;z-index:99999;background:#f4f6f9;display:flex;align-items:center;justify-content:center;flex-direction:column;font:14px/1.6 -apple-system,'PingFang SC',sans-serif;color:#0f766e"><style>@keyframes sxasp{to{transform:rotate(360deg)}}</style><div style="width:34px;height:34px;border:3px solid #cbd5e1;border-top-color:#0f766e;border-radius:50%;animation:sxasp .8s linear infinite;margin-bottom:12px"></div><div id="sxaloadmsg">Simax1.0 加载中…</div></div>
+<script>(function(){var d=document.getElementById('sxaload');function rm(){if(!d)return;var x=d;d=null;x.style.opacity='0';x.style.transition='opacity .25s';setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},280);}window.addEventListener('load',rm);setTimeout(rm,9000);window.addEventListener('error',function(e){if(d&&e&&e.message){var t=document.getElementById('sxaloadmsg');if(t){t.textContent='加载异常：'+e.message;t.style.color='#b45309';}}},true);})();</script>
+
+<header>
+  <div class="wrap web-page-header" style="padding:0">
+    <div class="web-page-title"><h1>Simax1.0 客户档案</h1>
+    <p>全链路第 0 环 · 客户信息（勘察 / 报价 / 合同 / 开票从这里带入）</p></div>
+  <div class="tools web-page-actions">
+      <button id="btnExport" data-account-action="export">导出备份</button><button id="refreshSharedCustomers" type="button">刷新客户</button><button id="syncLegacyCustomers" data-account-action="manage" type="button" hidden>核对并同步旧客户</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <p id="customerSyncStatus" class="tip" role="status"></p>
+  <div class="directory-tabs" role="tablist" aria-label="档案类型">
+    <button type="button" role="tab" id="customerTab" aria-selected="true" aria-controls="listCard">客户列表</button>
+    <button type="button" role="tab" id="unitTab" aria-selected="false" aria-controls="unitCard">乙方服务单位</button>
+  </div>
+  <!-- 表单 -->
+  <form id="form" aria-labelledby="formTitle">
+    <div class="customer-form-header">
+      <h2><span>客户管理 / </span><span id="formTitle">新增客户</span></h2>
+      <button type="button" id="btnBackToList">← 返回列表</button>
+    </div>
+    <fieldset class="customer-form-section">
+      <legend>基本信息</legend>
+      <div class="formGrid">
+        <div class="customer-field"><label for="fName">客户名称 <span class="req" aria-hidden="true">*</span></label>
+          <input id="fName" required placeholder="与合同甲方一致的全称"></div>
+        <div class="customer-field"><label for="fShort">客户简称</label><input id="fShort"></div>
+        <div class="customer-field"><label for="fContact">联系人</label><input id="fContact" placeholder="姓名 / 职务"></div>
+        <div class="customer-field"><label for="fPhone">联系电话</label><input id="fPhone" type="tel"></div>
+        <div class="customer-field"><label for="fEmail">主收件邮箱</label><input id="fEmail" type="email" placeholder="可空，发送前也可临时填写"></div>
+        <div class="customer-field"><label for="fOtherEmails">其他收件邮箱</label><input id="fOtherEmails" placeholder="多个邮箱用逗号或分号分隔"></div>
+        <div class="customer-field full"><label for="fCcEmails">抄送邮箱</label><input id="fCcEmails" placeholder="多个邮箱用逗号或分号分隔"></div>
+        <div class="customer-field"><label for="fServiceUnit">关联乙方服务单位</label><select id="fServiceUnit"></select><button type="button" id="btnUnitFromForm">管理服务单位</button></div>
+        <div class="customer-field full"><label for="fAddr">项目地址</label><input id="fAddr" placeholder="省市区及详细地址"></div>
+      </div>
+    </fieldset>
+    <fieldset class="customer-form-section">
+      <legend>服务信息</legend>
+      <div class="formGrid">
+        <div class="customer-field"><label for="fSite">场所类型 <span class="req" aria-hidden="true">*</span></label>
+        <select id="fSite" required>
+          <option value="">请选择场所类型</option>
+          <option>食品加工厂</option><option>酒店宾馆</option><option>商场超市</option>
+          <option>餐饮场所</option><option>医院</option><option>学校</option>
+          <option>物流园区</option><option>写字楼</option><option>其他</option>
+        </select></div>
+        <div class="customer-field"><label for="fSqm">服务面积</label><div class="field-unit"><input id="fSqm" type="number" inputmode="decimal" step="any" aria-describedby="sqmUnit"><span id="sqmUnit">㎡</span></div></div>
+        <div class="customer-field"><label for="fPoints">虫控点位</label><div class="field-unit"><input id="fPoints" type="number" inputmode="numeric" aria-describedby="pointsUnit"><span id="pointsUnit">个</span></div></div>
+        <div class="customer-field"><label for="fFreq">年频次</label><div class="field-unit"><input id="fFreq" type="number" inputmode="numeric" aria-describedby="freqUnit"><span id="freqUnit">次/年</span></div></div>
+      </div>
+    </fieldset>
+    <fieldset class="customer-form-section">
+      <legend>开票与备注</legend>
+      <div class="formGrid">
+        <div class="customer-field"><label for="fTax">纳税人号</label><input id="fTax" aria-describedby="taxHint">
+          <small class="field-help" id="taxHint">开票用，可空</small></div>
+        <div class="customer-field full"><label for="fNote">备注</label><textarea id="fNote" placeholder="门禁要求、作业时间窗口、特殊风险…"></textarea></div>
+      </div>
+    </fieldset>
+    <div class="acts2">
+      <button type="button" id="btnCancel">取消</button>
+      <button type="submit" class="pri" id="btnSave" data-account-action="edit create">保存客户</button>
+    </div>
+  </form>
+
+  <!-- 列表 -->
+  <div class="card" id="listCard" role="tabpanel" aria-labelledby="customerTab">
+    <div class="customer-list-heading">
+      <h2>客户列表 <span id="cnt"></span></h2>
+      <button type="button" id="btnServiceUnits" data-account-action="create">＋ 新增乙方服务单位</button>
+      <button class="hl" id="btnNew" data-account-action="create">＋ 新增客户</button>
+    </div>
+    <div class="search"><input id="q" type="search" aria-label="搜索客户名称、地址、联系人" placeholder="搜索客户名称、地址、联系人" autocomplete="off"></div>
+    <div id="list"></div>
+    <div class="tip">「去勘察」会把该客户写入待带入队列，勘察页自动填入基础信息；编辑与删除不影响已生成的勘察 / 报价 / 合同数据。</div>
+  </div>
+  <section class="card" id="archiveCard">
+    <h2>完整业务档案</h2>
+    <p class="tip">只读取共享数据库中的正式记录，不与本机历史重复统计。缺少来源版本时显示未记录，不按名称匹配。</p>
+    <div class="formGrid">
+      <div><label for="caCustomer">客户</label><select id="caCustomer"><option value="">请选择客户</option></select></div>
+      <div><label for="caContract">合同</label><select id="caContract"><option value="">全部合同</option></select></div>
+      <div><label for="caFrom">服务日期起</label><input id="caFrom" type="date"></div>
+      <div><label for="caTo">至</label><input id="caTo" type="date"></div>
+      <div><label for="caKind">业务类型</label><select id="caKind">
+        <option value="">全部</option><option value="surveys">勘察</option><option value="quotes">报价</option>
+        <option value="proposals">方案</option><option value="contracts">合同</option><option value="workorders">工单</option>
+        <option value="drawings">图纸</option><option value="inspections">设施巡查</option>
+        <option value="services">施工</option><option value="reports">报告</option>
+        <option value="receivables">开票应收</option>
+      </select></div>
+      <div><label for="caStatus">状态</label><select id="caStatus">
+        <option value="">全部</option><option value="formal">正式</option><option value="draft">草稿</option>
+        <option value="done">已完成</option><option value="pending">待执行</option><option value="saved">已暂存</option>
+      </select></div>
+    </div>
+    <div class="acts2"><button type="button" class="pri" id="caQuery">查询共享档案</button></div>
+    <div id="caResult"></div>
+    <div id="caTrace"></div>
+  </section>
+  <section id="unitCard" class="card" role="tabpanel" aria-labelledby="unitTab" hidden>
+    <div class="customer-list-heading"><h2>乙方服务单位</h2><button type="button" id="btnAddUnit" data-account-action="create">＋ 新增乙方服务单位</button></div>
+    <p id="unitStats"></p>
+    <div class="directory-filters">
+      <input id="unitSearch" type="search" aria-label="搜索服务单位" placeholder="单位名称、资质编号、联系人、电话或地址">
+      <select id="unitFilter" aria-label="服务单位状态"><option value="">全部</option><option value="on">启用</option><option value="off">停用</option></select>
+    </div>
+    <div id="unitList"></div>
+  </section>
+
+</div>
+
+<dialog id="serviceUnitDialog" class="business-dialog">
+  <form id="serviceUnitForm">
+    <h2>乙方服务单位档案</h2>
+    <input type="hidden" id="editServiceUnit">
+    <label>单位全称<input name="name" required></label>
+    <label>资质编号<input name="qualificationNo"></label>
+    <label>地址<input name="addr" required></label>
+    <label>法定代表人<input name="legalRepresentative"></label>
+    <label>联系人<input name="contact"></label>
+    <label>联系电话<input name="phone" type="tel"></label>
+    <label>状态<select name="enabled"><option value="yes">启用</option><option value="no">停用</option></select></label>
+    <label>备注<textarea name="remark"></textarea></label>
+    <div class="business-dialog-actions"><button type="button" id="closeServiceUnits">关闭</button><button type="submit">保存服务单位</button></div>
+  </form>
+</dialog>
+
+<div id="bar"><div class="in">
+  <div class="stat">
+    <div><b id="sCnt">0</b>客户总数</div>
+    <div><b id="sSqm">0</b>覆盖面积 ㎡</div>
+    <div><b id="sPts">0</b>虫控点位</div>
+  </div>
+</div></div>
+
+<script>
+/* ═══ Simax1.0 客户档案 · 存储键 pco_customers_v1 ═══ */
+const KEY='pco_customers_v1';
+const R=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}};
+const W=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const arr=v=>Array.isArray(v)?v:[];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let editId=null;
+let formTrigger=null;
+
+let sharedCustomersReady=false,sharedCustomerRows=[],sharedCustomerMode=false,sharedCustomerAdmin=false,sharedCustomerCanCreate=false,createKey='';
+function localCustomers(){return arr(R(KEY,[]));}
+function loadAll(){
+  if(!sharedCustomerMode||!sharedCustomersReady)return localCustomers();
+  const local=localCustomers();
+  const linked=sharedCustomerRows.map(row=>{
+    const old=local.find(customer=>customer.sharedId===row.id||customer.id===row.sourceId);
+    const {id,version,sourceId,...fields}=row;
+    return {...old,...fields,id:old?.id||sourceId||id,sharedId:id,sharedVersion:version};
+  });
+  return sharedCustomerAdmin?linked.concat(local.filter(row=>!row.sharedId&&!linked.some(customer=>customer.id===row.id))):linked;
+}
+let sharedCustomerCanEdit=false;
+async function refreshSharedCustomers(){
+  const status=document.getElementById('customerSyncStatus');
+  try{
+    sharedCustomerMode=(await SimaxShared.request('status')).shared;
+    if(!sharedCustomerMode){render();return;}
+    const [account,rows]=await Promise.all(['me','customers'].map(path=>SimaxShared.request(path)));
+    sharedCustomerAdmin=account.role==='admin';
+    sharedCustomerCanCreate=sharedCustomerAdmin||!!account.actionPermissions?.customers?.includes('create');
+    sharedCustomerCanEdit=sharedCustomerAdmin||!!account.actionPermissions?.customers?.includes('edit');
+    sharedCustomerRows=rows;sharedCustomersReady=true;
+    await ServiceUnits.refresh();
+    if(window.SimaxPartyAdapter) await SimaxPartyAdapter.refresh().catch(()=>{});
+    const view=loadAll(),pending=view.filter(row=>!row.sharedId);
+    const localOnly=localCustomers().filter(row=>!row.sharedId&&!view.some(customer=>customer.id===row.id));
+    W(KEY,[...view.filter(row=>row.sharedId||sharedCustomerAdmin),...localOnly]);
+    status.textContent='共享服务已连接 · '+rows.length+' 家客户 · 乙方 '+(ServiceUnits.list().length)+' 家'
+      +(pending.length?' · '+pending.length+' 家旧客户待核对':'');
+    document.getElementById('syncLegacyCustomers').hidden=!sharedCustomerAdmin||!pending.length;
+    document.getElementById('btnNew').hidden=sharedCustomerMode&&!sharedCustomerCanCreate;
+    document.getElementById('btnServiceUnits').hidden=sharedCustomerMode&&!sharedCustomerAdmin;
+    document.getElementById('btnAddUnit').hidden=sharedCustomerMode&&!sharedCustomerAdmin;
+    render();
+    if(!unitCard.hidden) await drawUnitDirectory();
+  }catch(error){status.textContent='共享客户/乙方读取失败 · '+error.message+'（可编辑本地草稿，不能标记正式共享保存成功）';}
+}
+
+function render(){
+  const kw=document.getElementById('q').value.trim().toLowerCase();
+  const all=loadAll();
+  const list=all.filter(c=>!kw||[c.name,c.short,c.addr,c.contact,c.phone].some(v=>String(v||'').toLowerCase().includes(kw)))
+    .sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));
+  document.getElementById('cnt').textContent='共 '+all.length+' 家';
+  document.getElementById('list').innerHTML=list.length?list.map(c=>`
+    <div class="cc">
+      <div class="customer-card-heading">
+        <div class="hd"><div class="nm">${esc(c.name)}</div>${c.short?`<span class="site">${esc(c.short)}</span>`:''}${c.site?`<span class="site">${esc(c.site)}</span>`:''}</div>
+        <div class="customer-card-actions">
+          ${!sharedCustomerMode||sharedCustomerAdmin||sharedCustomerCanEdit?'<button data-edit="'+esc(c.id)+'">编辑</button>':''}
+          ${c.serviceUnitPendingReview||(!c.serviceUnitId&&(c.serviceUnitName||c.bName))?'<span class="site">乙方待核对</span>':''}
+          ${(!sharedCustomerMode||sharedCustomerAdmin)&&!c.sharedId?'<button class="danger" data-del="'+esc(c.id)+'">删除</button>':''}
+        </div>
+      </div>
+      <div class="customer-service-status">
+        ${[c.sqm?`<b>${esc(c.sqm)}</b> ㎡`:'',c.points?`<b>${esc(c.points)}</b> 点位`:'',c.freq?`年 <b>${esc(c.freq)}</b> 次`:''].filter(Boolean).join(' · ')||'<span class="customer-missing">未填服务参数</span>'}
+      </div>
+      <div class="customer-info">
+        <div><span>联系人</span> ${esc(c.contact||'—')}${c.phone?' · '+esc(c.phone):''}</div>
+        <div><span>地址</span> ${esc(c.addr||'—')}</div>
+        <div><span>创建人</span> ${esc(c.createdBy?c.createdByName||c.createdBy:'历史数据，创建人未知')}</div>
+        ${c.taxNo?`<div><span>税号</span> ${esc(c.taxNo)}</div>`:''}
+        ${c.note?`<div><span>备注</span> ${esc(c.note)}</div>`:''}
+      </div>
+      ${c.sharedId||c.id?'<button type="button" data-archive="'+(esc(c.sharedId||c.id))+'">完整业务档案</button>':''}
+      <button type="button" data-new-workflow="${esc(c.id)}">新建业务</button>
+      <button class="go customer-survey" data-go="${esc(c.id)}">去勘察 <span aria-hidden="true">→</span></button>
+    </div>`).join('')
+    :`<div class="empty"><b>${all.length?'没有匹配的客户':'还没有客户档案'}</b>${
+      all.length?'换个关键词试试':document.getElementById('btnNew').hidden?'当前账号不能新增客户':'点右上角「＋ 新增客户」建立第一家，下游勘察 / 报价 / 合同 / 开票都会引用它'}</div>`;
+
+  document.getElementById('sCnt').textContent=all.length;
+  document.getElementById('sSqm').textContent=all.reduce((a,c)=>a+(parseFloat(c.sqm)||0),0).toLocaleString('zh-CN');
+  document.getElementById('sPts').textContent=all.reduce((a,c)=>a+(parseInt(c.points)||0),0).toLocaleString('zh-CN');
+}
+
+const unitSelect=document.getElementById('fServiceUnit');
+const unitDialog=document.getElementById('serviceUnitDialog');
+const unitForm=document.getElementById('serviceUnitForm');
+const unitEdit=document.getElementById('editServiceUnit');
+let unitEditVersion='';
+function listUnitOptions(select,label,value=''){
+  const units=ServiceUnits.list().filter(unit=>unit.enabled||unit.id===value);
+  select.replaceChildren(new Option(label,''),...units.map(unit=>new Option(unit.name+(unit.enabled?'':'（停用）'),unit.id)));
+  if(value&&![...select.options].some(option=>option.value===value)){
+    select.add(new Option('（待核对·仅有历史名称，未关联正式乙方ID）',''));
+  }
+  select.value=value||'';
+}
+function openUnitDirectory(unit){
+  if(sharedCustomerMode&&!sharedCustomerAdmin){ alert('普通员工不能修改乙方正式档案'); return; }
+  unitForm.reset();
+  unitEdit.value=unit?.id||'';
+  unitEditVersion=unit?.version||'';
+  if(unit?.id) { /* 编辑正式档案，禁止因缓存缺失而改走新增 */ }
+  else if(window.ServiceUnits?.beginCreate) ServiceUnits.beginCreate();
+  for(const key of ['name','qualificationNo','addr','legalRepresentative','contact','phone','remark'])
+    if(unitForm.elements[key]) unitForm.elements[key].value=unit?.[key]||'';
+  unitForm.elements.enabled.value=unit?.enabled===false?'no':'yes';
+  unitDialog.showModal();
+}
+for(const id of ['btnServiceUnits','btnUnitFromForm','btnAddUnit']){
+  document.getElementById(id).onclick=()=>openUnitDirectory();
+}
+document.getElementById('closeServiceUnits').onclick=()=>unitDialog.close();
+
+const unitCard=document.getElementById('unitCard');
+const customerTab=document.getElementById('customerTab'), unitTab=document.getElementById('unitTab');
+function unitCustomers(id){return loadAll().filter(customer=>customer.serviceUnitId===id);}
+async function viewUnit(unit,onlyCustomers=false){
+  const dialog=document.createElement('dialog');
+  dialog.className='business-dialog';
+  const heading=document.createElement('h2');
+  heading.textContent=unit.name;
+  const info=document.createElement('p');
+  let relationText='';
+  if(sharedCustomerMode&&unit.shared){
+    try{
+      const rel=await SimaxShared.request('service-units/'+SimaxShared.id(unit.id)+'/relations');
+      relationText=onlyCustomers
+        ?('关联客户：'+(rel.customers.map(row=>row.name).join('、')||'暂无')+'；关联合同 '+rel.contracts.length+'；工单 '+rel.workorders.length)
+        :('关联客户 '+(rel.customers.length||0)+' · 合同 '+(rel.contracts.length||0)+' · 工单 '+(rel.workorders.length||0));
+    }catch(error){ relationText='关联查询失败：'+error.message; }
+  }else{
+    relationText=onlyCustomers?'关联客户：'+(unitCustomers(unit.id).map(row=>row.name).join('、')||'暂无'):'';
+  }
+  info.textContent=onlyCustomers?relationText
+    :[unit.qualificationNo||'资质编号未填写',unit.legalRepresentative,unit.addr,unit.contact,unit.phone,unit.remark,relationText].filter(Boolean).join(' · ');
+  const historyBox=document.createElement('pre');historyBox.style.whiteSpace='pre-wrap';historyBox.style.fontSize='12px';
+  if(sharedCustomerMode&&unit.shared&&!onlyCustomers){
+    try{
+      const history=await SimaxShared.request('service-units/'+SimaxShared.id(unit.id)+'/history');
+      historyBox.textContent=history.length?history.map(row=>'V'+row.version+' · '+(row.updatedAt||'')+' · 资质 '+(row.qualificationNo||'')+' · '+(row.enabled?'启用':'停用')).join('\n'):'暂无修改历史';
+    }catch(error){ historyBox.textContent='历史读取失败：'+error.message; }
+  }
+  const close=document.createElement('button');close.textContent='关闭';close.onclick=()=>dialog.close();
+  dialog.append(heading,info,historyBox,close);dialog.onclose=()=>dialog.remove();
+  document.body.append(dialog);dialog.showModal();
+}
+async function drawUnitDirectory(){
+  try{ if(sharedCustomerMode) await ServiceUnits.refresh(); }catch(error){ document.getElementById('unitList').textContent=error.message; return; }
+  const units=ServiceUnits.list();
+  const enabled=units.filter(unit=>unit.enabled).length;
+  document.getElementById('unitStats').textContent=`共 ${units.length} 家 · 启用 ${enabled} · 停用 ${units.length-enabled}`+(sharedCustomerMode?' · 共享正式库':' · 本机草稿');
+  const query=document.getElementById('unitSearch').value.trim().toLowerCase();
+  const status=document.getElementById('unitFilter').value;
+  const container=document.getElementById('unitList');
+  container.replaceChildren();
+  for(const unit of units.filter(unit=>(!status||unit.enabled===(status==='on'))&&
+    [unit.name,unit.qualificationNo,unit.contact,unit.phone,unit.addr,unit.legalRepresentative].some(value=>String(value||'').toLowerCase().includes(query)))){
+    const card=document.createElement('article');card.className='cc';
+    const title=document.createElement('strong');title.textContent=unit.name;
+    const data=document.createElement('p');
+    data.textContent=[unit.enabled?'启用':'停用','资质：'+(unit.qualificationNo||'未填写'),unit.addr,unit.contact,unit.phone,
+      (sharedCustomerMode?'正式ID ':'本机ID ')+unit.id.slice(0,8),
+      unit.updatedAt?new Date(unit.updatedAt).toLocaleString('zh-CN'):''].filter(Boolean).join(' · ');
+    card.append(title,data);
+    const actions=document.createElement('div');actions.className='directory-filters';
+    const buttons=[
+      ['详情',()=>viewUnit(unit)],['关联客户/合同',()=>viewUnit(unit,true)],
+    ];
+    if(!sharedCustomerMode||sharedCustomerAdmin){
+      buttons.push(['编辑',()=>openUnitDirectory(unit)]);
+      buttons.push([unit.enabled?'停用':'启用',async()=>{
+        const referenced=sharedCustomerMode?await ServiceUnits.isReferencedShared(unit.id):ServiceUnits.isReferenced(unit.id);
+        if(unit.enabled&&referenced&&!confirm('该服务单位已关联业务记录，停用后将不再用于新增业务，已有历史记录不受影响。')) return;
+        await ServiceUnits.save({...unit,enabled:!unit.enabled,version:unit.version});
+        await drawUnitDirectory();listUnitOptions(unitSelect,'请选择服务单位',unitSelect.value);
+      }]);
+      buttons.push(['删除',async()=>{
+        try{
+          if(sharedCustomerMode){ alert('共享乙方不允许物理删除，请改为停用。'); return; }
+          if(ServiceUnits.isReferenced(unit.id)){ alert('该服务单位已被业务引用，请改为停用。');return; }
+          if(confirm('删除该服务单位？')&&confirm('请再次确认删除「'+unit.name+'」。')){ServiceUnits.remove(unit.id);await drawUnitDirectory();}
+        }catch(error){ alert(error.message); }
+      }]);
+    }
+    for(const [label,action] of buttons){
+      const button=document.createElement('button');button.textContent=label;
+      button.onclick=()=>{Promise.resolve().then(action).catch(error=>alert(error.message));};
+      actions.append(button);
+    }
+    card.append(actions);container.append(card);
+  }
+  if(!container.childElementCount)container.textContent='暂无匹配的乙方服务单位';
+}
+document.getElementById('unitSearch').oninput=drawUnitDirectory;
+document.getElementById('unitFilter').onchange=drawUnitDirectory;
+function showDirectory(units){
+  if(units&&document.getElementById('form').classList.contains('on')){
+    if(!confirm('离开将丢失未保存的客户修改，是否继续？')) return;
+    closeForm();
+  }
+  customerTab.setAttribute('aria-selected',String(!units));
+  unitTab.setAttribute('aria-selected',String(units));
+  document.getElementById('listCard').hidden=units||document.getElementById('form').classList.contains('on');
+  unitCard.hidden=!units;
+  if(units) drawUnitDirectory();
+}
+customerTab.onclick=()=>showDirectory(false);
+unitTab.onclick=()=>showDirectory(true);
+unitForm.onsubmit=async event=>{
+  event.preventDefault();
+  const unit=Object.fromEntries([...new FormData(unitForm)].map(([key,value])=>[key,value.trim()]));
+  const submit=unitForm.querySelector('button[type="submit"]');
+  if(submit.disabled) return;
+  submit.disabled=true;
+  try {
+    const saved=await ServiceUnits.save({...unit,enabled:unit.enabled==='yes',id:unitEdit.value||undefined,version:unitEditVersion||undefined});
+    listUnitOptions(unitSelect,'请选择服务单位',saved.id);
+    unitDialog.close();
+    if(!unitCard.hidden) await drawUnitDirectory();
+  } catch(error){
+    const conflict=/版本|409|VERSION/.test(String(error.message||'')+String(error.status||''));
+    alert((sharedCustomerMode?'共享乙方保存失败，未写入正式库：':'')+(conflict?'档案已被他人更新，请重新加载后再保存。当前表单内容已保留。':error.message));
+  } finally{ submit.disabled=false; }
+};
+
+function openForm(c){
+  formTrigger=document.activeElement;
+  editId=c?c.id:null;
+  createKey=c?'':crypto.randomUUID();
+  listUnitOptions(unitSelect,'请选择服务单位',c?.serviceUnitId||'');
+  document.getElementById('formTitle').textContent=c?'编辑客户':'新增客户';
+  ['Name','Short','Contact','Phone','Email','Addr','Sqm','Points','Freq','Tax','Note'].forEach(k=>{
+    document.getElementById('f'+k).value=c?(c[{Name:'name',Short:'short',Contact:'contact',Phone:'phone',Email:'email',Addr:'addr',Sqm:'sqm',Points:'points',Freq:'freq',Tax:'taxNo',Note:'note'}[k]]||''):'';
+  });
+  document.getElementById('fOtherEmails').value=c?(c.otherEmails||[]).join(', '):'';
+  document.getElementById('fCcEmails').value=c?(c.ccEmails||[]).join(', '):'';
+  document.getElementById('fSite').value=c?(c.site||''):'';
+  document.getElementById('listCard').hidden=true;
+  document.getElementById('form').classList.add('on');
+  document.getElementById('form').scrollIntoView({behavior:'smooth'});
+  document.getElementById('fName').focus();
+}
+function closeForm(){
+  document.getElementById('form').classList.remove('on');
+  document.getElementById('listCard').hidden=false;
+  editId=null;
+  (formTrigger?.isConnected ? formTrigger : document.getElementById('btnNew')).focus();
+  formTrigger=null;
+}
+
+document.getElementById('btnNew').onclick=()=>openForm(null);
+document.getElementById('btnCancel').onclick=closeForm;
+document.getElementById('btnBackToList').onclick=closeForm;
+document.getElementById('q').oninput=render;
+document.getElementById('form').onsubmit=async e=>{
+  e.preventDefault();
+  const name=document.getElementById('fName').value.trim();
+  if(!name){ alert('请填写客户名称（应与合同甲方一致）'); return; }
+  const all=loadAll();
+  const same=all.find(c=>c.name===name&&c.id!==editId);
+  if(same&&!confirm('已有同名客户「'+name+'」。继续将新建另一条，不会覆盖原客户。')) return;
+  const rec=editId?all.find(c=>c.id===editId):{id:uid(),createdAt:new Date().toISOString()};
+  Object.assign(rec,{
+    name, serviceUnitId:unitSelect.value, short:document.getElementById('fShort').value.trim(),
+    contact:document.getElementById('fContact').value.trim(),
+    phone:document.getElementById('fPhone').value.trim(),
+    email:document.getElementById('fEmail').value.trim(),
+    otherEmails:document.getElementById('fOtherEmails').value.trim(),
+    ccEmails:document.getElementById('fCcEmails').value.trim(),
+    addr:document.getElementById('fAddr').value.trim(),
+    site:document.getElementById('fSite').value,
+    sqm:document.getElementById('fSqm').value, points:document.getElementById('fPoints').value,
+    freq:document.getElementById('fFreq').value, taxNo:document.getElementById('fTax').value.trim(),
+    note:document.getElementById('fNote').value.trim(),
+    updatedAt:new Date().toISOString()
+  });
+  if(!editId) all.push(rec);
+  const save=document.getElementById('btnSave');
+  if(save.disabled)return;
+  save.disabled=true;
+  try{
+    if(sharedCustomerMode){
+      if(!unitSelect.value){
+        if(!confirm('未选择正式乙方 serviceUnitId。历史仅有名称的记录将标记为待核对，且不会按名称自动匹配。是否继续？')) return;
+      }
+      const payload={name,serviceUnitId:unitSelect.value||null,short:rec.short,contact:rec.contact,phone:rec.phone,email:rec.email,otherEmails:rec.otherEmails,ccEmails:rec.ccEmails,addr:rec.addr,site:rec.site,sqm:rec.sqm,points:rec.points,freq:rec.freq,taxNo:rec.taxNo,note:rec.note};
+      const current=editId?all.find(c=>c.id===editId):null;
+      const row=current?.sharedId
+        ?await SimaxShared.request('customers/'+SimaxShared.id(current.sharedId),{method:'PUT',data:{...payload,version:current.sharedVersion}})
+        :await SimaxShared.request('customers',{method:'POST',key:createKey,data:payload});
+      rec.sharedId=row.id;rec.sharedVersion=row.version;rec.createdBy=row.createdBy||rec.createdBy;
+      rec.serviceUnitId=row.serviceUnitId||null;
+      rec.serviceUnitPendingReview=!!row.serviceUnitPendingReview;
+      sharedCustomerRows=sharedCustomerRows.filter(customer=>customer.id!==row.id).concat(row);
+      if(window.SIMAX_AUTH?.refresh)await window.SIMAX_AUTH.refresh();
+      try{window.SimaxWorkflow?.activate?.({...rec,id:rec.id,sharedId:row.id,name:rec.name},!editId);}catch(error){}
+      W('pco_cust_pick',{id:rec.id,sharedId:row.id,at:Date.now()});
+      document.getElementById('q').value=rec.name;
+    }else if(await SimaxSharedBridge.available().catch(()=>false)){
+      const row=await SimaxSharedBridge.customer(rec);
+      rec.sharedId=row.id;rec.sharedVersion=row.version;
+      sharedCustomerRows=sharedCustomerRows.filter(customer=>customer.id!==row.id).concat(row);
+    }
+    const untouched=localCustomers().filter(customer=>!all.some(row=>row.id===customer.id));
+    W(KEY,[...all,...untouched]);render();closeForm();await refreshSharedCustomers();
+    if(rec.sharedId||rec.id){
+      const card=document.querySelector(`[data-go="${CSS.escape(rec.id)}"]`)?.closest('.cc');
+      if(card){card.classList.add('customer-selected');card.scrollIntoView({block:'nearest',behavior:'smooth'});}
+    }
+  }catch(error){alert('客户同步失败：'+error.message);}
+  finally{save.disabled=false;}
+};
+document.getElementById('list').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.archive){
+    const archiveId=b.dataset.archive;
+    document.getElementById('archiveCard')?.scrollIntoView({block:'start'});
+    if(window.__simaxArchive?.load) window.__simaxArchive.load(archiveId);
+    else{
+      const sel=document.getElementById('caCustomer');
+      if(sel){sel.value=archiveId;sel.dispatchEvent(new Event('change'));}
+      document.getElementById('caQuery')?.click();
+    }
+    return;
+  }
+  const id=b.dataset.go||b.dataset.newWorkflow||b.dataset.edit||b.dataset.del; if(!id) return;
+  const c=loadAll().find(x=>x.id===id); if(!c) return;
+  if(b.dataset.go||b.dataset.newWorkflow){
+    try {
+      const active=SimaxWorkflow.active(), force=!!b.dataset.newWorkflow;
+      const stableId=c.sharedId||c.id;
+      if(active&&((active.customerId!==stableId&&active.customerId!==c.id)||force)){
+        if(!confirm('切换后将打开另一业务，当前勘察草稿不会带入。是否继续？')) return;
+      }
+      SimaxWorkflow.activate(c,force);
+      W('pco_cust_pick',{id:c.id,sharedId:c.sharedId||null,at:Date.now()});
+      location.href='PCO勘察风控.html';
+    }catch(error){alert('无法开始业务：'+error.message);}
+  }
+  else if(b.dataset.edit) openForm(c);
+  else if(b.dataset.del&&confirm('删除客户「'+c.name+'」？已生成的勘察 / 报价 / 合同数据不受影响。')){
+    W(KEY,loadAll().filter(x=>x.id!==id)); render();
+  }
+});
+document.getElementById('refreshSharedCustomers').onclick=refreshSharedCustomers;
+document.getElementById('syncLegacyCustomers').onclick=()=>{
+  const pending=loadAll().filter(row=>!row.sharedId);
+  const dialog=document.createElement('dialog');dialog.className='business-dialog';
+  const title=document.createElement('h2');title.textContent='核对本机旧客户';
+  const form=document.createElement('form');
+  for(const record of pending){
+    const label=document.createElement('label'),box=document.createElement('input');
+    box.type='checkbox';box.value=record.id;
+    label.append(box,document.createTextNode(record.name+' · '+(record.addr||'')));form.append(label);
+  }
+  const close=document.createElement('button');close.type='button';close.textContent='关闭';close.onclick=()=>dialog.close();
+  const save=document.createElement('button');save.textContent='同步所选客户';
+  const message=document.createElement('p');message.setAttribute('role','status');
+  form.append(save,close,message);dialog.append(title,form);
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    const selection=new Set([...form.querySelectorAll('input:checked')].map(box=>box.value));
+    if(!selection.size){message.textContent='请至少选择一条已经核对的客户资料';return;}
+    const failed=[];
+    save.disabled=true;
+    for(const record of pending.filter(row=>selection.has(row.id))){
+      try{
+        const shared=await SimaxSharedBridge.customer(record);
+        const local=localCustomers();
+        const old=local.find(row=>row.id===record.id);
+        if(old){old.sharedId=shared.id;old.sharedVersion=shared.version;W(KEY,local);}
+      }catch(error){failed.push(record.name+' · '+error.message);}
+    }
+    message.textContent=failed.length?failed.join('；'):'所选旧客户已同步';
+    save.disabled=false;await refreshSharedCustomers();
+  };
+  dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();
+};
+window.addEventListener('DOMContentLoaded',refreshSharedCustomers,{once:true});
+window.addEventListener('focus',()=>{if(!editId)refreshSharedCustomers();});
+document.getElementById('btnExport').onclick=()=>{
+  const txt=JSON.stringify(loadAll(),null,1);
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject())
+    .then(()=>alert('已复制全部客户档案 JSON 到剪贴板，请粘贴到备忘录 / 文档保存'))
+    .catch(()=>{ const w=window.open('','_blank'); w.document.write('<pre>'+esc(txt)+'</pre>'); });
+};
+
+render();
+</script>
+
+
+
+
+
+
+
+<!-- SIMAX-SHELL :start -->
+<style id="simaxShellCss">
+#sxdk{position:fixed;left:14px;bottom:14px;z-index:9990;display:flex;align-items:center;gap:1px;
+  padding:4px 7px 4px 11px;border-radius:26px;background:rgba(15,23,42,.9);color:#fff;
+  font:600 12px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  box-shadow:0 4px 16px rgba(15,23,42,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);user-select:none}
+#sxdk a,#sxdk span.sxb{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:16px;
+  color:#fff;text-decoration:none;cursor:pointer;transition:.15s;white-space:nowrap}
+#sxdk a:hover,#sxdk span.sxb:hover{background:rgba(255,255,255,.15)}
+#sxdk .dot{width:6px;height:6px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 0 3px rgba(45,212,191,.2)}
+#sxdk .nm{color:#cbd5e1;font-weight:500;max-width:108px;overflow:hidden;text-overflow:ellipsis}
+#sxdk .sep{width:1px;height:13px;background:rgba(255,255,255,.18);margin:0 3px}
+#sxdk .ar{opacity:.6;font-weight:700;padding:4px 6px;border-radius:14px}
+#sxdk .ar:hover{opacity:1}
+#sxdk .ar.off{opacity:.18;pointer-events:none}
+#sxdk .q{font-weight:700;color:#5eead4}
+#sxmask{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9998;display:none;align-items:center;justify-content:center;padding:18px}
+#sxmask.on{display:flex}
+#sxcard{background:#fff;border-radius:14px;max-width:660px;width:100%;max-height:86vh;overflow:auto;
+  box-shadow:0 24px 60px rgba(15,23,42,.35);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1e293b}
+#sxcard .h{padding:18px 20px 12px;border-bottom:1px solid #eef2f6;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#sxcard .h b{font-size:16px}
+#sxcard .h i{font-style:normal;font-size:11px;font-weight:700;color:#0f766e;background:#ccfbf1;padding:2px 7px;border-radius:20px}
+#sxcard .h .x{margin-left:auto;cursor:pointer;color:#94a3b8;font-size:18px;line-height:1;padding:0 3px}
+#sxcard .h .x:hover{color:#0f172a}
+#sxcard .b{padding:14px 20px 4px}
+#sxcard .kv{display:flex;gap:8px;font-size:12.5px;margin-bottom:7px}
+#sxcard .kv span:first-child{color:#94a3b8;flex:0 0 52px}
+#sxcard .kv span:last-child{color:#334155}
+#sxcard h4{font-size:12px;color:#64748b;margin:15px 0 7px;letter-spacing:.4px;font-weight:700}
+#sxcard ol{margin:0;padding-left:19px;font-size:13px}
+#sxcard ol li{margin-bottom:5px;color:#334155}
+#sxcard ul.warn{margin:0;padding-left:17px;font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 9px 9px 26px}
+#sxcard ul.warn li{margin-bottom:3px}
+#sxcard .f{padding:12px 20px 18px;display:flex;gap:8px;justify-content:flex-end}
+#sxcard .f a{padding:6px 14px;border-radius:8px;border:1px solid #cbd5e1;color:#334155;text-decoration:none;font-size:12.5px;font-weight:600}
+#sxcard .f a.p{background:#0f766e;border-color:#0f766e;color:#fff}
+#sxcard .f a:hover{opacity:.88}
+@media(max-width:560px){#sxdk{left:8px;bottom:8px;padding:3px 5px 3px 8px;font-size:11px}#sxdk .nm{display:none}}
+</style>
+<div id="sxdk" data-mod="11">
+  <span class="sxb" id="sxBrand" title="模块说明 / 全链路导航"><i class="dot"></i>Simax1.0</span>
+  <span class="sep"></span>
+  <span class="nm" id="sxName">模块</span>
+  <a class="ar" id="sxPrev" title="上一环">‹</a>
+  <a href="PCO工作台.html" target="_blank" title="返回业务工作台">⌂</a>
+  <a class="ar" id="sxNext" title="下一环">›</a>
+  <span class="sep"></span>
+  <span class="sxb q" id="sxHelp" title="这一环怎么用">?</span>
+</div>
+<div id="sxmask"><div id="sxcard"></div></div>
+<script>
+(function(){
+  var M={"0":{"no":"⌂","name":"业务工作台","file":"PCO工作台.html","up":"全部模块的汇总视图","out":"只读聚合，不写入","steps":["看六个指标卡：服务客户 / 合同额 / 工单完成 / 待双签 / 待开票 / 已开票回款","看八环卡片的「已完成 / 下一步」状态，点「进入 ›」直达该环","看「逻辑校验」9 条红线，异常项会标红并给出应回到哪一环","看「数据台账」确认每个存储键的条数与体积"],"notes":["数据只在本机浏览器，换机前先「备份数据」","八环数据都存在同一域名下，别用无痕模式"]},"1":{"no":"①","name":"勘察风控","file":"PCO勘察风控.html","up":"⓪ 客户档案带入 + 厂区实测","out":"pco_risk_v1","steps":["填客户、厂区、面积、服务频次等基础信息","按 PDCA 逐项过检查表（文件审查 / 外围 / 内部 / 监控装置 / 设施）","对不符合项定风险等级并写改善措施与客户配合事项","点「保存」留存，点「生成报告」输出评估报告"],"notes":["面积是报价成本基数，必须与实测一致","风险等级分关键 / 一般，关键项直接影响方案章节"]},"2":{"no":"②","name":"现场报价","file":"PCO现场报价器.html","up":"① 勘察风控（面积、点位、频次）","out":"pco_quote_v3 / pco_quote_v3_co / pco_quote_v3_name","steps":["点「带入勘察」自动拉面积与点位","填作业频次、人天、药剂耗材与差旅，算出成本","设毛利率出三条线（底价 / 标准 / 目标价），或按客户目标价倒推作业档","点「保存」把本次报价写入台账（下游合同取的就是这条）","需要留报价人/摘要时再点「归档」"],"notes":["终价必须 ≥ 成本，工作台会校验","报价面积与勘察面积不一致会直接告警","「归档」只生成摘要与报价人，真正写入台账的是「保存」"]},"3":{"no":"③","name":"技术方案","file":"PCO方案智能模块.html","up":"① 勘察风控 + ② 报价（参数包）","out":"pco_plan_v1","steps":["点「带入数据」拉客户、面积、风险项与报价参数","选客户类型与审核体系，匹配知识库依据","点「生成八章方案」（顶栏「生成方案」是同一入口）输出 IPM 方案（含点位、频次、药剂、考核）","「导出PDF」交付客户，「暂存」留在本机"],"notes":["方案里的点位与频次必须和报价口径一致，否则毛利会对不上","八章结构固定，缺失章节会提示补齐"]},"4":{"no":"④","name":"合同管理","file":"PCO合同智能模块.html","up":"② 报价终价 + ③ 方案服务内容","out":"pco_contract_v1 / pco_contract_active","steps":["「带入客户档案」一键填甲方名称/地址/联系人/电话（同名客户也会随「带入报价」自动补全）","「带入报价」取终价、面积、频次与签订地点","附件三「从报价单带入设备」：按报价设备明细生成清单，布防区域自动取勘察同类型设备区域","附件四「从勘察带入区域」：区域取自勘察勾选区域与设备布防区，风险等级按区域性质判定，阈值随取值基准填充","在线签署（双方签字）或线下签署（上传盖章扫描件），完成后「进入工单生成」"],"notes":["未签署时工单生成是锁定的","合同期≠12 个月时，年费要按实际月/天折算，工单与工作台用同一套算法","附件三设备数与报价点位不一致时，以报价为准；区域为空说明勘察没录该类型设备"]},"5":{"no":"⑤","name":"工单计划","file":"PCO工单计划.html","up":"④ 已生效合同","out":"pco_workorders_v1 / pco_temp_orders_v1","steps":["读入合同期与频次，自动排出全年服务次数","核对每张工单的日期、服务内容、金额分摊","按需插入临时工单（应急 / 投诉复检）","保存后进入现场施工环节"],"notes":["工单金额合计必须等于合同折算总额，差一分都会在工作台标红","逾期未做的工单会进预警"]},"6":{"no":"⑥","name":"现场施工","file":"PCO现场施工服务工作单.html","up":"⑤ 工单计划（或临时工单）","out":"pco_service_order_v1","steps":["点「接计划工单」带出客户、点位与本次作业内容","填虫害数据（捕获数 / 趋势）、药剂耗材用量、待改善项","上传现场照片（可选）","甲方与作业人员双签后点完成"],"notes":["只有双签的施工单才计入完工，工作台会校验","施工单指向的工单号必须在计划里存在"]},"7":{"no":"⑦","name":"服务报告","file":"PCO报告智能模块.html","up":"① 勘察风控 + ⑥ 施工单","out":"pco_report_v1","steps":["选报告类型（月 / 季 / 年）与期间","系统汇总期间的施工次数、捕获趋势、药剂用量","补写趋势分析与改善建议","导出 PDF 或直接阅读"],"notes":["没有双签施工单时报告数据会为空，先补施工记录","趋势分析必须带上月对比，审核会看"]},"8":{"no":"⑧","name":"开票应收","file":"PCO开票与应收.html","up":"⑥ 已完成（双签）的施工单","out":"pco_invoice_v1 / pco_invoice_v1_rec","steps":["在期次卡片上点「开具发票」，一次带入该期全部已完成工单","填票号、开票日期与金额，点「确认开票并生成应收」","在应收台账点「登记回款」→「确认核销」","看账龄与逾期提醒，导出应收台账交给财务"],"notes":["开票额不应超过已完成工单金额","回款不能超过开票额"]},"9":{"no":"⑨","name":"设施平面图","file":"PCO虫控设施平面图.html","up":"① 勘察风控（区域与风险）","out":"pco_plan_facility_v1 / pco_facility_log_v1","steps":["上传厂区图纸作为底图（或点「示例图」体验）","从图例拖拽设施点位到图上，自动编码","按规则校验间距、覆盖与数量","导出点位清单，供施工与报告引用"],"notes":["点位编码要唯一，重复会拦下","换图后原点位需要重新核销"]},"10":{"no":"◎","name":"全链路验证","file":"PCO全链路贯通验证报告.html","up":"八个模块的真实页面与存储","out":"只读","steps":["逐条看八环是否贯通（数据能否跨模块引用）","看断言明细与失败项","失败项回到对应模块修复后重跑"],"notes":["这份报告是自动化驱动的结果，不是人工填写"]},"11":{"no":"⓪","name":"客户档案","file":"PCO客户信息.html","up":"全链路的起点，客户信息的唯一录入入口","out":"pco_customers_v1","steps":["新增客户：名称 / 联系人 / 地址 / 场所类型 / 面积 / 点位 / 年频次 / 税号","点卡片上的「去勘察 ▶」，勘察页自动带入客户名、地址、面积与场所类型","同名客户会拦下，避免重复建档","「导出备份」复制全部档案 JSON 到剪贴板"],"notes":["客户名称应与合同甲方一致，否则合同校验会告警","删除客户不影响已生成的勘察 / 报价 / 合同数据"]}}, SEQ=[11,1,2,3,4,5,6,9,7,8], CUR=11;
+  var dk=document.getElementById('sxdk');
+  var meta=M[CUR]||{no:'·',name:'模块',file:''};
+  document.getElementById('sxName').textContent=meta.no+' '+meta.name;
+  var i=SEQ.indexOf(CUR);
+  var prevId=(i>0)?SEQ[i-1]:null, nextId=(i>=0&&i<SEQ.length-1)?SEQ[i+1]:null;
+  var pvEl=document.getElementById('sxPrev'), nxEl=document.getElementById('sxNext');
+  if(prevId!==null && M[prevId]){ pvEl.title='上一环：'+M[prevId].name; pvEl.onclick=function(){ location.href=M[prevId].file; }; }
+  else { pvEl.className='ar off'; pvEl.title='已是第一环'; }
+  if(nextId!==null && M[nextId]){ nxEl.title='下一环：'+M[nextId].name; nxEl.onclick=function(){ location.href=M[nextId].file; }; }
+  else { nxEl.className='ar off'; nxEl.title='已是最后一环'; }
+  function render(id){
+    var m=M[id]; if(!m) return;
+    var steps=(m.steps||[]).map(function(s){return '<li>'+s+'</li>';}).join('');
+    var notes=(m.notes||[]).map(function(s){return '<li>'+s+'</li>';}).join('');
+    document.getElementById('sxcard').innerHTML=
+      '<div class="h"><b>'+m.no+' '+m.name+'</b><i>Simax1.0 八环全链路</i><span class="x" id="sxClose">×</span></div>'+
+      '<div class="b">'+
+        '<div class="kv"><span>上游</span><span>'+m.up+'</span></div>'+
+        '<div class="kv"><span>输出</span><span>'+m.out+'</span></div>'+
+        '<h4>怎么用</h4><ol>'+steps+'</ol>'+
+        (notes?'<h4>这条线要守住</h4><ul class="warn">'+notes+'</ul>':'')+
+      '</div>'+
+      '<div class="f"><a href="PCO工作台.html" target="_blank">⌂ 业务工作台</a><a class="p" href="'+m.file+'" target="_blank">打开本模块 ›</a></div>';
+    document.getElementById('sxClose').onclick=close;
+  }
+  function open(id){ render(id||CUR); document.getElementById('sxmask').classList.add('on'); }
+  function close(){ document.getElementById('sxmask').classList.remove('on'); }
+  document.getElementById('sxBrand').onclick=function(){ open(CUR); };
+  document.getElementById('sxHelp').onclick=function(){ open(CUR); };
+  document.getElementById('sxmask').onclick=function(e){ if(e.target===this) close(); };
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') close();
+    if((e.key==='?'||e.key==='/')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))){ open(CUR); }
+  });
+  window.Simax={version:'1.0.0',openGuide:open};
+
+  /* 避让页面底部固定操作栏：否则悬浮导航会压住「暂存 / 保存」等按钮（z-index 更高，点击被吞） */
+  function avoidFootbar(){
+    var h=0;
+    var all=document.body.getElementsByTagName('*');
+    for(var i=0;i<all.length;i++){
+      var el=all[i];
+      if(el===dk||el.id==='sxmask'||el.id==='sxcard') continue;
+      var cs=window.getComputedStyle(el);
+      if(cs.position!=='fixed') continue;
+      if(cs.bottom!=='0px'&&cs.bottom!=='0') continue;
+      var r=el.getBoundingClientRect();
+      if(r.height>24&&r.width>200) h=Math.max(h,r.height);
+    }
+    if(h>0){
+      dk.style.bottom=(h+12)+'px';
+      document.body.style.paddingBottom=(h+52)+'px';
+    }else{
+      dk.style.bottom='';
+    }
+  }
+  avoidFootbar();
+  window.addEventListener('resize',avoidFootbar);
+  setTimeout(avoidFootbar,300);
+})();
+</script>
+<!-- SIMAX-SHELL :end -->
+
+<!-- SIMAX-CLOUD :start -->
+<script src="js/plan-schema.js?v=20261116a"></script>
+<script>if (!window.PlanSchema || typeof window.PlanSchema.serializeV2 !== 'function') { throw new Error('PlanSchema 加载失败：请确认 js/plan-schema.js 已同步且与 shared 源同版本'); }</script>
+<script src="js/tenant-scope.js?v=20261201a"></script>
+<script src="js/tenant-model.js"></script>
+<script src="js/tenant-data.js"></script>
+<script src="js/simax-cloud.js?v=20261106a"></script>
+<!-- SIMAX-AUTO-SYNC :start -->
+<!-- SIMAX-AUTO-SYNC :end -->
+<!-- SIMAX-CLOUD :end -->
+<!-- SIMAX-AUTH :start -->
+<script src="js/module-catalog.js"></script>
+<script src="js/account-forms.js"></script>
+<script src="js/simax-auth.js?v=20261106a"></script>
+<script src="js/auth-guard.js?v=20261106a" data-module="customers"></script>
+<script src="js/customer-archive.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  if(window.SimaxCustomerArchive) window.__simaxArchive=window.SimaxCustomerArchive.mount({
+    root:'archiveCard',customer:'caCustomer',contract:'caContract',from:'caFrom',to:'caTo',
+    kind:'caKind',status:'caStatus',button:'caQuery',result:'caResult',trace:'caTrace'
+  });
+});
+</script>
+<script src="js/simax-mobile.js?v=20261106a"></script>
+<!-- SIMAX-AUTH :end -->
+</body>
+</html>

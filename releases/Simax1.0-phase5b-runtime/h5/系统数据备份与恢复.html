@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>系统数据备份与恢复 · Simax 1.0</title>
+<link rel="stylesheet" href="stage5.css">
+<link rel="stylesheet" href="backup-management.css">
+</head>
+<body class="stage5-patrol backup-page">
+<header class="s5-patrol-header"><a class="s5-brand" href="PCO工作台.html">Simax 1.0</a><a class="s5-button" href="PCO工作台.html">返回工作台</a></header>
+<main class="s5-shell bk-shell">
+  <h1>系统数据备份与恢复</h1>
+  <p id="bk-notice" class="bk-notice" role="status" aria-live="polite"></p>
+  <section class="bk-metrics" aria-label="备份概况">
+    <div class="s5-card"><span>最近一次成功备份</span><strong id="bk-last-time">—</strong></div>
+    <div class="s5-card"><span>当前数据库大小</span><strong id="bk-db-size">—</strong></div>
+    <div class="s5-card"><span>备份文件数量</span><strong id="bk-count">—</strong></div>
+    <div class="s5-card"><span>最近一次备份状态</span><strong id="bk-last-status">—</strong></div>
+  </section>
+  <div class="bk-columns">
+    <section class="s5-card">
+      <h2>手动备份</h2>
+      <button class="bk-primary" type="button" id="bk-create">立即备份</button>
+      <div id="bk-progress" aria-live="polite"></div>
+    </section>
+    <section class="s5-card">
+      <h2>自动备份</h2>
+      <form id="bk-settings">
+        <label class="bk-check"><input type="checkbox" id="bk-enabled">每天执行自动备份</label>
+        <div class="bk-settings-grid">
+          <label>每日执行时间<input type="time" id="bk-time" required></label>
+          <label>保留成功备份份数<input type="number" id="bk-retain" min="1" step="1" list="bk-retention-presets" required></label>
+          <datalist id="bk-retention-presets"><option value="7"><option value="15"><option value="30"><option value="60"><option value="90"></datalist>
+        </div>
+        <label>服务器备份目录<input type="text" id="bk-directory" required maxlength="1024" spellcheck="false"></label>
+        <p id="bk-schedule-note" class="bk-muted"></p>
+        <button class="bk-primary" type="submit">保存设置</button>
+      </form>
+    </section>
+  </div>
+  <section class="s5-card" id="bk-history">
+    <div class="bk-section-head"><h2>备份历史</h2><button id="bk-sort" type="button">最近完成优先</button></div>
+    <div class="bk-table-wrap" tabindex="0">
+      <table><thead><tr><th>备份编号</th><th>完成时间</th><th>数据库</th><th>附件</th><th>总大小</th><th>类型</th><th>完整性</th><th>操作</th></tr></thead>
+      <tbody id="bk-backups"></tbody></table>
+    </div>
+  </section>
+  <div class="bk-columns">
+    <section class="s5-card">
+      <h2>恢复记录</h2>
+      <div id="bk-restores"></div>
+    </section>
+    <section class="s5-card">
+      <h2>数据安全与旧版迁移</h2>
+      <p class="bk-muted">共享备份包含整库及附件。请限制备份目录访问权限，并将备份定期复制到另一磁盘或 NAS。下载包可以在新电脑解包后通过共享库工具恢复。</p>
+      <p class="bk-muted">旧版 JSON 导入仅进入待核对区，客户、重复记录及附件由管理员核对后迁移。</p>
+      <div class="bk-actions">
+        <button type="button" id="bk-export-legacy">旧版本地数据导出</button>
+        <button type="button" id="bk-choose-legacy">导入旧版本地备份</button>
+        <input type="file" id="bk-legacy" accept=".json,application/json" hidden>
+        <button type="button" id="bk-legacy-preview">迁移预览</button>
+        <button type="button" id="bk-legacy-commit">正式导入</button>
+        <a class="s5-button" href="PCO共享巡查.html?section=manage">查看待核对记录</a>
+        <pre id="bk-legacy-report" class="bk-muted" style="white-space:pre-wrap"></pre>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="bk-dialog" aria-labelledby="bk-dialog-title">
+  <h2 id="bk-dialog-title"></h2>
+  <div id="bk-dialog-body"></div>
+  <p id="bk-dialog-status" role="status" aria-live="polite"></p>
+  <button id="bk-close" type="button">关闭</button>
+</dialog>
+<script src="js/shared-api.js"></script>
+<script src="js/shared-migration.js"></script>
+<script src="js/backup-management.js"></script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>虫害监测分析 · Simax</title>
+<link rel="stylesheet" href="web.css"><link rel="stylesheet" href="stage5.css">
+<style>
+  canvas{display:block;width:100%;height:280px;background:#fff;border:1px solid #d7e3ea;margin-top:12px}
+  #detailWrap{overflow:auto}
+  #detailWrap table{width:max-content;min-width:100%;border-collapse:collapse}
+  #detailWrap th,#detailWrap td{border-bottom:1px solid #d7e3ea;padding:6px 8px;text-align:left;font-size:13px;white-space:nowrap}
+</style>
+</head>
+<body class="stage5-patrol">
+<header class="s5-patrol-header">
+  <a class="s5-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span>Simax 1.0</span></a>
+  <div class="s5-inline"><a class="s5-button" href="PCO报告智能模块.html">服务报告</a><a class="s5-button" href="PCO工作台.html">返回工作台</a></div>
+</header>
+<main class="s5-patrol-main">
+  <div class="s5-page-title"><div><h1>虫害监测分析</h1><p id="scopeNote">内部监测与正式报告候选分开计算，数据来自共享巡查当前记录。</p></div></div>
+  <p id="status" class="s5-message" role="status">正在连接共享服务…</p>
+  <section class="s5-card">
+    <div class="s5-grid s5-scope">
+      <label>客户<select id="customer"></select></label>
+      <label>合同<select id="contract"><option value="">全部合同</option></select></label>
+      <label>时间<select id="preset">
+        <option value="month">本月</option>
+        <option value="last-month">上月</option>
+        <option value="quarter">本季度</option>
+        <option value="three">最近三个月</option>
+        <option value="year">本年度</option>
+        <option value="twelve">最近12个月</option>
+        <option value="custom">自定义</option>
+      </select></label>
+      <label>开始<input id="from" type="date"></label>
+      <label>结束<input id="to" type="date"></label>
+      <label>范围<select id="scope"><option value="internal">内部监测</option><option value="formal">正式报告候选</option></select></label>
+      <label>粒度<select id="grain"><option value="month">月</option><option value="quarter">季</option><option value="year">年</option><option value="day">日</option></select></label>
+      <label>对比<select id="compare"><option value="">不对比</option><option value="mom">环比</option><option value="yoy">同比</option></select></label>
+      <label>虫种<select id="pest"><option value="">全部虫种</option></select></label>
+      <label>防线<select id="defense"><option value="">全部防线</option><option value="outer">第一道防线</option><option value="passage">第二道防线</option><option value="buffer">第三道防线</option><option value="unset">未划分</option><option value="unrecorded">当时未记录</option></select></label>
+      <label>厂区<select id="site"><option value="">全部厂区</option></select></label>
+      <label>建筑<select id="building"><option value="">全部建筑</option></select></label>
+      <label>楼层<select id="floor"><option value="">全部楼层</option></select></label>
+      <label>设施类型<select id="facilityType"><option value="">全部类型</option></select></label>
+      <label>工单<select id="workorder"><option value="">全部工单</option></select></label>
+      <label>区域<select id="areaPick"><option value="">全部区域</option></select></label>
+      <label>区域搜索<input id="areaSearch" type="search" placeholder="按厂区、建筑、楼层或区域筛选"></label>
+      <label>点位搜索<input id="facilitySearch" type="search" placeholder="设备编号或名称"></label>
+    </div>
+    <p class="s5-muted">未勾选任何点位时，统计当前筛选下的全部设备。勾选后只统计已勾选设备。</p>
+    <div class="s5-inline">
+      <button id="reload" type="button" class="s5-primary">刷新统计</button>
+      <button id="selectAll" type="button">全选点位</button>
+      <button id="clearFacilities" type="button">清空点位</button>
+    </div>
+    <div id="facilities" class="s5-grid"></div>
+  </section>
+  <nav class="s5-tabs" aria-label="分析分类">
+    <button type="button" data-tab="overview" aria-pressed="true">综合监测概览</button>
+    <button type="button" data-tab="device">单设备历史</button>
+    <button type="button" data-tab="compare">多设备对比与汇总</button>
+    <button type="button" data-tab="rodent">鼠类防制</button>
+    <button type="button" data-tab="fly">飞虫防制</button>
+    <button type="button" data-tab="place">区域及防线</button>
+    <button type="button" data-tab="detail">监测数据明细</button>
+  </nav>
+  <section class="s5-card">
+    <div id="metrics" class="s5-metrics"></div>
+    <p id="rules" class="s5-muted"></p>
+    <p id="traceNote" class="s5-muted"></p>
+    <p id="curveNote" class="s5-muted"></p>
+    <canvas id="chartLine" height="280" aria-label="趋势图"></canvas>
+    <div id="periods" class="s5-inline"></div>
+    <canvas id="chartBar" height="260" aria-label="分类柱图"></canvas>
+    <canvas id="chartPie" height="280" aria-label="分布图"></canvas>
+    <div id="detailWrap" hidden>
+      <p id="pageNote" class="s5-muted"></p>
+      <div class="s5-inline"><button type="button" id="prevPage">上一页</button><button type="button" id="nextPage">下一页</button></div>
+      <table><thead><tr><th>日期</th><th>日期来源</th><th>合同</th><th>工单</th><th>设施</th><th>设施ID</th><th>版本</th><th>厂区</th><th>建筑</th><th>楼层</th><th>防线</th><th>区域</th><th>状态</th><th>完工</th><th>属性</th><th>数量</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </section>
+</main>
+<script src="js/shared-api.js"></script>
+<script src="js/monitoring-chart.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const state = {customers:[],contracts:[],facilities:[],workorders:[],places:[],stats:null,tab:'overview',page:1,curvePage:0,trace:null,deviceId:'',selectedIds:new Set()};
+function shanghaiToday(){
+  return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+}
+function shiftMonth(day,delta){
+  const [year,month,date]=day.split('-').map(Number);
+  const target=new Date(Date.UTC(year,month-1+delta,1));
+  const last=new Date(Date.UTC(target.getUTCFullYear(),target.getUTCMonth()+1,0)).getUTCDate();
+  return new Date(Date.UTC(target.getUTCFullYear(),target.getUTCMonth(),Math.min(date,last))).toISOString().slice(0,10);
+}
+function applyPreset(){
+  const today=shanghaiToday();
+  const preset=$('preset').value;
+  let from=today.slice(0,8)+'01',to=today;
+  if(preset==='last-month'){from=shiftMonth(today.slice(0,8)+'01',-1);to=shiftMonth(today.slice(0,8)+'01',0);to=shiftMonth(to,-1).slice(0,8)+new Date(Date.UTC(+to.slice(0,4),+to.slice(5,7),0)).getUTCDate();}
+  if(preset==='last-month'){const start=shiftMonth(today.slice(0,8)+'01',-1);from=start;const endMonth=start.slice(0,7);const last=new Date(Date.UTC(+endMonth.slice(0,4),+endMonth.slice(5,7),0)).getUTCDate();to=endMonth+'-'+String(last).padStart(2,'0');}
+  if(preset==='three')from=shiftMonth(today,-2).slice(0,8)+'01';
+  if(preset==='quarter'){const month=Number(today.slice(5,7));const start=month-(((month-1)%3));from=today.slice(0,5)+String(start).padStart(2,'0')+'-01';}
+  if(preset==='year')from=today.slice(0,4)+'-01-01';
+  if(preset==='twelve')from=shiftMonth(today,-11).slice(0,8)+'01';
+  if(preset!=='custom'){$('from').value=from;$('to').value=to;}
+}
+function selectedFacilities(){
+  return [...state.selectedIds];
+}
+function monthBounds(period){
+  if(!/^\d{4}-\d{2}$/.test(period||''))return null;
+  const last=new Date(Date.UTC(+period.slice(0,4),+period.slice(5,7),0)).getUTCDate();
+  return {from:period+'-01',to:period+'-'+String(last).padStart(2,'0')};
+}
+function query(){
+  const trace=state.trace||{};
+  const bounds=trace.period?monthBounds(trace.period):null;
+  const params=new URLSearchParams({
+    customerId:$('customer').value,from:bounds?.from||$('from').value,to:bounds?.to||$('to').value,
+    scope:$('scope').value,grain:$('grain').value,mode:state.tab,
+    page:String(state.page||1),pageSize:'100',
+  });
+  if($('contract').value)params.set('contractIds',$('contract').value);
+  if($('workorder').value)params.set('workorderIds',$('workorder').value);
+  if($('pest').value)params.set('pest',$('pest').value);
+  if($('defense').value)params.set('defenseLine',$('defense').value);
+  if($('site').value)params.set('site',$('site').value);
+  if($('building').value)params.set('building',$('building').value);
+  if($('floor').value)params.set('floor',$('floor').value);
+  if($('facilityType').value)params.set('facilityType',$('facilityType').value);
+  const place=state.places.find(item=>item.key===$('areaPick').value);
+  if(place){
+    params.set('site',place.site);params.set('building',place.building);
+    params.set('floor',place.floor);params.set('area',place.area);
+  }
+  if(trace.site)params.set('site',trace.site);
+  if(trace.building)params.set('building',trace.building);
+  if(trace.floor)params.set('floor',trace.floor);
+  if(trace.area)params.set('area',trace.area);
+  if($('compare').value)params.set('compare',$('compare').value);
+  const facilities=trace.facilityId?[trace.facilityId]:selectedFacilities();
+  if(facilities.length)params.set('facilityIds',facilities.join(','));
+  return params;
+}
+function metric(label,value){
+  const card=document.createElement('div');
+  card.innerHTML='<strong></strong><span></span>';
+  card.querySelector('strong').textContent=value==null?'暂无':String(value);
+  card.querySelector('span').textContent=label;
+  return card;
+}
+function openTrace(next){
+  state.trace=next;
+  state.page=1;
+  state.tab='detail';
+  document.querySelectorAll('[data-tab]').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.tab==='detail')));
+  loadStats().catch(error=>{$('status').textContent=error.message;});
+}
+function lineValues(device,pest){
+  if(/鼠饵/.test(device.type||''))return null;
+  if(pest)return device.series.map(item=>item.values?.[pest]??null);
+  return device.series.map(item=>item.applicableTotal??null);
+}
+function show(stats){
+  state.stats=stats;
+  $('scopeNote').textContent=stats.scopeNote||'';
+  const trace=state.trace;
+  $('traceNote').textContent=trace?['明细范围',trace.period,trace.area,trace.facilityId].filter(Boolean).join(' · ')+'。':'当前统计与上方筛选一致。';
+  $('rules').textContent=[
+    '捕获累计：已确认。盗食率、鼠类捕获率为建议口径，百分比不能相加。',
+    stats.applicableNote||'',
+    stats.defenseNote||'',
+    stats.flyNote||'',
+    stats.comparison?((stats.comparison.window?.mode||'对比')+'：数量 '+(stats.comparison.count?.absolute==null?'暂无':((stats.comparison.count.absolute>0?'+':'')+stats.comparison.count.absolute+'只'))+'，比例 '+(stats.comparison.count?.display||'暂无对比数据')+'。基期 '+(stats.comparison.baseline==null?'缺失或为零时不计算百分比':stats.comparison.baseline+'只')):'',
+    '有效工单 '+stats.validWorkorderCount+'，应检设施 '+stats.assignedPointCount+'，已检查设施 '+(stats.coverage?.checkedFacilityCount??'暂无')+'，有效监测设施 '+stats.monitoredPointCount+'，有效监测记录 '+stats.validRecordCount+'，明细 '+stats.recordsTotal+' 条。已检查不等于有效监测，设施数不是记录数。',
+  ].filter(Boolean).join(' ');
+  const box=$('metrics');
+  const selectedCount=selectedFacilities().length;
+  box.replaceChildren(
+    metric('有效监测记录',stats.validRecordCount),
+    metric('应检设施',stats.assignedPointCount),
+    metric('已检查设施',stats.coverage?.checkedFacilityCount??'暂无'),
+    metric('有效监测设施',stats.monitoredPointCount),
+    metric('灭蝇灯飞虫合计',stats.flyLampTotal),
+    metric('适用虫种合计',stats.applicableTotal),
+    metric('建议盗食率',stats.bait?.rateDisplay||'暂无数据'),
+    metric('建议捕获率',stats.rodent?.recommendedRateDisplay||'暂无数据'),
+    metric('实际鼠只',stats.rodent?.actualCount??'暂无'),
+    metric(selectedCount?'已选设备':'统计设备',selectedCount||stats.devices?.length||stats.monitoredPointCount),
+  );
+  const pest=$('pest').value;
+  const labels=(stats.series||[]).map(item=>item.period);
+  const lineSeries=pest?[{name:pest,color:'#1d4ed8',values:stats.series.map(item=>item.values?.[pest]??null)}]
+    :[{name:'灭蝇灯飞虫合计',color:'#1d4ed8',values:stats.series.map(item=>item.flyLampTotal)}];
+  const devices=stats.devices||[];
+  const pageSize=8;
+  const pageCount=Math.max(1,Math.ceil(devices.length/pageSize));
+  state.curvePage=Math.min(state.curvePage,pageCount-1);
+  const shown=devices.slice(state.curvePage*pageSize,(state.curvePage+1)*pageSize);
+  if(state.tab==='device'){
+    const device=devices.find(item=>item.facilityId===state.deviceId)||devices[0];
+    if(!device){
+      SimaxMonitoringChart.lineChart($('chartLine'),{title:'单设备历史',labels:[],series:[],note:'当前筛选没有监测设备'});
+      $('curveNote').textContent='';
+    }else if(/鼠饵/.test(device.type||'')){
+      const history=(device.points||[]).map(point=>point.observedOn+' '+(point.counts?.['盗食情况']||'未录入')+' '+(point.area||''));
+      SimaxMonitoringChart.lineChart($('chartLine'),{title:device.code+' 盗食监测',labels:[],series:[],note:'盗食状态不是捕获数量'});
+      $('curveNote').textContent=[device.code,device.type,'历史区域与防线：',...(device.points||[]).map(point=>[point.observedOn,point.site,point.building,point.floor,point.area,point.defenseLineLabel||point.defenseLine].filter(Boolean).join(' / '))].join(' ');
+      $('curveNote').textContent+=' 记录：'+history.join('；');
+    }else{
+      const names=pest?[pest]:Object.keys(device.total||{}).filter(name=>device.total[name]!=null);
+      const colors=['#1d4ed8','#0f766e','#b45309','#7e22ce','#b91c1c','#0369a1'];
+      const series=names.map((name,index)=>({name,color:colors[index%colors.length],values:device.series.map(item=>item.values?.[name]??null)}));
+      if(!pest)series.push({name:'适用虫种合计',color:'#111827',values:device.series.map(item=>item.applicableTotal??null)});
+      SimaxMonitoringChart.lineChart($('chartLine'),{title:device.code+' 历史曲线',labels:device.series.map(item=>item.period),series,
+        note:'空档不是 0。设施 ID '+device.facilityId});
+      $('curveNote').textContent=[device.code,device.type,'适用虫种合计 '+(device.applicableTotal??'暂无'),'灭蝇灯飞虫合计 '+(device.flyLampTotal??'暂无')].join(' · ');
+    }
+  }else if(state.tab==='compare'){
+    const colors=['#1d4ed8','#0f766e','#b45309','#7e22ce','#b91c1c','#0369a1','#be185d','#365314'];
+    const comparable=shown.filter(device=>lineValues(device,pest));
+    const baitOnly=devices.filter(device=>/鼠饵/.test(device.type||''));
+    SimaxMonitoringChart.lineChart($('chartLine'),{title:pest?pest+' 多设备对比':'适用虫种合计对比',labels,
+      series:comparable.map((device,index)=>({name:device.code,color:colors[index%colors.length],values:lineValues(device,pest)})),
+      note:'曲线只展示本页设备，汇总数包含全部选中设备'});
+    const start=devices.length?state.curvePage*pageSize+1:0;
+    const end=state.curvePage*pageSize+shown.length;
+    $('curveNote').textContent='已选 '+(selectedCount||devices.length)+' 个设备，汇总已全部计入。本图第 '+start+'–'+end+' 个，其余 '+(devices.length-shown.length)+' 个。'
+      +(baitOnly.length?' 鼠饵站不与捕获数量放在同一条曲线，请分开查看盗食记录。':'')
+      +' 指标：'+(pest||'适用虫种合计')+'。';
+  }else if(state.tab==='rodent'){
+    const lines=[['outer','第一道'],['passage','第二道'],['buffer','第三道']];
+    const colors={outer:'#1d4ed8',passage:'#b45309',buffer:'#0f766e'};
+    const trends=stats.defenseTrends||{};
+    SimaxMonitoringChart.lineChart($('chartLine'),{title:'三道防线建议鼠类捕获率',labels:(trends.outer||[]).map(item=>item.period),
+      series:lines.map(([key,name])=>({name,color:colors[key],values:(trends[key]||[]).map(item=>item.rodent?.recommendedRate??null)})),
+      note:'建议口径。无有效监测为断线，不是 0%。百分比不能相加。'});
+    $('curveNote').textContent=lines.map(([key,name])=>{
+      const last=(trends[key]||[]).filter(item=>item.rodent?.trapFacilityCount||item.bait?.assignedCount).slice(-1)[0];
+      if(!last)return name+'：暂无';
+      return name+' '+last.period+' 鼠饵应检 '+last.bait.assignedCount+'，有效判断 '+last.bait.judgedCount+'，盗食 '+last.bait.stolenCount+'，建议盗食率 '+(last.bait.rateDisplay||'暂无')
+        +'；捕鼠点位 '+last.rodent.trapFacilityCount+'，有效监测 '+last.rodent.monitoredCount+'，阳性 '+last.rodent.positiveCount+'，鼠只 '+last.rodent.actualCount+'，建议捕获率 '+(last.rodent.recommendedRateDisplay||'暂无');
+    }).join('。');
+  }else{
+    SimaxMonitoringChart.lineChart($('chartLine'),{title:state.tab==='fly'?'灭蝇灯飞虫合计趋势':'捕获趋势',labels,series:lineSeries,note:(stats.range?stats.range.from+' 至 '+stats.range.to:'')+' 灭蝇灯飞虫合计不含「其他」'});
+    $('curveNote').textContent=state.tab==='compare'?'':(stats.flyNote||'');
+  }
+  const periodButtons=labels.map(period=>{
+    const button=document.createElement('button');
+    button.type='button';button.textContent=period;
+    button.onclick=()=>openTrace({period});
+    return button;
+  });
+  if(state.tab==='place'){
+    for(const area of stats.areas||[]){
+      const button=document.createElement('button');
+      button.type='button';button.textContent=area.label||area.area;
+      button.onclick=()=>openTrace({area:area.area,site:area.site,building:area.building,floor:area.floor});
+      periodButtons.push(button);
+    }
+  }
+  if(state.tab==='device'||state.tab==='compare'){
+    const picked=devices.find(item=>item.facilityId===state.deviceId)||devices[0];
+    for(const device of (state.tab==='compare'?shown:(picked?[picked]:[]))){
+      if(!device)continue;
+      const button=document.createElement('button');
+      button.type='button';button.textContent=device.code||device.facilityId;
+      button.onclick=()=>openTrace({facilityId:device.facilityId});
+      periodButtons.push(button);
+    }
+  }
+  if(state.tab==='compare'&&pageCount>1){
+    const prev=document.createElement('button');prev.type='button';prev.textContent='曲线上一页';
+    prev.onclick=()=>{state.curvePage=Math.max(0,state.curvePage-1);show(stats);};
+    const next=document.createElement('button');next.type='button';next.textContent='曲线下一页';
+    next.onclick=()=>{state.curvePage=Math.min(pageCount-1,state.curvePage+1);show(stats);};
+    periodButtons.push(prev,next);
+  }
+  $('periods').replaceChildren(...periodButtons);
+  const summary=stats.summary||{};
+  const names=Object.keys(summary);
+  if(state.tab==='place'){
+    const areaLabels=(stats.areas||[]).map(item=>item.label||item.area);
+    SimaxMonitoringChart.barChart($('chartBar'),{title:'区域捕获',labels:areaLabels,
+      values:areaLabels.map((_,index)=>{
+        const values=Object.values(stats.areas[index].byPest||{}).filter(value=>value!=null);
+        return values.length?values.reduce((sum,value)=>sum+value,0):null;
+      }),
+      note:'同名区域按厂区、建筑、楼层分开'});
+  }else if(state.tab==='rodent'){
+    SimaxMonitoringChart.barChart($('chartBar'),{title:'三道防线建议盗食率',
+      labels:['第一道','第二道','第三道'],
+      values:['outer','passage','buffer'].map(key=>{
+        const rows=(stats.defenseTrends?.[key]||[]).filter(item=>item.bait?.rate!=null);
+        return rows.length?rows[rows.length-1].bait.rate:null;
+      }),
+      note:'各月比率不能相加，这里只显示最近一个有数据的月份'});
+  }else{
+    SimaxMonitoringChart.barChart($('chartBar'),{title:'各虫种捕获',labels:names,
+      values:names.map(name=>summary[name]?.hasData?summary[name].value:null),
+      note:'「其他」「数量」「蝇」保持原分类。没有有效数据时显示「无」'});
+  }
+  SimaxMonitoringChart.pieChart($('chartPie'),{title:'盗食点位分布（建议口径）',slices:[
+    {name:'无盗食',value:stats.bait?.noneCount||0,color:'#15803d'},
+    {name:'少量盗食',value:stats.bait?.fewCount||0,color:'#ca8a04'},
+    {name:'大量盗食',value:stats.bait?.manyCount||0,color:'#b91c1c'},
+    {name:'无法判断',value:stats.bait?.unknownOnlyCount||0,color:'#64748b'},
+  ]});
+  const detail=$('detailWrap');
+  detail.hidden=state.tab!=='detail';
+  const total=stats.recordsTotal||0;
+  const page=stats.recordsPage||1;
+  const size=stats.recordsPageSize||100;
+  $('pageNote').textContent='明细共 '+total+' 条，当前第 '+page+' 页，每页 '+size+' 条，本页 '+(stats.records||[]).length+' 条。';
+  $('rows').replaceChildren(...(stats.records||[]).map(row=>{
+    const tr=document.createElement('tr');
+    const counts=Object.entries(row.counts||{}).map(([key,value])=>key+':'+(value==null?'无效':value)).join('，');
+      [row.observedOn,row.dateSource||'',row.contractId||'',row.workorderNo,row.code,row.facilityId,row.version,row.site||'',row.building||'',row.floor||'',row.defenseLineLabel||row.defenseLine||'',row.area||'',row.status,row.workorderStatus,row.attributeUncertain?'属性待核对':'',counts]
+      .forEach(value=>{const cell=document.createElement('td');cell.textContent=value==null?'':String(value);tr.append(cell);});
+    return tr;
+  }));
+}
+async function loadStats(){
+  $('status').textContent='正在读取共享统计…';
+  const stats=await SimaxShared.request('monitoring-stats?'+query().toString());
+  const pests=Object.keys(stats.summary||{});
+  const current=$('pest').value;
+  $('pest').replaceChildren(new Option('全部虫种',''),...pests.map(name=>new Option(name,name)));
+  if(pests.includes(current))$('pest').value=current;
+  show(stats);
+  $('status').textContent='统计已更新。点击图下明细可核对原始巡查。';
+}
+function fillSelect(id,values,blank){
+  const current=$(id).value;
+  $(id).replaceChildren(new Option(blank,''),...values.map(value=>new Option(value,value)));
+  if(values.includes(current))$(id).value=current;
+}
+function renderFacilities(){
+  const word=$('facilitySearch').value.trim();
+  const rows=state.facilities.filter(row=>!word||[row.code,row.name,row.id,row.type].some(value=>String(value||'').includes(word)));
+  $('facilities').replaceChildren(...rows.map(row=>{
+    const label=document.createElement('label');
+    const input=document.createElement('input');
+    input.type='checkbox';input.value=row.id;input.checked=state.selectedIds.has(row.id);
+    input.onchange=()=>{if(input.checked)state.selectedIds.add(row.id);else state.selectedIds.delete(row.id);};
+    label.append(input,document.createTextNode((row.code||row.id)+' '+(row.type||'')));
+    return label;
+  }));
+}
+function renderAreas(){
+  const word=$('areaSearch').value.trim();
+  const current=$('areaPick').value;
+  const rows=state.places.filter(item=>!word||item.label.includes(word));
+  $('areaPick').replaceChildren(new Option('全部区域',''),...rows.map(item=>new Option(item.label,item.key)));
+  if(rows.some(item=>item.key===current))$('areaPick').value=current;
+}
+async function loadFacilities(){
+  const rows=await SimaxShared.request('facilities?customerId='+encodeURIComponent($('customer').value));
+  const list=Array.isArray(rows)?rows:[];
+  state.facilities=list.filter(row=>row.customerId===$('customer').value);
+  fillSelect('site',[...new Set(state.facilities.map(row=>row.site).filter(Boolean))],'全部厂区');
+  fillSelect('building',[...new Set(state.facilities.map(row=>row.building).filter(Boolean))],'全部建筑');
+  fillSelect('floor',[...new Set(state.facilities.map(row=>row.floor).filter(Boolean))],'全部楼层');
+  fillSelect('facilityType',[...new Set(state.facilities.map(row=>row.type).filter(Boolean))],'全部类型');
+  const seen=new Set();
+  state.places=[];
+  for(const row of state.facilities){
+    const key=[row.site||'',row.building||'',row.floor||'',row.area||''].join('\u0001');
+    if(seen.has(key))continue;
+    seen.add(key);
+    state.places.push({key,site:row.site||'',building:row.building||'',floor:row.floor||'',area:row.area||'',label:[row.site,row.building,row.floor,row.area||'未标注区域'].filter(Boolean).join(' / ')});
+  }
+  renderAreas();
+  renderFacilities();
+}
+async function loadWorkorders(){
+  const rows=await SimaxShared.request('workorders?customerId='+encodeURIComponent($('customer').value));
+  state.workorders=(Array.isArray(rows)?rows:[]).filter(row=>row.customerId===$('customer').value);
+  $('workorder').replaceChildren(new Option('全部工单',''),...state.workorders.map(row=>new Option((row.no||row.name||row.id)+' '+(row.status||''),row.id)));
+}
+async function boot(){
+  const session=await SimaxShared.request('me').catch(()=>null);
+  if(!session||session.mustChangePassword){$('status').textContent='请先在业务工作台登录。';return;}
+  state.customers=await SimaxShared.request('customers');
+  state.contracts=await SimaxShared.request('contracts');
+  $('customer').replaceChildren(...state.customers.map(row=>new Option(row.name,row.id)));
+  applyPreset();
+  await refreshContracts();
+  await loadFacilities();
+  await loadWorkorders();
+  await loadStats();
+}
+async function refreshContracts(){
+  const rows=state.contracts.filter(row=>row.customerId===$('customer').value);
+  $('contract').replaceChildren(new Option('全部合同',''),...rows.map(row=>new Option(row.name||row.no||row.id,row.id)));
+}
+document.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>{
+  state.tab=button.dataset.tab;
+  document.querySelectorAll('[data-tab]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  if(state.stats)show(state.stats);
+});
+$('preset').onchange=()=>{applyPreset();};
+$('customer').onchange=async()=>{
+  state.stats=null;state.page=1;state.trace=null;state.deviceId='';state.selectedIds.clear();
+  $('metrics').replaceChildren();$('rows').replaceChildren();$('traceNote').textContent='';
+  $('status').textContent='已切换客户，旧统计已清除。请刷新统计。';
+  await refreshContracts();await loadFacilities();await loadWorkorders();
+};
+$('reload').onclick=()=>{state.page=1;state.trace=null;loadStats().catch(error=>{$('status').textContent=error.message;});};
+$('selectAll').onclick=()=>{document.querySelectorAll('#facilities input').forEach(item=>{item.checked=true;state.selectedIds.add(item.value);});};
+$('clearFacilities').onclick=()=>{state.selectedIds.clear();renderFacilities();};
+$('facilitySearch').oninput=()=>renderFacilities();
+$('areaSearch').oninput=()=>renderAreas();
+$('prevPage').onclick=()=>{if(state.page>1){state.page-=1;loadStats().catch(error=>{$('status').textContent=error.message;});}};
+$('nextPage').onclick=()=>{
+  const total=state.stats?.recordsTotal||0;
+  const size=state.stats?.recordsPageSize||100;
+  if(state.page*size<total){state.page+=1;loadStats().catch(error=>{$('status').textContent=error.message;});}
+};
+$('chartLine').onclick=()=>{
+  const labels=(state.stats?.series||[]).map(item=>item.period);
+  if(labels.length===1)openTrace({period:labels[0]});
+};
+boot().catch(error=>{$('status').textContent=error.message||'无法连接共享服务';});
+</script>
+</body>
+</html>

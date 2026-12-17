@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script src="js/local-entry.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>客户看板 · XICO 希科智控</title>
+<style>
+  :root{--bd-bg:#f1f5f9;--bd-card:#fff;--bd-ink:#0f172a;--bd-dim:#64748b;--bd-line:#e2e8f0;
+    --bd-primary:#0f766e;--bd-good:#15803d;--bd-bad:#b91c1c;--bd-flat:#64748b;--bd-warn:#b45309}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bd-bg);color:var(--bd-ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+  .bd-wrap{max-width:1120px;margin:0 auto;padding:18px 14px 48px}
+  .bd-card{background:var(--bd-card);border:1px solid var(--bd-line);border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+  h1{font-size:20px;margin:0 0 14px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 10px}
+  label{display:block;margin:10px 0;color:var(--bd-dim);font-size:13px}
+  input,select{display:block;width:100%;max-width:100%;margin-top:5px;padding:9px 10px;border:1px solid var(--bd-line);
+    border-radius:8px;background:#fff;color:var(--bd-ink);font-size:14px}
+  input[type=checkbox]{display:inline-block;width:auto;margin:0 6px 0 0}
+  .bd-inline{display:inline-block;margin-right:18px}
+  button{border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:13px;background:#e2e8f0;color:var(--bd-ink)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .bd-primary{background:var(--bd-primary);color:#fff}
+  .bd-ghost{background:#f1f5f9;color:var(--bd-ink);border:1px solid var(--bd-line)}
+  .bd-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+  .bd-row input,.bd-row select{width:auto;min-width:100px;margin:0}
+  .bd-tip{color:var(--bd-dim);font-size:12px;margin:6px 0}
+  .bd-msg{display:none;margin-top:10px;padding:9px 12px;border-radius:8px;background:#fef3c7;color:var(--bd-warn);font-size:13px}
+  .bd-msg.show{display:block}.bd-msg.err{background:#fee2e2;color:var(--bd-bad)}
+  .bd-logo{font-weight:800;letter-spacing:2px;color:var(--bd-primary);margin-bottom:8px}
+  #boardLogin{max-width:420px;margin:8vh auto}
+  .bd-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .bd-warn{padding:10px 12px;border-radius:8px;background:#fef3c7;color:var(--bd-warn);margin-bottom:12px}
+  .bd-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+  .bd-stat{border:1px solid var(--bd-line);border-radius:10px;padding:12px}
+  .bd-stat b{display:block;font-size:22px;margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd-line);white-space:nowrap}
+  th{color:var(--bd-dim);font-weight:600}td{overflow:hidden;text-overflow:ellipsis;max-width:220px}
+  .good{color:var(--bd-good)}.bad{color:var(--bd-bad)}.flat,.na{color:var(--bd-flat)}
+  .bd-kinds,.bd-projects{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
+  .bd-kind{display:inline-flex;align-items:center;margin:0;color:var(--bd-ink)}
+  .bd-account{border:1px solid var(--bd-line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .bd-empty{padding:18px;text-align:center;color:var(--bd-dim);font-size:13px}
+  .bd-scroll{overflow-x:auto}
+</style>
+<link rel="stylesheet" href="web.css">
+</head>
+<body class="web"><nav class="web-nav" aria-label="业务导航"><a class="web-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span><strong>Simax1.0</strong><small>虫害防制作业系统</small></span></a><div class="web-links"><a href="PCO%E5%B7%A5%E4%BD%9C%E5%8F%B0.html">业务工作台</a><a href="PCO%E5%AE%A2%E6%88%B7%E4%BF%A1%E6%81%AF.html">客户档案</a><a href="PCO%E5%8B%98%E5%AF%9F%E9%A3%8E%E6%8E%A7.html">勘察风控</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%8A%A5%E4%BB%B7%E5%99%A8.html">报价测算</a><a href="PCO%E6%96%B9%E6%A1%88%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">技术方案</a><a href="PCO%E5%90%88%E5%90%8C%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">合同签订</a><a href="PCO%E5%B7%A5%E5%8D%95%E8%AE%A1%E5%88%92.html">工单计划</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%96%BD%E5%B7%A5%E6%9C%8D%E5%8A%A1%E5%B7%A5%E4%BD%9C%E5%8D%95.html">现场施工</a><a href="PCO%E8%99%AB%E6%8E%A7%E8%AE%BE%E6%96%BD%E5%B9%B3%E9%9D%A2%E5%9B%BE.html">设施平面图</a><a href="PCO%E9%97%AE%E9%A2%98%E6%95%B4%E6%94%B9%E7%AE%A1%E7%90%86.html">问题整改管理</a><a href="PCO%E6%8A%A5%E5%91%8A%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">服务报告</a><a href="PCO%E5%BC%80%E7%A5%A8%E4%B8%8E%E5%BA%94%E6%94%B6.html">开票应收</a><a href="PCO%E5%85%AC%E5%8F%B8%E8%90%A5%E8%BF%90%E7%AE%A1%E7%90%86.html">公司营运管理</a><a href="PCO%E5%AE%A2%E6%88%B7%E7%9C%8B%E6%9D%BF.html" aria-current="page">客户看板</a></div></nav>
+<div class="bd-wrap">
+  <div id="boardLogin"></div>
+
+  <div id="boardMain" style="display:none">
+    <div class="bd-card">
+      <div class="bd-head">
+        <h1>客户看板 <span id="bdScopeLabel" class="bd-tip"></span><span id="bdLive" class="bd-tip" style="margin-left:8px"></span></h1>
+        <div class="bd-row" style="margin:0">
+          <select id="bdProject" aria-label="项目切换" style="width:auto;min-width:160px"></select>
+          <button id="bdLogout" class="bd-ghost" type="button">退出</button>
+        </div>
+      </div>
+      <div id="bdWarnings"></div>
+      <div class="bd-tip">数据来自共享项目档案；指标口径：完成率 = 双签完工对应计划数 / 周期计划数（分母 0 显示 —），服务次数 = 双签施工单数，风险项 = 勘察风险记录数；集团按 Σ 分子/分母重算。</div>
+    </div>
+
+    <div class="bd-card">
+      <h3>核心指标（全部绑定项目）</h3>
+      <div id="bdCards" class="bd-cards"></div>
+    </div>
+
+    <div class="bd-card">
+      <div class="bd-head"><h3>同比 / 环比分析</h3>
+        <div class="bd-row" style="margin:0">
+          <select id="bdCmpType" aria-label="周期类型" style="width:auto"><option value="month">月</option><option value="quarter" selected>季</option><option value="year">年</option></select>
+          <input id="bdCmpYear" type="number" min="2000" max="2100" aria-label="年份" style="width:auto">
+          <input id="bdCmpMonth" type="number" min="1" max="12" aria-label="月份" style="width:auto">
+          <input id="bdCmpQuarter" type="number" min="1" max="4" aria-label="季度" style="width:auto">
+        </div>
+      </div>
+      <div id="bdCompare" class="bd-scroll"></div>
+    </div>
+
+    <div class="bd-card">
+      <h3>明细列表（只读）</h3>
+      <div id="bdDetails"></div>
+    </div>
+
+    <div class="bd-card" id="archiveCard">
+      <h3>完整业务档案</h3>
+      <p class="bd-tip">共享数据库正式记录。多合同按合同 ID 区分，不按客户名称关联。历史缺版本时显示未记录。</p>
+      <div class="bd-row">
+        <label>客户 <select id="caCustomer"><option value="">请选择客户</option></select></label>
+        <label>合同 <select id="caContract"><option value="">全部合同</option></select></label>
+        <label>日期起 <input id="caFrom" type="date"></label>
+        <label>至 <input id="caTo" type="date"></label>
+        <label>类型 <select id="caKind"><option value="">全部</option><option value="surveys">勘察</option><option value="quotes">报价</option><option value="contracts">合同</option><option value="workorders">工单</option><option value="inspections">设施巡查</option><option value="services">施工</option><option value="reports">报告</option></select></label>
+        <label>状态 <select id="caStatus"><option value="">全部</option><option value="formal">正式</option><option value="done">已完成</option></select></label>
+        <button type="button" class="bd-primary" id="caQuery">查询</button>
+      </div>
+      <div id="caResult"></div>
+      <div id="caTrace"></div>
+    </div>
+  </div>
+
+  <div id="boardExport" style="display:none"></div>
+  <div id="boardAdmin"></div>
+</div>
+
+<!-- 脚本引入顺序（严格）：wx-shim → sdk → plan-schema → simax-cloud → simax-auth → board-* -->
+<script src="js/plan-schema.js"></script>
+<script src="js/tenant-scope.js"></script>
+<script src="js/tenant-model.js"></script>
+<script src="js/tenant-data.js"></script>
+<script src="js/xico-logo.dataurl.js"></script>
+<script src="js/pdf-brand.js"></script>
+<script src="js/pdf-pagination.js"></script>
+<script src="js/simax-cloud.js"></script>
+<script src="js/module-catalog.js"></script><script src="js/shared-api.js"></script>
+<script src="js/account-forms.js"></script>
+<script src="js/simax-auth.js"></script>
+<script src="js/board-data.js"></script>
+<script src="js/customer-archive.js"></script>
+
+<script src="js/board-auth.js"></script>
+<script src="js/board-pdf.js"></script>
+<script src="js/board-export-ui.js"></script>
+<script src="js/customer-source.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var DATA = window.SIMAX_BOARD_DATA;
+  var CLOUD = {UNSYNCED_MESSAGE:'共享服务暂时不可用，请检查服务器连接后重试。',async loadSnapshot(){
+    try{return {ok:true,snapshot:await window.SimaxShared.request('board-snapshot')};}
+    catch(error){if(error.status===401||error.status===403)await window.SIMAX_AUTH.guardPage('board');return {message:error.message};}
+  }};
+  var AUTH = window.SIMAX_BOARD_AUTH;
+  var EXPORT_UI = window.SIMAX_BOARD_EXPORT_UI;
+
+  var PAGE = { vm: null, account: null, g: null, projectId: '*', period: null, sig: '' };
+  window.SIMAX_BOARD_PAGE = PAGE;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+  }
+  function pct(v) { return v === null || v === undefined ? '—' : (v * 100).toFixed(1) + '%'; }
+  function n(v) { return v === null || v === undefined ? '—' : String(v); }
+
+  function compareCell(c, pt) {
+    if (!c || c.value === null || c.delta === null) return '<span class="na">暂无对比数据</span>';
+    var sign = c.delta > 0 ? '+' : '';
+    var unit = pt ? 'pt' : '';
+    var extra = (!pt && c.pct !== null) ? '（' + (c.pct > 0 ? '+' : '') + c.pct.toFixed(1) + '%）' : '';
+    var arrow = c.direction === 'up' ? '↑' : (c.direction === 'down' ? '↓' : '→');
+    return '<span class="' + esc(c.tone) + '">' + sign + Number(c.delta.toFixed(2)) + unit + arrow + extra + '</span>';
+  }
+
+  function renderCards(vm) {
+    var box = $('bdCards');
+    if (!box) return;
+    box.innerHTML = vm.cards.length ? vm.cards.map(function (c) {
+      return '<div class="bd-stat"><div class="bd-tip">' + esc(c.projectName) + '</div>'
+        + '<b>' + pct(c.completionRate) + '</b>'
+        + '<div class="bd-tip">工单完成 ' + c.planDone + '/' + c.planTotal + ' · 报告 ' + c.reportCount
+        + ' · 风险 ' + c.riskCount + ' · 图纸 ' + c.facilityCount + '</div></div>';
+    }).join('') : '<div class="bd-empty">暂无数据</div>';
+  }
+
+  function renderCompare() {
+    var vm = PAGE.vm;
+    if (!vm) return;
+    var t = ($('bdCmpType') || {}).value || 'quarter';
+    var y = ($('bdCmpYear') || {}).value || String(new Date().getFullYear());
+    var m = ($('bdCmpMonth') || {}).value || '1';
+    var q = ($('bdCmpQuarter') || {}).value || '1';
+    var period = DATA.periodRange(t, y, m, q);
+    PAGE.period = period;
+    vm.compare = DATA.buildCompare(vm, period);
+    var c = PAGE.projectId === '*' ? vm.compare.allProjects : vm.compare.byProject[PAGE.projectId];
+    if (!c) { $('bdCompare').innerHTML = '<div class="bd-empty">暂无数据</div>'; return; }
+    var rows = [
+      ['工单完成率', pct(c.completionRate.current), compareCell(c.completionRate.yoy, true), compareCell(c.completionRate.mom, true)],
+      ['服务次数', n(c.serviceCount.current), compareCell(c.serviceCount.yoy, false), compareCell(c.serviceCount.mom, false)],
+      ['风险项数量', n(c.riskCount.current), compareCell(c.riskCount.yoy, false), compareCell(c.riskCount.mom, false)]
+    ];
+    $('bdCompare').innerHTML = '<div class="bd-tip">本期 ' + esc(period.label) + ' · 同比 = 上年同期，环比 = 上一相邻周期</div>'
+      + '<table><thead><tr><th>指标</th><th>本期</th><th>同比</th><th>环比</th></tr></thead><tbody>'
+      + rows.map(function (r) {
+        return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    if (EXPORT_UI && EXPORT_UI.refresh) EXPORT_UI.refresh();
+  }
+
+  function subset(rows) {
+    return PAGE.projectId === '*' ? rows : rows.filter(function (r) { return r.projectId === PAGE.projectId; });
+  }
+
+  function section(title, headers, rows, emptyText) {
+    if (!rows.length) return '<h3>' + esc(title) + '</h3><div class="bd-empty">' + esc(emptyText || '暂无数据') + '</div>';
+    return '<h3>' + esc(title) + '</h3><div class="bd-scroll"><table><thead><tr>'
+      + headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('')
+      + '</tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr>' + r.map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+
+  function renderDetails(vm) {
+    var d = vm.detail;
+    var html = ''
+      + section('服务计划', ['项目', '工单号', '日期', '状态', '内容'],
+        subset(d.plans).map(function (p) {
+          return [p.projectId, p.no, p.date, p.status, p.content];
+        }))
+      + section('已完成工单（双签）', ['项目', '工单号', '日期', '客户'],
+        subset(d.completedOrders).map(function (o) {
+          return [o.projectId, o.orderNo, o.date, o.cust];
+        }))
+      + section('服务报告（月/季/年暂存）', ['项目', '类型', '年度', '月份', '季度', '客户'],
+        subset(d.reports).map(function (r) {
+          return [r.projectId, r.type, r.year, r.month, r.quarter, r.cust];
+        }), '暂无历史归档（报告模块当前仅有暂存记录）')
+      + section('勘察风险', ['项目', '编号', '时间', '客户', '关键项', '一般项'],
+        subset(d.risks).map(function (r) {
+          return [r.projectId, r.id, r.time, r.cust, r.gradeCounts.key, r.gradeCounts.normal];
+        }))
+      + section('平面图', ['项目', '文档键', '名称', '日期', '点位数'],
+        subset(d.facilities).map(function (f) {
+          return [f.projectId, f.docKey, f.name, f.date, f.pointCount];
+        }));
+    if (!d.reports.length) {
+      html += '<div class="bd-tip">当前仅有暂存报告，历史归档待上游支持。</div>';
+    }
+    $('bdDetails').innerHTML = html;
+  }
+
+  /** 全页阻断：同名歧义时不渲染任何指标/明细/导出入口。 */
+  function renderBlocked(reason) {
+    $('boardMain').style.display = 'none';
+    $('boardExport').style.display = 'none';
+    var box = $('boardLogin');
+    box.style.display = '';
+    box.innerHTML = '<div class="bd-card"><h2>无法进入客户看板</h2>'
+      + '<div class="bd-warn">' + esc(reason || DATA.AMBIGUOUS_MESSAGE) + '</div>'
+      + '<div class="bd-tip">请管理员改名或取消绑定后重试；本账号暂时不展示任何数据。</div>'
+      + '<div class="bd-row"><button id="bdBlockLogout" class="bd-ghost" type="button">退出</button></div></div>';
+    $('bdBlockLogout').onclick = async function () { if (window.SIMAX_LIVE) window.SIMAX_LIVE.stop(); await AUTH.logout(); location.reload(); };
+  }
+
+  function renderBoard(vm, g) {
+    if (vm.blocked) { renderBlocked(vm.blockReason); return; }
+    PAGE.vm = vm; PAGE.g = g;
+    vm.scope.type = g.mode === 'staff' ? 'staff' : 'account';
+    var box = $('bdProject');
+    var keepProject = PAGE.projectId;
+    box.innerHTML = '<option value="*">全部项目</option>' + vm.projects.map(function (p) {
+      return '<option value="' + esc(p.id) + '">' + esc(p.name) + '</option>';
+    }).join('');
+    box.value = keepProject;
+    box.onchange = function () {
+      PAGE.projectId = box.value || '*';
+      renderCompare();
+      renderDetails(PAGE.vm);
+    };
+    $('bdScopeLabel').textContent = (g.localPreview ? '（本地客户视角预览）' : g.mode === 'staff' ? '（员工代看）' : '') +
+      (vm.scope.label || '') + ' · ' + vm.scope.phone;
+    $('bdWarnings').innerHTML = vm.warnings.map(function (w) {
+      return '<div class="bd-warn">' + esc(w) + '</div>';
+    }).join('');
+
+    var now = new Date();
+    /* 轮询重绘时保留用户当前选择的对比周期，避免自动更新打断操作 */
+    if (!$('bdCmpYear').value) $('bdCmpYear').value = now.getFullYear();
+    if (!$('bdCmpMonth').value) $('bdCmpMonth').value = now.getMonth() + 1;
+    if (!$('bdCmpQuarter').value) $('bdCmpQuarter').value = Math.floor(now.getMonth() / 3) + 1;
+    ['bdCmpType', 'bdCmpYear', 'bdCmpMonth', 'bdCmpQuarter'].forEach(function (id) {
+      $(id).onchange = renderCompare;
+    });
+    $('bdLogout').textContent = g.mode === 'staff' ? '退出代看' : '退出';
+    $('bdLogout').onclick = async function () { if (window.SIMAX_LIVE) window.SIMAX_LIVE.stop(); await AUTH.logout(); location.reload(); };
+
+    renderCards(vm);
+    renderCompare();
+    renderDetails(vm);
+    if(window.SIMAX_AUTH.canAction(window.SIMAX_AUTH.current(),'board','export'))EXPORT_UI.mount(vm,g.account);
+  }
+
+  function renderUnsynced(message) {
+    $('bdWarnings').innerHTML = '<div class="bd-warn">' + esc(message || CLOUD.UNSYNCED_MESSAGE) + '</div>';
+    $('bdCards').innerHTML = '<div class="bd-empty">' + esc(message || CLOUD.UNSYNCED_MESSAGE) + '</div>';
+    $('bdCompare').innerHTML = '<div class="bd-empty">暂无数据</div>';
+    $('bdDetails').innerHTML = '<div class="bd-empty">暂无数据</div>';
+    if (EXPORT_UI) EXPORT_UI.mount(null, PAGE.account);
+  }
+
+  function setLiveText(text) {
+    var el = $('bdLive');
+    if (el) el.textContent = text || '';
+  }
+
+  /** 云端快照指纹：只有 doc_key/updated_at 变化才触发重绘。 */
+  function snapshotSig(snapshot) {
+    var parts = [];
+    var raw = (snapshot && snapshot.raw) || {};
+    Object.keys(raw).forEach(function (b) {
+      (Array.isArray(raw[b]) ? raw[b] : []).forEach(function (r) {
+        parts.push(String(r.docKey || '') + '@' + String(r.updatedAt || ''));
+      });
+    });
+    return parts.sort().join('|');
+  }
+
+  async function refreshBoard() {
+    var res = await CLOUD.loadSnapshot();
+    if (!res || !res.ok) {
+      setLiveText('自动更新失败 · ' + ((res && res.message) || '稍后重试'));
+      return;
+    }
+    var sig = snapshotSig(res.snapshot);
+    var stamp = new Date().toLocaleTimeString('zh-CN', { hour12: false });
+    if (sig === PAGE.sig) { setLiveText('自动更新 · ' + stamp); return; }
+    PAGE.sig = sig;
+    PAGE.account.projectIds=res.snapshot.raw.customers.map(customer=>customer.id);
+    var vm = DATA.buildVM(res.snapshot, PAGE.account);
+    if (vm.blocked) { renderBlocked(vm.blockReason); return; }
+    renderBoard(vm, PAGE.g);
+    setLiveText('自动更新 · ' + stamp);
+  }
+
+  function startLive() {
+    var LIVE = window.SIMAX_LIVE;
+    if (!LIVE || !LIVE.start) return;
+    setLiveText('自动更新 · 每 8 秒');
+    LIVE.start({
+      interval: 8000,
+      pull: refreshBoard,
+      shouldPoll: function () {
+        return !!(PAGE.account && $('boardMain') && $('boardMain').style.display !== 'none');
+      },
+      onError: function (msg) { setLiveText('自动更新失败 · ' + msg); }
+    });
+  }
+
+  async function init() {
+    var g = await AUTH.guard();
+    if (!g) return;
+    PAGE.account = g.account;
+    PAGE.g = g;
+    var res = await CLOUD.loadSnapshot();
+    if (!res || !res.ok) { renderUnsynced(res && res.message); return; }
+    g.account.projectIds=res.snapshot.raw.customers.map(customer=>customer.id);
+    var vm = DATA.buildVM(res.snapshot, g.account);
+    PAGE.sig = snapshotSig(res.snapshot);
+    renderBoard(vm, g);
+    if(window.SimaxCustomerArchive) window.SimaxCustomerArchive.mount({
+      root:'archiveCard',customer:'caCustomer',contract:'caContract',from:'caFrom',to:'caTo',
+      kind:'caKind',status:'caStatus',button:'caQuery',result:'caResult',trace:'caTrace'
+    });
+    if (!g.localPreview) startLive();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

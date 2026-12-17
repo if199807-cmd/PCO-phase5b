@@ -1,0 +1,45 @@
+{
+  "archivedVersion": 1,
+  "fileId": "f18447e2-b404-4666-8307-3dab7e999b84",
+  "failed": {
+    "id": "9f1c2c9d-9554-4edf-bcc8-9b77b51e7e3f",
+    "customerId": "0d07669d-fec1-4f4e-a9ef-c02bdb616fce",
+    "customerName": "阶段35验收客户",
+    "contractId": "b43b87dc-78e7-49a8-bc1a-b4afe6413396",
+    "workorderId": "1f70a6f6-8558-49c6-943a-9965ba7b6858",
+    "workorderNo": "WO-MAIL",
+    "serviceDate": "2026-12-02",
+    "recordType": "service-record",
+    "recordId": "1f70a6f6-8558-49c6-943a-9965ba7b6858",
+    "fileId": "f18447e2-b404-4666-8307-3dab7e999b84",
+    "archiveVersion": 1,
+    "pdfDigest": "95839d7aa037dfb3a2d1dc7995da09da3d5eb4c317220ae60c356ef7e41f5edc",
+    "filename": "WO-MAIL_V1.pdf",
+    "size": 26,
+    "from": "sxico@xicopco.cn",
+    "fromName": "希科智控",
+    "to": [
+      "owner@example.com"
+    ],
+    "cc": [
+      "cc@example.com"
+    ],
+    "subject": "失败样例",
+    "body": "模拟失败",
+    "createdBy": "dbac4145-2aa2-4308-a7b6-fa4b83ae8705",
+    "createdByName": "admin",
+    "createdAt": "2026-12-16T08:12:18.189Z",
+    "updatedAt": "2026-12-16T08:12:18.189Z",
+    "startedAt": "2026-12-16T08:12:18.189Z",
+    "finishedAt": "2026-12-16T08:12:18.190Z",
+    "status": "发送失败",
+    "messageId": "",
+    "accepted": [],
+    "rejected": [],
+    "failureReason": "邮件服务器拒绝发送",
+    "attemptCount": 1,
+    "simulated": true,
+    "resendOf": null,
+    "version": 2
+  }
+}

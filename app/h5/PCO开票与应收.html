@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script src="js/local-entry.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Simax1.0 开票与应收</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f2f4f7;color:#1a2332;padding-bottom:80px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;font-size:14px;line-height:1.55}
+header{background:#123a5f;color:#fff;padding:13px 14px;position:sticky;top:0;z-index:40;box-shadow:0 2px 10px rgba(18,58,95,.22)}
+header h1{margin:0;font-size:16px;font-weight:700}
+header p{margin:2px 0 0;font-size:11px;opacity:.78}
+.wrap{padding:10px 11px 20px;max-width:760px;margin:0 auto}
+.card{background:#fff;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 1px 4px rgba(18,58,95,.07)}
+.card h2{margin:0 0 9px;font-size:13.5px;color:#123a5f;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.card h2 span.tip{font-size:10px;font-weight:400;color:#8b96a5}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.row label{width:80px;flex:0 0 80px;font-size:12.5px;color:#5b6678}
+.row input,.row select{flex:1;min-width:0;padding:8px 9px;font-size:13.5px;border:1px solid #e0e6ee;
+  border-radius:8px;background:#fafbfc;color:#1a2332;font-family:inherit}
+.row input:focus,.row select:focus{outline:none;border-color:#0f7b6c;background:#fff}
+.row2{display:flex;gap:8px}
+.row2>div{flex:1;min-width:0}
+.gname{font-size:12px;font-weight:700;color:#123a5f;margin:11px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:6px 11px;font-size:12px;border-radius:15px;font-family:inherit;
+  border:1px solid #e0e6ee;background:#fafbfc;color:#5b6678}
+.chips button.on{background:#123a5f;border-color:#123a5f;color:#fff;font-weight:600}
+.btn{width:100%;padding:11px;border-radius:9px;border:none;font-family:inherit;font-size:13.5px;font-weight:600;background:#123a5f;color:#fff}
+.btn.ghost{background:#eef1f6;color:#1a2332}
+.btn.sm{width:auto;padding:7px 13px;font-size:12px;border-radius:7px}
+.hint{font-size:11px;color:#8b96a5;margin:6px 0 0;line-height:1.55}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0}
+.stat div{background:#f6f8fa;border-radius:9px;padding:9px 4px;text-align:center}
+.stat b{display:block;font-size:16px;color:#123a5f;line-height:1.25;word-break:break-all}
+.stat span{font-size:10px;color:#8b96a5}
+.stat .warn b{color:#c0392b}
+.stat .ok b{color:#0f7b6c}
+.pill{display:inline-block;padding:2px 9px;border-radius:10px;font-size:10.5px;font-weight:700}
+.pill.pending{background:#eef1f6;color:#5b6678}
+.pill.invoiced{background:#fff4e0;color:#a06a00}
+.pill.partial{background:#fdebd0;color:#a0522d}
+.pill.paid{background:#e8f6f3;color:#0f6b5e}
+.pill.overdue{background:#fdedec;color:#c0392b}
+.pill.voided{background:#eef1f6;color:#64748b}
+.ivcard{border:1px solid #e6ebf1;border-radius:10px;padding:9px 10px;margin-bottom:7px;background:#fcfdfe}
+.ivcard.overdue{border-color:#f0b8ae;background:#fffaf9}
+.ivcard.paid{border-color:#b7e4dc;background:#f7fdfc}
+.ivhd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
+.ivhd b{font-size:12.5px;color:#1a2332}
+.ivmeta{font-size:10.5px;color:#6b7686;line-height:1.7}
+.ivamt{font-size:15px;font-weight:700;color:#123a5f}
+.ivacts{display:flex;gap:5px;margin-top:7px}
+.ivacts button{flex:1;padding:6px;border-radius:6px;border:1px solid #dbe2ea;background:#fff;
+  font-family:inherit;font-size:11.5px;color:#123a5f}
+.ivacts button.primary{background:#123a5f;color:#fff;border-color:#123a5f}
+.ivacts button.ok{background:#0f7b6c;color:#fff;border-color:#0f7b6c}
+.pcard{border:1px solid #e0e6ee;border-radius:10px;padding:10px;margin-bottom:8px;background:#fff}
+.mask{position:fixed;inset:0;background:rgba(20,28,40,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.mask.on{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:16px;padding:15px 14px 22px;max-height:88vh;overflow-y:auto}
+.sheet h3{margin:0 0 10px;font-size:15px;color:#123a5f}
+.footbar{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:9px 12px;
+  box-shadow:0 -2px 12px rgba(18,58,95,.11);z-index:50;display:flex;gap:8px}
+.footbar button{flex:1;padding:12px;border-radius:10px;border:none;font-family:inherit;
+  font-size:14px;font-weight:700;background:#123a5f;color:#fff}
+.footbar button.alt{background:#eef1f6;color:#1a2332;flex:0 0 96px}
+table.t{width:100%;border-collapse:collapse;font-size:11.5px}
+table.t th{background:#eef2f7;color:#123a5f;font-weight:700;padding:6px 4px;border:1px solid #dbe2ea;font-size:10.5px}
+table.t td{border:1px solid #e6ebf1;padding:5px 4px;text-align:center}
+table.t td.l{text-align:left}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.filebox{border:1.5px dashed #b9c2cd;border-radius:9px;padding:14px;text-align:center;background:#fcfdfe}
+.filebox img{max-width:100%;max-height:160px;border-radius:5px;margin-top:6px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='36' font-family='-apple-system,Segoe UI,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="web.css">
+</head>
+<body class="web"><nav class="web-nav" aria-label="业务导航"><a class="web-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span><strong>Simax1.0</strong><small>虫害防制作业系统</small></span></a><div class="web-links"><a href="PCO%E5%B7%A5%E4%BD%9C%E5%8F%B0.html">业务工作台</a><a href="PCO%E5%AE%A2%E6%88%B7%E4%BF%A1%E6%81%AF.html">客户档案</a><a href="PCO%E5%8B%98%E5%AF%9F%E9%A3%8E%E6%8E%A7.html">勘察风控</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%8A%A5%E4%BB%B7%E5%99%A8.html">报价测算</a><a href="PCO%E6%96%B9%E6%A1%88%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">技术方案</a><a href="PCO%E5%90%88%E5%90%8C%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">合同签订</a><a href="PCO%E5%B7%A5%E5%8D%95%E8%AE%A1%E5%88%92.html">工单计划</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%96%BD%E5%B7%A5%E6%9C%8D%E5%8A%A1%E5%B7%A5%E4%BD%9C%E5%8D%95.html">现场施工</a><a href="PCO%E8%99%AB%E6%8E%A7%E8%AE%BE%E6%96%BD%E5%B9%B3%E9%9D%A2%E5%9B%BE.html">设施平面图</a><a href="PCO%E9%97%AE%E9%A2%98%E6%95%B4%E6%94%B9%E7%AE%A1%E7%90%86.html">问题整改管理</a><a href="PCO%E6%8A%A5%E5%91%8A%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">服务报告</a><a href="PCO%E5%BC%80%E7%A5%A8%E4%B8%8E%E5%BA%94%E6%94%B6.html" aria-current="page">开票应收</a><a href="PCO%E5%85%AC%E5%8F%B8%E8%90%A5%E8%BF%90%E7%AE%A1%E7%90%86.html">公司营运管理</a><a href="PCO%E5%AE%A2%E6%88%B7%E7%9C%8B%E6%9D%BF.html">客户看板</a></div></nav>
+<div id="sxaload" style="position:fixed;inset:0;z-index:99999;background:#f4f6f9;display:flex;align-items:center;justify-content:center;flex-direction:column;font:14px/1.6 -apple-system,'PingFang SC',sans-serif;color:#0f766e"><style>@keyframes sxasp{to{transform:rotate(360deg)}}</style><div style="width:34px;height:34px;border:3px solid #cbd5e1;border-top-color:#0f766e;border-radius:50%;animation:sxasp .8s linear infinite;margin-bottom:12px"></div><div id="sxaloadmsg">Simax1.0 加载中…</div></div>
+<script>(function(){var d=document.getElementById('sxaload');function rm(){if(!d)return;var x=d;d=null;x.style.opacity='0';x.style.transition='opacity .25s';setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},280);}window.addEventListener('load',rm);setTimeout(rm,9000);window.addEventListener('error',function(e){if(d&&e&&e.message){var t=document.getElementById('sxaloadmsg');if(t){t.textContent='加载异常：'+e.message;t.style.color='#b45309';}}},true);})();</script>
+
+
+<header>
+  <h1>开票与应收管理</h1>
+  <p>按工单推送开票 · 应收台账 · 回款核销</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card invoice-contract-card">
+    <h2>一、合同与账期<span class="tip" id="cTip">未关联</span></h2>
+    <div class="row" id="sharedCustRow" hidden><label for="invoiceCustomer">共享客户</label><select id="invoiceCustomer"><option value="">请选择客户</option></select></div>
+    <div class="row" id="sharedContractRow" hidden><label for="invoiceContract">共享合同</label><select id="invoiceContract"><option value="">请选择合同</option></select></div>
+    <div class="row"><label for="cNo">合同编号</label><input id="cNo" placeholder="自动带入"></div>
+    <div class="row"><label for="cust">客户名称</label><input id="cust" placeholder="自动带入"></div>
+    <div class="row"><label for="cycle">开票周期</label>
+      <select id="cycle">
+        <option value="month">按月开票</option>
+        <option value="quarter">按季开票</option>
+        <option value="half">按半年开票</option>
+        <option value="year">按年开票</option>
+      </select></div>
+    <div class="row invoice-term-row">
+      <label for="termDays">账期天数</label>
+      <div class="invoice-term-field">
+        <input id="termDays" inputmode="numeric" value="30" placeholder="如 30" aria-describedby="termSrc">
+        <span class="hint" id="termSrc">未取到合同账期，按默认 30 天</span>
+      </div>
+    </div>
+    <div class="row"><label for="taxRate">税率</label><input id="taxRate" value="6" inputmode="decimal" placeholder="%"></div>
+    <p class="hint">账期自开票日起算，到期未收款自动标记为逾期。开票周期决定待开票清单的分组方式。</p>
+  </div>
+
+  <div class="card">
+    <h2>二、应收台账<span class="tip">开票即生成应收</span></h2>
+    <div class="stat" id="statBox">
+      <div><b>—</b><span>开票总额</span></div>
+      <div><b>—</b><span>已回款</span></div>
+      <div><b>—</b><span>未回款</span></div>
+      <div><b>—</b><span>逾期金额</span></div>
+    </div>
+    <div id="agingBox" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2>三、待开票<span class="tip" id="pendTip">取自已完成工单</span></h2>
+    <div id="pendingList"><p class="hint">正在读取工单数据…</p></div>
+  </div>
+
+  <div class="card">
+    <h2>四、发票与应收<span class="tip" id="ivTip">0 张</span></h2>
+    <div id="invList"><p class="hint">尚无开票记录</p></div>
+  </div>
+
+  <div class="card">
+    <h2>五、回款记录</h2>
+    <div id="recList"><p class="hint">尚无回款记录</p></div>
+  </div>
+
+</div>
+
+<div class="footbar">
+  <button class="alt" id="btnSave" data-account-action="create edit">暂存</button>
+  <button id="btnExport" data-account-action="export">导出应收台账</button>
+</div>
+
+<!-- 开票弹窗 -->
+<div class="mask" id="ivMask">
+  <div class="sheet">
+    <h3>开具发票</h3>
+    <div id="ivInfo" style="font-size:12px;color:#5b6678;background:#f6f8fa;border-radius:8px;padding:9px;margin-bottom:10px"></div>
+    <div class="gname">开票方式</div>
+    <div class="chips" id="ivMode">
+      <button data-v="online" class="on">线上直开</button>
+      <button data-v="offline">线下开票上传</button>
+    </div>
+    <div class="row" style="margin-top:9px"><label>发票号码</label><input id="ivNo" placeholder="发票号码"></div>
+    <div class="row"><label>开票日期</label><input id="ivDate" type="date"></div>
+    <div class="row"><label>价税合计</label><input id="ivAmt" inputmode="decimal"></div>
+    <p class="hint" id="ivAmtHint">可改为不超过剩余可开票金额的分批开票金额。不含税金额与税额按税率自动计算。</p>
+    <div id="offlineWrap" style="display:none">
+      <div class="gname">发票影像</div>
+      <div class="filebox" id="ivFileBox">
+        <button class="btn ghost sm" id="btnIvFile">选择文件 / 拍照</button>
+        <div id="ivFileInfo" style="font-size:11px;color:#6b7686;margin-top:6px">未上传</div>
+      </div>
+    </div>
+    <p class="hint" id="ivHint">线上直开：本系统记录发票要素，实际开票在税务系统完成；线下开票：上传发票扫描件留档。</p>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn ghost" id="btnIvCancel" style="flex:0 0 90px">取消</button>
+      <button class="btn" id="btnIvOk" data-account-action="submit">确认开票并生成应收</button>
+    </div>
+  </div>
+</div>
+
+<!-- 收款弹窗 -->
+<div class="mask" id="payMask">
+  <div class="sheet">
+    <h3>登记回款</h3>
+    <div id="payInfo" style="font-size:12px;color:#5b6678;background:#f6f8fa;border-radius:8px;padding:9px;margin-bottom:10px"></div>
+    <div class="row"><label>回款金额</label><input id="payAmt" inputmode="decimal" placeholder="元"></div>
+    <div class="row"><label>回款日期</label><input id="payDate" type="date"></div>
+    <div class="row"><label>回款方式</label>
+      <select id="payMethod"><option>银行转账</option><option>承兑</option><option>现金</option><option>其他</option></select></div>
+    <div class="row"><label>备注</label><input id="payNote" placeholder="如：分两笔支付"></div>
+    <p class="hint" id="payHint">支持部分回款，未收足部分继续挂账。</p>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn ghost" id="btnPayCancel" style="flex:0 0 90px">取消</button>
+      <button class="btn" id="btnPayOk" data-account-action="review" style="background:#0f7b6c">确认核销</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const $=id=>document.getElementById(id);
+const val=id=>{const e=$(id);return e?String(e.value||'').trim():'';};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=(n,l=2)=>String(n).padStart(l,'0');
+const fmtD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseD=s=>{const a=String(s||'').split('-').map(Number);return new Date(a[0],(a[1]||1)-1,a[2]||1);};
+const round2=n=>Math.round(n*100)/100;
+const money=n=>(Math.round(n*100)/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function addCalendarDays(ymd,days){
+  const d=parseD(ymd);
+  d.setDate(d.getDate()+Number(days||0));
+  return fmtD(d);
+}
+function parseTermDays(raw){
+  if(raw===''||raw==null) return 30;
+  const text=String(raw).trim();
+  if(!/^\d+$/.test(text)) return null;
+  return Number(text);
+}
+function parseAmount(raw){
+  const text=String(raw||'').trim().replace(/,/g,'');
+  if(!/^\d+(\.\d{1,2})?$/.test(text)) return NaN;
+  return round2(Number(text));
+}
+function invoiceFileType(mime,name){
+  const type=String(mime||'').toLowerCase();
+  const lower=String(name||'').toLowerCase();
+  if(type==='application/pdf'||lower.endsWith('.pdf')) return 'application/pdf';
+  if(type==='image/png'||lower.endsWith('.png')) return 'image/png';
+  if(type==='image/jpeg'||type==='image/jpg'||lower.endsWith('.jpg')||lower.endsWith('.jpeg')) return 'image/jpeg';
+  return '';
+}
+
+let WOs=[];              /* 工单 */
+let INVS=[];             /* 发票/应收 */
+let RECS=[];             /* 回款 */
+let curInv=null;
+let sharedMode=false;
+let sharedPending=[];
+let invoiceBusy=false;
+let invoiceSubmitKey=null;
+let paymentSubmitKey=null;
+
+const LS='pco_invoice_v1';
+
+/* ══════ 周期键 ══════ */
+function periodKey(ym,cycle){
+  const y=+ym.slice(0,4), m=+ym.slice(5,7);
+  if(cycle==='month') return ym;
+  if(cycle==='quarter') return `${y}-Q${Math.floor((m-1)/3)+1}`;
+  if(cycle==='half') return `${y}-H${m<=6?1:2}`;
+  return `${y}`;
+}
+function periodLabel(k){
+  const period=String(k||'').includes('|')?String(k).slice(String(k).lastIndexOf('|')+1):String(k||'');
+  if(/-Q\d/.test(period)) return period.replace('-Q',' 年第 ')+' 季度';
+  if(/-H\d/.test(period)) return period.replace('-H',' 年第 ')+' 半年';
+  if(/^\d{4}$/.test(period)) return period+' 年度';
+  if(/^\d{4}-\d{2}$/.test(period)) return period.replace('-',' 年 ')+' 月';
+  return period||k;
+}
+function periodRangeByKey(k){
+  const y=+k.slice(0,4);
+  if(/-Q(\d)/.test(k)){ const q=+k.match(/-Q(\d)/)[1]; return [new Date(y,(q-1)*3,1), new Date(y,q*3,0)]; }
+  if(/-H(\d)/.test(k)){ const h=+k.match(/-H(\d)/)[1]; return h===1?[new Date(y,0,1),new Date(y,5,30)]:[new Date(y,6,1),new Date(y,11,31)]; }
+  if(/^\d{4}$/.test(k)) return [new Date(y,0,1),new Date(y,11,31)];
+  const m=+k.slice(5,7); return [new Date(y,m-1,1), new Date(y,m,0)];
+}
+
+/* ══════ 数据读取 ══════ */
+function loadAll(){
+  try{
+    const wo=JSON.parse(localStorage.getItem('pco_workorders_v1')||'null');
+    const wst=(wo&&wo.status)||{};
+    WOs=((wo&&wo.wos)||[]).map(w=>Object.assign({},w,{status:w.status||wst[w.no]||'pending'}));
+    /* 合并临时工单（合同外）：施工单完成后推送，直接进入待开票池 */
+    let tmp=[];
+    try{ tmp=JSON.parse(localStorage.getItem('pco_temp_orders_v1')||'[]'); }catch(e){ tmp=[]; }
+    if(Array.isArray(tmp)&&tmp.length){
+      tmp.forEach(t=>{
+        WOs.push({
+          no:t.no, date:t.date, ym:t.ym||String(t.date||'').slice(0,7),
+          amt:t.amt, status:'done', temp:true,
+          cust:t.cust, note:t.note, tax:t.tax
+        });
+      });
+    }
+  }catch(e){ WOs=[]; }
+  try{ INVS=JSON.parse(localStorage.getItem(LS)||'[]'); }catch(e){ INVS=[]; }
+  try{ RECS=JSON.parse(localStorage.getItem(LS+'_rec')||'[]'); }catch(e){ RECS=[]; }
+}
+
+/* 合同带入 */
+(function loadContract(){
+  let c=null;
+  try{ c=JSON.parse(localStorage.getItem('pco_contract_active')||'null'); }catch(e){}
+  if(c&&c.aName){
+    $('cNo').value=c.cNo||''; $('cust').value=c.aName||'';
+    $('cTip').textContent='已关联 '+(c.cNo||'');
+  }
+  /* 结算周期与税率 */
+  /* 账期与税率：优先取生效合同记录，其次取合同存档 */
+  let termSet=false;
+  try{
+    const act=JSON.parse(localStorage.getItem('pco_contract_active')||'null');
+    if(act){
+      if(act.termDays){ $('termDays').value=toDays(act.termDays,act.termUnit); termSet=true; }
+      if(act.tax) $('taxRate').value=act.tax;
+      applyCycle(act.payCycle);
+    }
+  }catch(e){}
+
+  try{
+    const list=JSON.parse(localStorage.getItem('pco_contract_v1')||'[]');
+    if(list.length){
+      const hit=list.find(x=>x.meta&&x.meta.cNo===val('cNo'))||list[list.length-1];
+      if(hit&&hit.meta){
+        if(hit.meta.cTax) $('taxRate').value=hit.meta.cTax;
+        if(!termSet&&hit.meta.cTermDays) $('termDays').value=toDays(hit.meta.cTermDays,hit.meta.cTermUnit);
+        applyCycle(hit.meta.cPayCycle);
+        if(hit.meta.cTermDays) $('termSrc').textContent='合同约定 '+hit.meta.cTermDays+(hit.meta.cTermUnit||'天');
+      }
+    }
+  }catch(e){}
+
+/* 账期单位换算：月 → 天 */
+function toDays(n,unit){
+  const v=parseFloat(n)||0;
+  if(!v) return 30;
+  return String(Math.round(unit==='月'?v*30:v));
+}
+/* 结算周期映射 */
+function applyCycle(pc){
+  pc=pc||'';
+  if(/季/.test(pc)) $('cycle').value='quarter';
+  else if(/半年/.test(pc)) $('cycle').value='half';
+  else if(/月/.test(pc)) $('cycle').value='month';
+  else if(/年/.test(pc)) $('cycle').value='year';
+}
+})();
+
+/* ══════ 待开票：已完成工单按周期归集 ══════ */
+function doneWOs(){
+  return WOs.filter(w=>w.status==='done'||w.status==='makeup');
+}
+function pendingGroups(){
+  if(sharedMode) return sharedPending;
+  const cy=$('cycle').value;
+  const g={};
+  doneWOs().forEach(w=>{
+    if(!w.amt) return;
+    const k=periodKey(w.ym||String(w.date).slice(0,7),cy);
+    (g[k]=g[k]||{key:k,wos:[],amt:0});
+    g[k].wos.push(w);
+    g[k].amt=round2(g[k].amt+(parseFloat(w.amt)||0));
+  });
+  /* 已开票的剔除 */
+  const invoiced={};
+  INVS.forEach(iv=>{ (iv.woNos||[]).forEach(n=>{ invoiced[n]=1; }); });
+  return Object.values(g).map(x=>{
+    const left=x.wos.filter(w=>!invoiced[w.no]);
+    const amt=round2(left.reduce((a,w)=>a+(parseFloat(w.amt)||0),0));
+    return {key:x.key,wos:left,amt,total:x.amt};
+  }).filter(x=>x.wos.length).sort((a,b)=>a.key<b.key?-1:1);
+}
+
+function renderPending(){
+  const gs=pendingGroups();
+  if(!gs.length){
+    $('pendingList').innerHTML='<p class="hint">没有可开票的已完成工单。请先在工单模块标记工单为「完成」，并填写合同金额。</p>';
+    $('pendTip').textContent='无待开票';
+    return;
+  }
+  const total=round2(gs.reduce((a,g)=>a+g.amt,0));
+  $('pendTip').textContent=gs.length+' 期 / '+money(total)+' 元';
+  $('pendingList').innerHTML=gs.map(g=>`
+    <div class="pcard">
+      <div class="ivhd">
+        <div><b>${esc(periodLabel(g.period||g.key))}</b>
+          <div class="ivmeta">${g.contractId?'按合同分组　·　':''}${g.wos.length} 张工单${g.wos.filter(w=>w.temp).length?'（含临时 '+g.wos.filter(w=>w.temp).length+' 张）':''}　·　${g.wos.map(w=>w.no+(w.temp?'<span style="color:#a0620a">临时</span>':'')).slice(0,2).join('、')}${g.wos.length>2?' 等':''}</div>
+        </div>
+        <div style="text-align:right"><div class="ivamt">${money(g.amt)}</div>
+          <div style="font-size:10px;color:#8b96a5">元（含税）</div></div>
+      </div>
+      <div class="ivacts">
+        <button class="primary" data-issue="${esc(g.key)}">开具发票</button>
+      </div>
+    </div>`).join('');
+
+  $('pendingList').querySelectorAll('[data-issue]').forEach(b=>{
+    b.onclick=()=>openIssue(b.dataset.issue);
+  });
+}
+
+/* ══════ 开票 ══════ */
+function fillIssueTax(amt){
+  if(!curInv) return;
+  const tax=parseFloat(val('taxRate'))||0;
+  const net=round2(amt/(1+tax/100));
+  const taxAmt=round2(amt-net);
+  curInv.amt=amt;curInv.net=net;curInv.taxAmt=taxAmt;curInv.tax=tax;
+  $('ivInfo').innerHTML=`<b>${esc(periodLabel(curInv.period||curInv.key))}</b><br>
+    工单 ${curInv.wos.length} 张：${esc(curInv.woNos.join('、'))}${curInv.contractId?'<br>合同已按组隔离，不会与其他合同合并开票':''}<br>
+    剩余可开票 <b>${money(curInv.remaining)}</b> 元　｜　本次价税合计 <b>${money(amt)}</b> 元<br>
+    不含税 ${money(net)} 元　｜　税额 ${money(taxAmt)} 元（${tax}%）`;
+}
+function openIssue(key){
+  const g=pendingGroups().find(x=>x.key===key);
+  if(!g) return;
+  invoiceSubmitKey=crypto.randomUUID();
+  curInv={key,period:g.period||key,contractId:g.contractId||'',wos:g.wos,amt:g.amt,remaining:g.amt,net:0,taxAmt:0,tax:0,
+    woNos:g.wos.map(w=>w.no), workorderIds:g.workorderIds||g.wos.map(w=>w.id).filter(Boolean),
+    file:null, fileName:'', fileType:''};
+  fillIssueTax(g.amt);
+  $('ivNo').value='';
+  $('ivDate').value=fmtD(new Date());
+  $('ivAmt').value=Number(g.amt).toFixed(2);
+  $('ivFileBox').classList.remove('has');
+  $('ivFileInfo').textContent='未上传';
+  $('ivMode').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===0));
+  $('offlineWrap').style.display='none';
+  $('ivMask').classList.add('on');
+}
+
+$('ivMode').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  $('ivMode').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  $('offlineWrap').style.display=b.dataset.v==='offline'?'block':'none';
+});
+
+/* 上传发票影像 */
+$('btnIvFile').onclick=()=>{
+  const inp=document.createElement('input');
+  inp.type='file'; inp.accept='application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg';
+  inp.onchange=()=>{
+    const f=inp.files&&inp.files[0]; if(!f) return;
+    if(f.size>8*1024*1024){ alert('文件过大（超过 8MB）'); return; }
+    const type=invoiceFileType(f.type,f.name);
+    if(!type){ alert('发票影像仅支持 PDF、JPG、PNG'); return; }
+    const rd=new FileReader();
+    rd.onload=()=>{
+      curInv.file=rd.result; curInv.fileName=f.name; curInv.fileType=type;
+      $('ivFileBox').classList.add('has');
+      $('ivFileInfo').innerHTML=(type!=='application/pdf'?`<img src="${rd.result}">`:'')
+        +`<div style="margin-top:5px;color:#0f6b5e;font-weight:600">${esc(f.name)}</div>`;
+    };
+    rd.readAsDataURL(f);
+  };
+  inp.click();
+};
+
+$('ivAmt').addEventListener('input',()=>{
+  if(!curInv) return;
+  const amt=parseAmount(val('ivAmt'));
+  if(!isNaN(amt)) fillIssueTax(amt);
+});
+
+$('btnIvCancel').onclick=()=>{ $('ivMask').classList.remove('on'); curInv=null; invoiceSubmitKey=null; };
+
+$('btnIvOk').onclick=async()=>{
+  if(!curInv||invoiceBusy) return;
+  const mode=$('ivMode').querySelector('button.on').dataset.v;
+  const no=val('ivNo'), dt=val('ivDate');
+  const amt=parseAmount(val('ivAmt'));
+  const term=parseTermDays(val('termDays'));
+  if(!no){ alert('请填写发票号码'); return; }
+  if(!dt){ alert('请填写开票日期'); return; }
+  if(isNaN(amt)||amt<=0){ alert('请填写有效的价税合计'); return; }
+  if(amt>(curInv.remaining||curInv.amt)+0.01){ alert('开票金额超过剩余可开票金额（'+money(curInv.remaining||curInv.amt)+' 元）'); return; }
+  if(term==null){ alert('账期天数无效，0 天表示开票当日到期'); return; }
+  if(mode==='offline'&&!curInv.file){ alert('线下开票须上传发票影像'); return; }
+  fillIssueTax(amt);
+  if(sharedMode){
+    invoiceBusy=true;
+    try{
+      if(!invoiceSubmitKey) invoiceSubmitKey=crypto.randomUUID();
+      let fileId=null;
+      if(mode==='offline'){
+        const type=curInv.fileType||invoiceFileType('',curInv.fileName);
+        if(!type){ alert('发票影像仅支持 PDF、JPG、PNG'); return; }
+        const base64=String(curInv.file||'').split(',')[1];
+        if(!base64){ alert('发票影像无效'); return; }
+        const uploaded=await SimaxShared.request('files',{method:'POST',data:{
+          customerId:val('invoiceCustomer'),type,base64,
+        }});
+        fileId=uploaded.id;
+        if(!fileId){ alert('发票影像上传失败，不能完成归档'); return; }
+      }
+      await SimaxShared.request('invoices',{method:'POST',key:invoiceSubmitKey,data:{
+        customerId:val('invoiceCustomer'),contractId:curInv.contractId||val('invoiceContract')||undefined,
+        workorderIds:curInv.workorderIds||curInv.wos.map(w=>w.id||w.sharedId).filter(Boolean),
+        amount:amt,no,date:dt,termDays:term,mode,taxRate:parseFloat(val('taxRate'))||0,fileId,
+      }});
+      $('ivMask').classList.remove('on');curInv=null;invoiceSubmitKey=null;
+      await loadSharedInvoice();
+    }catch(error){alert(error.message);}
+    finally{invoiceBusy=false;}
+    return;
+  }
+
+  const dueDate=addCalendarDays(dt,term);
+  let plan=null;
+  try{ plan=JSON.parse(localStorage.getItem('pco_workorders_v1')||'null'); }catch(e){}
+  const planned=new Set((plan?.wos||[]).map(wo=>wo.no));
+  const contractNo=curInv.woNos.length&&curInv.woNos.every(no=>planned.has(no))?plan.meta?.cNo||'':'';
+  const inv={
+    id:Date.now().toString(36),
+    key:curInv.key, period:periodLabel(curInv.period||curInv.key), contractNo,
+    woNos:curInv.woNos, amt:curInv.amt, net:curInv.net, taxAmt:curInv.taxAmt, tax:curInv.tax,
+    mode, no, date:dt, dueDate, termDays:term,
+    file:curInv.file, fileName:curInv.fileName,
+    received:0, createdAt:new Date().toLocaleString('zh-CN',{hour12:false})
+  };
+  INVS.push(inv);
+  save();
+  $('ivMask').classList.remove('on');
+  curInv=null;
+  invoiceSubmitKey=null;
+  renderAll();
+};
+
+/* ══════ 应收状态 ══════ */
+function invStatus(iv){
+  if(iv.voided||iv.status==='voided') return 'voided';
+  const rec=iv.received||0;
+  if(rec>=iv.amt-0.01) return 'paid';
+  const today=new Date(); today.setHours(0,0,0,0);
+  const overdue=parseD(iv.dueDate)<today;
+  if(rec>0) return overdue?'partial_overdue':'partial';
+  return overdue?'overdue':'invoiced';
+}
+const ST_TXT={invoiced:'已开票',partial:'部分回款',paid:'已结清',
+  overdue:'已逾期',partial_overdue:'部分回款·逾期',voided:'已作废'};
+
+/* ══════ 渲染 ══════ */
+function renderInvoices(){
+  if(!INVS.length){
+    $('invList').innerHTML='<p class="hint">尚无开票记录</p>';
+    $('ivTip').textContent='0 张';
+    return;
+  }
+  $('ivTip').textContent=INVS.length+' 张';
+  const sorted=INVS.slice().sort((a,b)=>a.date<b.date?1:-1);
+  $('invList').innerHTML=sorted.map(iv=>{
+    const st=invStatus(iv);
+    const left=round2(iv.amt-(iv.received||0));
+    return `<div class="ivcard ${st}">
+      <div class="ivhd">
+        <div><b>${esc(iv.no)}</b>
+          <div class="ivmeta">
+            ${esc(iv.period)}　·　${iv.woNos.length} 张工单<br>
+            开票 ${esc(iv.date)}　·　到期 ${esc(iv.dueDate)}<br>
+            ${iv.mode==='online'?'线上直开':'线下开票'}<span class="pill ${st==='partial_overdue'?'overdue':st}" style="margin-left:5px">${ST_TXT[st]}</span>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="ivamt">${money(iv.amt)}</div>
+          <div style="font-size:10px;color:${left>0.01?'#c0392b':'#0f6b5e'}">
+            ${left>0.01?'未收 '+money(left):'已结清'}</div>
+        </div>
+      </div>
+      <div class="ivacts">
+        ${st!=='voided'&&left>0.01?`<button class="ok" data-pay="${iv.id}">登记回款</button>`:''}
+        ${iv.mode==='offline'&&(iv.file||iv.fileId)?`<button data-file="${iv.id}">查看影像</button>`:''}
+        ${st!=='voided'?`<button data-del="${iv.id}">作废</button>`:''}
+      </div>
+    </div>`;
+  }).join('');
+
+  $('invList').querySelectorAll('[data-pay]').forEach(b=>{ b.onclick=()=>openPay(b.dataset.pay); });
+  $('invList').querySelectorAll('[data-file]').forEach(b=>{
+    b.onclick=()=>{
+      const iv=INVS.find(x=>x.id===b.dataset.file);
+      if(!iv) return;
+      if(iv.fileId) window.open('/api/files/'+encodeURIComponent(iv.fileId)+'?inline=1','_blank','noopener');
+      else if(iv.file) window.open(iv.file,'_blank','noopener');
+    };
+  });
+  $('invList').querySelectorAll('[data-del]').forEach(b=>{
+    b.onclick=async()=>{
+      if(sharedMode){
+        const reason=prompt('请填写作废原因');
+        if(!reason||!reason.trim()) return;
+        try{
+          await SimaxShared.request('invoices/'+encodeURIComponent(b.dataset.del)+'/void',{method:'POST',data:{reason:reason.trim()}});
+          await loadSharedInvoice();
+        }catch(error){alert(error.message);}
+        return;
+      }
+      if(!confirm('作废该发票？对应应收款将一并移除，已登记的回款记录保留。')) return;
+      INVS=INVS.filter(x=>x.id!==b.dataset.del);
+      save(); renderAll();
+    };
+  });
+}
+
+function activeInvoiceRows(){
+  return INVS.filter(iv=>invStatus(iv)!=='voided');
+}
+function renderStats(){
+  const rows=activeInvoiceRows();
+  const total=round2(rows.reduce((a,iv)=>a+iv.amt,0));
+  const rec=round2(rows.reduce((a,iv)=>a+(iv.received||0),0));
+  const left=round2(total-rec);
+  const overdue=round2(rows.filter(iv=>{const s=invStatus(iv);return s==='overdue'||s==='partial_overdue';})
+    .reduce((a,iv)=>a+(iv.amt-(iv.received||0)),0));
+  $('statBox').innerHTML=
+    `<div><b>${money(total)}</b><span>开票总额</span></div>
+     <div class="ok"><b>${money(rec)}</b><span>已回款</span></div>
+     <div><b>${money(left)}</b><span>未回款</span></div>
+     <div class="warn"><b>${money(overdue)}</b><span>逾期金额</span></div>`;
+
+  /* 账龄 */
+  const buckets={'未到期':0,'1-30天':0,'31-60天':0,'61-90天':0,'90天以上':0};
+  const today=new Date(); today.setHours(0,0,0,0);
+  rows.forEach(iv=>{
+    const l=round2(iv.amt-(iv.received||0));
+    if(l<=0.01) return;
+    const due=parseD(iv.dueDate);
+    const od=Math.floor((today-due)/86400000);
+    if(od<=0) buckets['未到期']=round2(buckets['未到期']+l);
+    else if(od<=30) buckets['1-30天']=round2(buckets['1-30天']+l);
+    else if(od<=60) buckets['31-60天']=round2(buckets['31-60天']+l);
+    else if(od<=90) buckets['61-90天']=round2(buckets['61-90天']+l);
+    else buckets['90天以上']=round2(buckets['90天以上']+l);
+  });
+  const has=Object.values(buckets).some(v=>v>0);
+  $('agingBox').innerHTML=has?`
+    <div class="gname">账龄分析（未回款）</div>
+    <table class="t"><tr>${Object.keys(buckets).map(k=>`<th>${k}</th>`).join('')}</tr>
+    <tr>${Object.values(buckets).map(v=>`<td style="color:${v>0?'#c0392b':'#8b96a5'};font-weight:${v>0?'700':'400'}">${money(v)}</td>`).join('')}</tr></table>`
+    :'';
+}
+
+/* ══════ 回款核销 ══════ */
+function openPay(id){
+  const iv=INVS.find(x=>x.id===id); if(!iv) return;
+  paymentSubmitKey=crypto.randomUUID();
+  curInv=iv;
+  const left=round2(iv.amt-(iv.received||0));
+  $('payInfo').innerHTML=`发票 <b>${esc(iv.no)}</b>　${esc(iv.period)}<br>
+    价税合计 ${money(iv.amt)}　｜　已收 ${money(iv.received||0)}<br>
+    待收 <b style="color:#c0392b">${money(left)}</b>　｜　到期日 ${esc(iv.dueDate)}`;
+  $('payAmt').value=left.toFixed(2);
+  $('payDate').value=fmtD(new Date());
+  $('payNote').value='';
+  $('payMask').classList.add('on');
+}
+$('btnPayCancel').onclick=()=>{ $('payMask').classList.remove('on'); curInv=null; paymentSubmitKey=null; };
+$('btnPayOk').onclick=async()=>{
+  if(!curInv||invoiceBusy) return;
+  const amt=parseAmount(val('payAmt'));
+  const left=round2(curInv.amt-(curInv.received||0));
+  if(isNaN(amt)||amt<=0){ alert('请输入有效的回款金额'); return; }
+  if(amt>left+0.01){ alert('回款金额超过待收金额（'+money(left)+' 元）'); return; }
+  if(!val('payDate')){ alert('请填写回款日期'); return; }
+  if(sharedMode){
+    invoiceBusy=true;
+    try{
+      if(!paymentSubmitKey) paymentSubmitKey=crypto.randomUUID();
+      await SimaxShared.request('payments',{method:'POST',key:paymentSubmitKey,data:{
+        invoiceId:curInv.id,amount:amt,date:val('payDate'),method:$('payMethod').value,note:val('payNote'),
+      }});
+      $('payMask').classList.remove('on');curInv=null;paymentSubmitKey=null;
+      await loadSharedInvoice();
+    }catch(error){alert(error.message);}
+    finally{invoiceBusy=false;}
+    return;
+  }
+  RECS.push({
+    id:Date.now().toString(36), invId:curInv.id, invNo:curInv.no,
+    amt:round2(amt), date:val('payDate'), method:$('payMethod').value,
+    note:val('payNote'), at:new Date().toLocaleString('zh-CN',{hour12:false})
+  });
+  curInv.received=round2((curInv.received||0)+amt);
+  save();
+  $('payMask').classList.remove('on');
+  curInv=null;
+  renderAll();
+};
+
+function renderRecs(){
+  if(!RECS.length){ $('recList').innerHTML='<p class="hint">尚无回款记录</p>'; return; }
+  const s=RECS.slice().sort((a,b)=>a.date<b.date?1:-1);
+  $('recList').innerHTML=`<table class="t">
+    <tr><th>回款日期</th><th>发票号</th><th>金额</th><th>方式</th><th>备注</th>${sharedMode?'<th>操作</th>':''}</tr>
+    ${s.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.invNo||r.invoiceId||'')}</td>
+      <td style="font-weight:700;color:${r.type==='reversal'||r.status==='reversed'?'#8b96a5':'#0f6b5e'}">${money(r.amt||r.amount||0)}${r.type==='reversal'?' 冲销':r.status==='reversed'?' 已冲销':''}</td>
+      <td>${esc(r.method||'')}</td><td class="l">${esc(r.note||'—')}</td>
+      ${sharedMode?`<td>${r.type==='receipt'&&r.status==='active'?`<button class="btn sm ghost" data-reverse="${esc(r.id)}">冲销</button>`:'—'}</td>`:''}</tr>`).join('')}
+  </table>
+  <p class="hint">有效回款 ${money(RECS.filter(r=>r.type!=='reversal'&&r.status!=='reversed').reduce((a,r)=>a+(r.amt||r.amount||0),0))} 元</p>`;
+  $('recList').querySelectorAll('[data-reverse]').forEach(b=>{
+    b.onclick=async()=>{
+      const reason=prompt('请填写冲销原因');
+      if(!reason||!reason.trim()) return;
+      try{
+        await SimaxShared.request('payments/'+encodeURIComponent(b.dataset.reverse)+'/reverse',{method:'POST',data:{reason:reason.trim()}});
+        await loadSharedInvoice();
+      }catch(error){alert(error.message);}
+    };
+  });
+}
+
+function renderAll(){
+  renderPending(); renderStats(); renderInvoices(); renderRecs();
+}
+
+/* ══════ 存储 ══════ */
+function save(){
+  try{
+    localStorage.setItem(LS,JSON.stringify(INVS));
+    localStorage.setItem(LS+'_rec',JSON.stringify(RECS));
+  }catch(e){
+    alert('存储空间不足，发票影像体积过大，请压缩后重试');
+  }
+}
+$('btnSave').onclick=()=>{
+  save();
+  $('btnSave').textContent='已暂存 ✓';
+  setTimeout(()=>$('btnSave').textContent='暂存',1500);
+};
+
+/* ══════ 导出应收台账 ══════ */
+$('btnExport').onclick=()=>{
+  if(!INVS.length){ alert('尚无可导出的应收记录'); return; }
+  const rows=[['发票号','期间','开票日','到期日','价税合计','不含税','税额','已回款','未回款','状态','开票方式','工单号']];
+  INVS.forEach(iv=>{
+    const voided=invStatus(iv)==='voided';
+    const left=voided?0:round2(iv.amt-(iv.received||0));
+    rows.push([iv.no,iv.period,iv.date,iv.dueDate,Number(iv.amt||0).toFixed(2),Number(iv.net||0).toFixed(2),
+      Number(iv.taxAmt||0).toFixed(2),Number(iv.received||0).toFixed(2),left.toFixed(2),
+      ST_TXT[invStatus(iv)],iv.mode==='online'?'线上直开':'线下开票',(iv.woNos||[]).join(' ')]);
+  });
+  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=(val('cust')||'客户')+'_应收台账_'+fmtD(new Date())+'.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+
+function mapSharedInvoice(iv){
+  return {
+    id:iv.id,no:iv.no,date:iv.date,dueDate:iv.dueDate,amt:iv.amount,received:iv.paid,
+    woNos:(iv.workorderIds||[]),mode:iv.mode,period:iv.date?iv.date.slice(0,7):'',
+    net:iv.net,taxAmt:iv.taxAmt,tax:iv.taxRate||0,status:iv.status,unpaid:iv.unpaid,
+    fileId:iv.fileId||null,file:iv.fileId?'/api/files/'+encodeURIComponent(iv.fileId)+'?inline=1':'',
+    voided:iv.status==='voided',
+  };
+}
+async function loadSharedInvoice(){
+  const customerId=val('invoiceCustomer');
+  const contractId=val('invoiceContract');
+  const q=(customerId?'customerId='+encodeURIComponent(customerId):'')+(contractId?'&contractId='+encodeURIComponent(contractId):'');
+  const cycle=val('cycle')||'month';
+  sharedPending=(await SimaxShared.request('invoice-pending?'+q+'&cycle='+encodeURIComponent(cycle))).map(g=>({
+    key:g.key,period:g.period||g.key,contractId:g.contractId||'',amt:g.remaining,remaining:g.remaining,
+    wos:g.workorders,workorderIds:g.workorders.map(w=>w.id),
+  }));
+  INVS=(await SimaxShared.request('invoices?'+q)).filter(iv=>iv.status!=='voided').map(mapSharedInvoice);
+  const voided=(await SimaxShared.request('invoices?'+q)).filter(iv=>iv.status==='voided');
+  INVS.push(...voided.map(iv=>({...mapSharedInvoice(iv),voided:true,amt:iv.amount,received:iv.paid})));
+  RECS=(await SimaxShared.request('payments?'+q)).map(p=>({
+    id:p.id,invId:p.invoiceId,invNo:p.invoiceId,amt:p.amount,date:p.date,method:p.method,
+    note:p.note,type:p.type,status:p.status,invoiceId:p.invoiceId,
+  }));
+  const summary=customerId?await SimaxShared.request('finance-summary?'+q):null;
+  if(summary){
+    $('statBox').innerHTML=
+      `<div><b>${money(summary.invoiced)}</b><span>开票总额</span></div>
+       <div class="ok"><b>${money(summary.paid)}</b><span>已回款</span></div>
+       <div><b>${money(summary.unpaid)}</b><span>未回款</span></div>
+       <div class="warn"><b>${money(summary.overdue)}</b><span>逾期金额</span></div>`;
+  }
+  renderPending();renderInvoices();renderRecs();
+  if(!summary) renderStats();
+}
+async function bootSimaxInvoice(){
+  try{
+    if((await SimaxShared.request('status')).shared){
+      sharedMode=true;
+      $('sharedCustRow').hidden=false;
+      $('sharedContractRow').hidden=false;
+      $('cTip').textContent='共享开票台账';
+      const customers=await SimaxShared.request('customers');
+      $('invoiceCustomer').innerHTML='<option value="">请选择客户</option>'+customers.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+      $('invoiceCustomer').onchange=async()=>{
+        const id=val('invoiceCustomer');
+        const contracts=id?await SimaxShared.request('contracts?customerId='+encodeURIComponent(id)):[];
+        $('invoiceContract').innerHTML='<option value="">全部合同</option>'+contracts.map(c=>`<option value="${esc(c.id)}">${esc(c.name||c.no)}</option>`).join('');
+        const cust=customers.find(c=>c.id===id);
+        $('cust').value=cust?cust.name:'';
+        $('cNo').value='';
+        await loadSharedInvoice();
+      };
+      $('invoiceContract').onchange=async()=>{
+        const option=$('invoiceContract').selectedOptions[0];
+        $('cNo').value=option&&option.value?option.textContent:'';
+        await loadSharedInvoice();
+      };
+      await loadSharedInvoice();
+      return;
+    }
+  }catch(e){}
+  loadAll();
+  renderAll();
+}
+
+/* 周期切换重算 */
+$('cycle').onchange=()=>sharedMode?loadSharedInvoice().catch(err=>alert(err.message)):renderAll();
+
+window.bootSimaxInvoice=bootSimaxInvoice;
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SIMAX-SHELL :start -->
+<style id="simaxShellCss">
+#sxdk{position:fixed;left:14px;bottom:14px;z-index:9990;display:flex;align-items:center;gap:1px;
+  padding:4px 7px 4px 11px;border-radius:26px;background:rgba(15,23,42,.9);color:#fff;
+  font:600 12px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  box-shadow:0 4px 16px rgba(15,23,42,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);user-select:none}
+#sxdk a,#sxdk span.sxb{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:16px;
+  color:#fff;text-decoration:none;cursor:pointer;transition:.15s;white-space:nowrap}
+#sxdk a:hover,#sxdk span.sxb:hover{background:rgba(255,255,255,.15)}
+#sxdk .dot{width:6px;height:6px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 0 3px rgba(45,212,191,.2)}
+#sxdk .nm{color:#cbd5e1;font-weight:500;max-width:108px;overflow:hidden;text-overflow:ellipsis}
+#sxdk .sep{width:1px;height:13px;background:rgba(255,255,255,.18);margin:0 3px}
+#sxdk .ar{opacity:.6;font-weight:700;padding:4px 6px;border-radius:14px}
+#sxdk .ar:hover{opacity:1}
+#sxdk .ar.off{opacity:.18;pointer-events:none}
+#sxdk .q{font-weight:700;color:#5eead4}
+#sxmask{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9998;display:none;align-items:center;justify-content:center;padding:18px}
+#sxmask.on{display:flex}
+#sxcard{background:#fff;border-radius:14px;max-width:660px;width:100%;max-height:86vh;overflow:auto;
+  box-shadow:0 24px 60px rgba(15,23,42,.35);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1e293b}
+#sxcard .h{padding:18px 20px 12px;border-bottom:1px solid #eef2f6;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#sxcard .h b{font-size:16px}
+#sxcard .h i{font-style:normal;font-size:11px;font-weight:700;color:#0f766e;background:#ccfbf1;padding:2px 7px;border-radius:20px}
+#sxcard .h .x{margin-left:auto;cursor:pointer;color:#94a3b8;font-size:18px;line-height:1;padding:0 3px}
+#sxcard .h .x:hover{color:#0f172a}
+#sxcard .b{padding:14px 20px 4px}
+#sxcard .kv{display:flex;gap:8px;font-size:12.5px;margin-bottom:7px}
+#sxcard .kv span:first-child{color:#94a3b8;flex:0 0 52px}
+#sxcard .kv span:last-child{color:#334155}
+#sxcard h4{font-size:12px;color:#64748b;margin:15px 0 7px;letter-spacing:.4px;font-weight:700}
+#sxcard ol{margin:0;padding-left:19px;font-size:13px}
+#sxcard ol li{margin-bottom:5px;color:#334155}
+#sxcard ul.warn{margin:0;padding-left:17px;font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 9px 9px 26px}
+#sxcard ul.warn li{margin-bottom:3px}
+#sxcard .f{padding:12px 20px 18px;display:flex;gap:8px;justify-content:flex-end}
+#sxcard .f a{padding:6px 14px;border-radius:8px;border:1px solid #cbd5e1;color:#334155;text-decoration:none;font-size:12.5px;font-weight:600}
+#sxcard .f a.p{background:#0f766e;border-color:#0f766e;color:#fff}
+#sxcard .f a:hover{opacity:.88}
+@media(max-width:560px){#sxdk{left:8px;bottom:8px;padding:3px 5px 3px 8px;font-size:11px}#sxdk .nm{display:none}}
+</style>
+<div id="sxdk" data-mod="8">
+  <span class="sxb" id="sxBrand" title="模块说明 / 全链路导航"><i class="dot"></i>Simax1.0</span>
+  <span class="sep"></span>
+  <span class="nm" id="sxName">模块</span>
+  <a class="ar" id="sxPrev" title="上一环">‹</a>
+  <a href="PCO工作台.html" target="_blank" title="返回业务工作台">⌂</a>
+  <a class="ar" id="sxNext" title="下一环">›</a>
+  <span class="sep"></span>
+  <span class="sxb q" id="sxHelp" title="这一环怎么用">?</span>
+</div>
+<div id="sxmask"><div id="sxcard"></div></div>
+<script>
+(function(){
+  var M={"0":{"no":"⌂","name":"业务工作台","file":"PCO工作台.html","up":"全部模块的汇总视图","out":"只读聚合，不写入","steps":["看六个指标卡：服务客户 / 合同额 / 工单完成 / 待双签 / 待开票 / 已开票回款","看八环卡片的「已完成 / 下一步」状态，点「进入 ›」直达该环","看「逻辑校验」9 条红线，异常项会标红并给出应回到哪一环","看「数据台账」确认每个存储键的条数与体积"],"notes":["数据只在本机浏览器，换机前先「备份数据」","八环数据都存在同一域名下，别用无痕模式"]},"1":{"no":"①","name":"勘察风控","file":"PCO勘察风控.html","up":"⓪ 客户档案带入 + 厂区实测","out":"pco_risk_v1","steps":["填客户、厂区、面积、服务频次等基础信息","按 PDCA 逐项过检查表（文件审查 / 外围 / 内部 / 监控装置 / 设施）","对不符合项定风险等级并写改善措施与客户配合事项","点「保存」留存，点「生成报告」输出评估报告"],"notes":["面积是报价成本基数，必须与实测一致","风险等级分关键 / 一般，关键项直接影响方案章节"]},"2":{"no":"②","name":"现场报价","file":"PCO现场报价器.html","up":"① 勘察风控（面积、点位、频次）","out":"pco_quote_v3 / pco_quote_v3_co / pco_quote_v3_name","steps":["点「带入勘察」自动拉面积与点位","填作业频次、人天、药剂耗材与差旅，算出成本","设毛利率出三条线（底价 / 标准 / 目标价），或按客户目标价倒推作业档","点「保存」把本次报价写入台账（下游合同取的就是这条）","需要留报价人/摘要时再点「归档」"],"notes":["终价必须 ≥ 成本，工作台会校验","报价面积与勘察面积不一致会直接告警","「归档」只生成摘要与报价人，真正写入台账的是「保存」"]},"3":{"no":"③","name":"技术方案","file":"PCO方案智能模块.html","up":"① 勘察风控 + ② 报价（参数包）","out":"pco_plan_v1","steps":["点「带入数据」拉客户、面积、风险项与报价参数","选客户类型与审核体系，匹配知识库依据","点「生成八章方案」（顶栏「生成方案」是同一入口）输出 IPM 方案（含点位、频次、药剂、考核）","「导出PDF」交付客户，「暂存」留在本机"],"notes":["方案里的点位与频次必须和报价口径一致，否则毛利会对不上","八章结构固定，缺失章节会提示补齐"]},"4":{"no":"④","name":"合同管理","file":"PCO合同智能模块.html","up":"② 报价终价 + ③ 方案服务内容","out":"pco_contract_v1 / pco_contract_active","steps":["「带入客户档案」一键填甲方名称/地址/联系人/电话（同名客户也会随「带入报价」自动补全）","「带入报价」取终价、面积、频次与签订地点","附件三「从报价单带入设备」：按报价设备明细生成清单，布防区域自动取勘察同类型设备区域","附件四「从勘察带入区域」：区域取自勘察勾选区域与设备布防区，风险等级按区域性质判定，阈值随取值基准填充","在线签署（双方签字）或线下签署（上传盖章扫描件），完成后「进入工单生成」"],"notes":["未签署时工单生成是锁定的","合同期≠12 个月时，年费要按实际月/天折算，工单与工作台用同一套算法","附件三设备数与报价点位不一致时，以报价为准；区域为空说明勘察没录该类型设备"]},"5":{"no":"⑤","name":"工单计划","file":"PCO工单计划.html","up":"④ 已生效合同","out":"pco_workorders_v1 / pco_temp_orders_v1","steps":["读入合同期与频次，自动排出全年服务次数","核对每张工单的日期、服务内容、金额分摊","按需插入临时工单（应急 / 投诉复检）","保存后进入现场施工环节"],"notes":["工单金额合计必须等于合同折算总额，差一分都会在工作台标红","逾期未做的工单会进预警"]},"6":{"no":"⑥","name":"现场施工","file":"PCO现场施工服务工作单.html","up":"⑤ 工单计划（或临时工单）","out":"pco_service_order_v1","steps":["点「接计划工单」带出客户、点位与本次作业内容","填虫害数据（捕获数 / 趋势）、药剂耗材用量、待改善项","上传现场照片（可选）","甲方与作业人员双签后点完成"],"notes":["只有双签的施工单才计入完工，工作台会校验","施工单指向的工单号必须在计划里存在"]},"7":{"no":"⑦","name":"服务报告","file":"PCO报告智能模块.html","up":"① 勘察风控 + ⑥ 施工单","out":"pco_report_v1","steps":["选报告类型（月 / 季 / 年）与期间","系统汇总期间的施工次数、捕获趋势、药剂用量","补写趋势分析与改善建议","导出 PDF 或直接阅读"],"notes":["没有双签施工单时报告数据会为空，先补施工记录","趋势分析必须带上月对比，审核会看"]},"8":{"no":"⑧","name":"开票应收","file":"PCO开票与应收.html","up":"⑥ 已完成（双签）的施工单","out":"pco_invoice_v1 / pco_invoice_v1_rec","steps":["在期次卡片上点「开具发票」，一次带入该期全部已完成工单","填票号、开票日期与金额，点「确认开票并生成应收」","在应收台账点「登记回款」→「确认核销」","看账龄与逾期提醒，导出应收台账交给财务"],"notes":["开票额不应超过已完成工单金额","回款不能超过开票额"]},"9":{"no":"⑨","name":"设施平面图","file":"PCO虫控设施平面图.html","up":"① 勘察风控（区域与风险）","out":"pco_plan_facility_v1 / pco_facility_log_v1","steps":["上传厂区图纸作为底图（或点「示例图」体验）","从图例拖拽设施点位到图上，自动编码","按规则校验间距、覆盖与数量","导出点位清单，供施工与报告引用"],"notes":["点位编码要唯一，重复会拦下","换图后原点位需要重新核销"]},"10":{"no":"◎","name":"全链路验证","file":"PCO全链路贯通验证报告.html","up":"八个模块的真实页面与存储","out":"只读","steps":["逐条看八环是否贯通（数据能否跨模块引用）","看断言明细与失败项","失败项回到对应模块修复后重跑"],"notes":["这份报告是自动化驱动的结果，不是人工填写"]},"11":{"no":"⓪","name":"客户档案","file":"PCO客户信息.html","up":"全链路的起点，客户信息的唯一录入入口","out":"pco_customers_v1","steps":["新增客户：名称 / 联系人 / 地址 / 场所类型 / 面积 / 点位 / 年频次 / 税号","点卡片上的「去勘察 ▶」，勘察页自动带入客户名、地址、面积与场所类型","同名客户会拦下，避免重复建档","「导出备份」复制全部档案 JSON 到剪贴板"],"notes":["客户名称应与合同甲方一致，否则合同校验会告警","删除客户不影响已生成的勘察 / 报价 / 合同数据"]}}, SEQ=[11,1,2,3,4,5,6,9,7,8], CUR=8;
+  var dk=document.getElementById('sxdk');
+  var meta=M[CUR]||{no:'·',name:'模块',file:''};
+  document.getElementById('sxName').textContent=meta.no+' '+meta.name;
+  var i=SEQ.indexOf(CUR);
+  var prevId=(i>0)?SEQ[i-1]:null, nextId=(i>=0&&i<SEQ.length-1)?SEQ[i+1]:null;
+  var pvEl=document.getElementById('sxPrev'), nxEl=document.getElementById('sxNext');
+  if(prevId!==null && M[prevId]){ pvEl.title='上一环：'+M[prevId].name; pvEl.onclick=function(){ location.href=M[prevId].file; }; }
+  else { pvEl.className='ar off'; pvEl.title='已是第一环'; }
+  if(nextId!==null && M[nextId]){ nxEl.title='下一环：'+M[nextId].name; nxEl.onclick=function(){ location.href=M[nextId].file; }; }
+  else { nxEl.className='ar off'; nxEl.title='已是最后一环'; }
+  function render(id){
+    var m=M[id]; if(!m) return;
+    var steps=(m.steps||[]).map(function(s){return '<li>'+s+'</li>';}).join('');
+    var notes=(m.notes||[]).map(function(s){return '<li>'+s+'</li>';}).join('');
+    document.getElementById('sxcard').innerHTML=
+      '<div class="h"><b>'+m.no+' '+m.name+'</b><i>Simax1.0 八环全链路</i><span class="x" id="sxClose">×</span></div>'+
+      '<div class="b">'+
+        '<div class="kv"><span>上游</span><span>'+m.up+'</span></div>'+
+        '<div class="kv"><span>输出</span><span>'+m.out+'</span></div>'+
+        '<h4>怎么用</h4><ol>'+steps+'</ol>'+
+        (notes?'<h4>这条线要守住</h4><ul class="warn">'+notes+'</ul>':'')+
+      '</div>'+
+      '<div class="f"><a href="PCO工作台.html" target="_blank">⌂ 业务工作台</a><a class="p" href="'+m.file+'" target="_blank">打开本模块 ›</a></div>';
+    document.getElementById('sxClose').onclick=close;
+  }
+  function open(id){ render(id||CUR); document.getElementById('sxmask').classList.add('on'); }
+  function close(){ document.getElementById('sxmask').classList.remove('on'); }
+  document.getElementById('sxBrand').onclick=function(){ open(CUR); };
+  document.getElementById('sxHelp').onclick=function(){ open(CUR); };
+  document.getElementById('sxmask').onclick=function(e){ if(e.target===this) close(); };
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') close();
+    if((e.key==='?'||e.key==='/')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))){ open(CUR); }
+  });
+  window.Simax={version:'1.0.0',openGuide:open};
+
+  /* 避让页面底部固定操作栏：否则悬浮导航会压住「暂存 / 保存」等按钮（z-index 更高，点击被吞） */
+  function avoidFootbar(){
+    var h=0;
+    var all=document.body.getElementsByTagName('*');
+    for(var i=0;i<all.length;i++){
+      var el=all[i];
+      if(el===dk||el.id==='sxmask'||el.id==='sxcard') continue;
+      var cs=window.getComputedStyle(el);
+      if(cs.position!=='fixed') continue;
+      if(cs.bottom!=='0px'&&cs.bottom!=='0') continue;
+      var r=el.getBoundingClientRect();
+      if(r.height>24&&r.width>200) h=Math.max(h,r.height);
+    }
+    if(h>0){
+      dk.style.bottom=(h+12)+'px';
+      document.body.style.paddingBottom=(h+52)+'px';
+    }else{
+      dk.style.bottom='';
+    }
+  }
+  avoidFootbar();
+  window.addEventListener('resize',avoidFootbar);
+  setTimeout(avoidFootbar,300);
+})();
+</script>
+<!-- SIMAX-SHELL :end -->
+
+<!-- SIMAX-CLOUD :start -->
+<script src="js/plan-schema.js?v=20261116a"></script>
+<script>if (!window.PlanSchema || typeof window.PlanSchema.serializeV2 !== 'function') { throw new Error('PlanSchema 加载失败：请确认 js/plan-schema.js 已同步且与 shared 源同版本'); }</script>
+<script src="js/tenant-scope.js?v=20261201a"></script>
+<script src="js/tenant-model.js"></script>
+<script src="js/tenant-data.js"></script>
+<script src="js/simax-cloud.js?v=20261106a"></script>
+<!-- SIMAX-AUTO-SYNC :start -->
+<!-- SIMAX-AUTO-SYNC :end -->
+<!-- SIMAX-CLOUD :end -->
+<!-- SIMAX-AUTH :start -->
+<script src="js/module-catalog.js"></script><script src="js/shared-api.js"></script>
+<script src="js/account-forms.js"></script>
+<script src="js/simax-auth.js?v=20261106a"></script>
+<script src="js/auth-guard.js?v=20261106a" data-module="invoice"></script>
+<script src="js/simax-mobile.js?v=20261106a"></script>
+<script>
+(async function(){
+  for(let i=0;i<120;i++){
+    if(window.SIMAX_AUTH&&window.SIMAX_AUTH.current&&window.SIMAX_AUTH.current()&&window.SIMAX_AUTH.current().status==='approved') break;
+    await new Promise(resolve=>setTimeout(resolve,50));
+  }
+  if(typeof window.bootSimaxInvoice==='function') window.bootSimaxInvoice();
+})();
+</script>
+<!-- SIMAX-AUTH :end -->
+</body>
+</html>

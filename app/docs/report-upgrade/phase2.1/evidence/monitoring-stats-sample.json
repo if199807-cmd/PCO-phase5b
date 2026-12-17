@@ -1,0 +1,507 @@
+{
+  "filter": {
+    "customerId": "68ffb323-36d3-49cb-ad14-31a357d56f7b",
+    "contractIds": [],
+    "workorderIds": [],
+    "facilityIds": [],
+    "site": "",
+    "building": "",
+    "floor": "",
+    "area": "",
+    "defenseLine": "",
+    "facilityType": "",
+    "pest": "",
+    "from": "2026-10-01",
+    "to": "2026-12-31",
+    "grain": "month",
+    "page": 1,
+    "pageSize": 100,
+    "mode": "overview",
+    "scope": "internal",
+    "customerName": "阶段2.1验收客户"
+  },
+  "applicableTotal": 68,
+  "flyLampTotal": 64,
+  "assignedPointCount": 18,
+  "recordsTotal": 18,
+  "recordsPage": 1,
+  "defenseTrends": {
+    "outer": [
+      {
+        "period": "2026-10",
+        "defenseLine": "outer",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      },
+      {
+        "period": "2026-11",
+        "defenseLine": "outer",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      },
+      {
+        "period": "2026-12",
+        "defenseLine": "outer",
+        "bait": {
+          "assignedCount": 1,
+          "judgedCount": 1,
+          "stolenCount": 1,
+          "fewCount": 1,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": 100,
+          "rateDisplay": "100%"
+        },
+        "rodent": {
+          "trapFacilityCount": 2,
+          "monitoredCount": 2,
+          "positiveCount": 2,
+          "actualCount": 2,
+          "recommendedRate": 100,
+          "recommendedRateDisplay": "100%",
+          "recommendedRateReason": null,
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "passage": [
+      {
+        "period": "2026-10",
+        "defenseLine": "passage",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      },
+      {
+        "period": "2026-11",
+        "defenseLine": "passage",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      },
+      {
+        "period": "2026-12",
+        "defenseLine": "passage",
+        "bait": {
+          "assignedCount": 1,
+          "judgedCount": 1,
+          "stolenCount": 1,
+          "fewCount": 1,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": 100,
+          "rateDisplay": "100%"
+        },
+        "rodent": {
+          "trapFacilityCount": 2,
+          "monitoredCount": 2,
+          "positiveCount": 1,
+          "actualCount": 1,
+          "recommendedRate": 50,
+          "recommendedRateDisplay": "50%",
+          "recommendedRateReason": null,
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "buffer": [
+      {
+        "period": "2026-10",
+        "defenseLine": "buffer",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      },
+      {
+        "period": "2026-11",
+        "defenseLine": "buffer",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      },
+      {
+        "period": "2026-12",
+        "defenseLine": "buffer",
+        "bait": {
+          "assignedCount": 1,
+          "judgedCount": 1,
+          "stolenCount": 1,
+          "fewCount": 1,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": 100,
+          "rateDisplay": "100%"
+        },
+        "rodent": {
+          "trapFacilityCount": 1,
+          "monitoredCount": 1,
+          "positiveCount": 1,
+          "actualCount": 1,
+          "recommendedRate": 100,
+          "recommendedRateDisplay": "100%",
+          "recommendedRateReason": null,
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "unset": [
+      {
+        "period": "2026-10",
+        "defenseLine": "unset",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      },
+      {
+        "period": "2026-11",
+        "defenseLine": "unset",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      },
+      {
+        "period": "2026-12",
+        "defenseLine": "unset",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      }
+    ],
+    "unrecorded": [
+      {
+        "period": "2026-10",
+        "defenseLine": "unrecorded",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      },
+      {
+        "period": "2026-11",
+        "defenseLine": "unrecorded",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      },
+      {
+        "period": "2026-12",
+        "defenseLine": "unrecorded",
+        "bait": {
+          "assignedCount": 0,
+          "judgedCount": 0,
+          "stolenCount": 0,
+          "fewCount": 0,
+          "manyCount": 0,
+          "noneCount": 0,
+          "unknownOnlyCount": 0,
+          "uninspectedCount": 0,
+          "rate": null,
+          "rateDisplay": "暂无数据"
+        },
+        "rodent": {
+          "trapFacilityCount": 0,
+          "monitoredCount": 0,
+          "positiveCount": 0,
+          "actualCount": 0,
+          "recommendedRate": null,
+          "recommendedRateDisplay": "暂无数据",
+          "recommendedRateReason": "无捕鼠设施",
+          "abnormalFacilityIds": []
+        }
+      }
+    ]
+  },
+  "rodent": {
+    "trapFacilityCount": 5,
+    "byType": {
+      "sticky-board": 5,
+      "cage": 0,
+      "catcher": 0
+    },
+    "baitStationExcludedCount": 3,
+    "monitoredCount": 5,
+    "positiveCount": 4,
+    "actualCount": 4,
+    "recommendedRate": 80,
+    "recommendedRateDisplay": "80%",
+    "recommendedRateReason": null,
+    "abnormalFacilityIds": [],
+    "dataGaps": {
+      "snapTrapCount": 0,
+      "otherRodentCount": 0,
+      "catcherMappedFrom": "视窗捕鼠器/SC 及名称含捕鼠器的类型"
+    },
+    "formula": "positiveUniqueFacilities / assignedRodentFacilities",
+    "rule": {
+      "denominatorTypes": "confirmed",
+      "baitStationExcluded": "confirmed",
+      "positivePointNumerator": "suggested",
+      "officialCustomerReportFormula": "pending"
+    },
+    "snapTrapCaptured": 0,
+    "snapTrapNote": "捕鼠夹不进入老板确认的分母，捕获只数单独列出。",
+    "ruleStatus": {
+      "denominator": "confirmed",
+      "rateFormula": "suggested"
+    }
+  },
+  "bait": {
+    "assignedCount": 3,
+    "inspectedCount": 3,
+    "judgedCount": 3,
+    "stolenCount": 3,
+    "uninspectedCount": 0,
+    "unknownOnlyCount": 0,
+    "fewCount": 3,
+    "manyCount": 0,
+    "noneCount": 0,
+    "rate": 100,
+    "rateDisplay": "100%",
+    "stolenFacilityIds": [
+      "3bdba13521f65e22314db9573637609ca8ad1a0ebde5c89fc19bc373a0d2b9b0",
+      "5bf8c2a423e7eaab680885144216176f572dc2fdc0b6cc704d4feda7dfbe8c97",
+      "cc974f38fd27cdbc5f6557e730d470d370424e8daab9d27be2afc8545f021a4f"
+    ],
+    "unknownOnlyFacilityIds": [],
+    "uninspectedFacilityIds": [],
+    "formula": "stolenUniqueFacilities / judgedUniqueFacilities",
+    "rule": {
+      "uniqueByFacilityId": "confirmed",
+      "sameFacilityManyVisitsCountAsOne": "confirmed",
+      "unknownIsNotNone": "confirmed",
+      "monthlyHighestClass": "suggested",
+      "unknownOnlyInDenominator": "pending",
+      "uninspectedInDenominator": "pending"
+    },
+    "ruleStatus": {
+      "formula": "suggested",
+      "uniqueFacility": "confirmed",
+      "highestClass": "suggested"
+    }
+  },
+  "ruleStatus": {
+    "captureSum": "confirmed",
+    "baitUnique": "confirmed",
+    "rodentDenominator": "confirmed",
+    "formalCompletedOnly": "confirmed",
+    "baitRateFormula": "suggested",
+    "rodentRateFormula": "suggested",
+    "crossMonthFormal": "pending"
+  }
+}

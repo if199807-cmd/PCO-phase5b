@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设施巡查管理 · Simax</title>
+<link rel="stylesheet" href="web.css"><link rel="stylesheet" href="stage5.css">
+</head>
+<body class="stage5-patrol">
+<header class="s5-patrol-header">
+  <a class="s5-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span>Simax 1.0</span></a>
+  <div id="sessionTools" class="s5-inline" hidden><span id="identity"></span><button id="logout" type="button">退出</button></div>
+</header>
+<main class="s5-patrol-main">
+  <div class="s5-page-title"><div><h1>设施巡查管理</h1><p>计划工单与现场设施巡查</p></div><a class="s5-button" href="PCO工作台.html">返回工作台</a></div>
+  <p id="status" class="s5-message" role="status" aria-live="polite">正在连接共享服务…</p>
+  <div id="signedOut" class="s5-card" hidden><h2>登录 Simax</h2><p>请使用业务工作台账号登录。</p><a class="s5-button s5-primary" id="loginLink" href="PCO工作台.html">前往登录</a></div>
+  <div id="session" hidden>
+    <nav class="s5-tabs" aria-label="巡查功能">
+      <button type="button" data-section="workbench" aria-pressed="true">巡查工作台</button>
+      <button type="button" data-section="records" aria-pressed="false">巡查记录</button>
+      <button type="button" data-section="manage" aria-pressed="false" id="manageTab" hidden>数据管理</button>
+    </nav>
+    <section class="s5-card" aria-label="当前工单">
+      <div class="s5-grid s5-scope">
+        <label>客户<select id="customer"></select></label>
+        <label>合同<select id="contract"></select></label>
+        <label>计划工单<select id="order"></select></label>
+      </div>
+      <p id="orderMeta" class="s5-muted"></p>
+    </section>
+    <section id="workbench">
+      <div class="s5-card">
+        <div class="s5-heading"><h2>巡查进度</h2><span id="progress" class="s5-badge"></span></div>
+        <div id="patrolMetrics" class="s5-metrics"></div>
+        <progress id="progressBar" value="0" max="1" aria-label="巡查完成进度"></progress>
+        <div class="s5-inline s5-scan-tools">
+          <button id="camera" type="button" class="s5-primary">开始扫码巡查</button>
+          <button id="refresh" type="button">同步巡查数据</button>
+          <a class="s5-button" id="backToService" href="PCO现场施工服务工作单.html">返回施工工单</a>
+        </div>
+        <div class="s5-inline s5-lookup">
+          <label>设施编号或二维码<input id="token" type="search" autocomplete="off"></label>
+          <button id="locate" type="button">查找设施</button>
+          <label class="s5-button s5-file">相册识别<input id="scanImage" type="file" accept="image/*"></label>
+        </div>
+      </div>
+      <section class="s5-card" id="pendingPanel" hidden>
+        <div class="s5-heading"><h2>本机待同步</h2><button type="button" id="retryPending">重试同步</button></div>
+        <ul class="s5-task-list" id="pendingRows"></ul>
+      </section>
+      <div class="s5-card">
+        <div class="s5-heading"><h2>应检设施</h2><span id="taskCount" class="s5-muted"></span></div>
+        <div class="s5-grid s5-filters">
+          <label>状态<select id="taskFilter"><option value="">全部设施</option><option value="checked">已巡查</option><option value="pending">未巡查</option><option value="abnormal">异常设施</option></select></label>
+          <label>设施类型<select id="typeFilter"></select></label>
+          <label>区域<select id="zoneFilter"></select></label>
+          <label>所属防线<select id="defenseFilter"></select></label>
+          <label>搜索编号<input type="search" id="taskSearch"></label>
+        </div>
+        <ul id="tasks" class="s5-task-list"></ul>
+      </div>
+    </section>
+    <section class="s5-card" id="records" hidden>
+      <div class="s5-heading"><h2>巡查记录</h2><span class="s5-muted">按上方客户、合同和工单查看</span></div>
+      <div class="s5-grid s5-filters"><label>设施或员工<input id="recordSearch" type="search"></label><label>巡查日期<input id="recordDate" type="date"></label></div>
+      <ul id="recordRows" class="s5-task-list"></ul>
+    </section>
+    <section class="s5-card" id="manage" hidden>
+      <h2>共享数据管理</h2>
+      <div class="s5-admin-grid">
+        <div><h3>员工及客户授权</h3><a class="s5-button" href="审批通知.html">员工与权限管理</a></div>
+        <div><h3>历史数据与待同步</h3><p id="syncStatus"></p><button type="button" id="legacyExport">导出本机业务备份</button>
+        <label>备份文件<input type="file" id="legacyFile" accept="application/json,.json"></label><button type="button" id="legacyStage">暂存到共享库待核对</button><button type="button" id="legacyReview">查看待核对记录</button></div>
+      </div>
+      <section class="s5-card"><h3>巡查范围维护</h3><p>先选择上方客户、合同及工单。修改合同范围只影响后续初始化的工单。</p>
+        <div class="s5-inline"><button id="editContractScope">调整合同设施范围</button><button id="editTaskScope">调整当前应检设施</button></div>
+      </section>
+      <details id="testTools" hidden><summary>隔离测试工具</summary>
+        <form id="create"><label>类型<select name="kind"><option value="customers">客户</option><option value="contracts">合同</option><option value="workorders">计划工单</option><option value="facilities">设施</option></select></label><label>名称或编号<input name="name" required></label><button>新增测试数据</button></form>
+        <button id="assign" type="button">分配测试应检设施</button>
+      </details>
+    </section>
+  </div>
+</main>
+<dialog id="scanDialog" class="s5-dialog"><header><h2>设施扫码</h2><button id="closeScan" type="button" aria-label="关闭">×</button></header>
+  <p id="scanContext"></p><div class="s5-camera-frame"><video id="video" playsinline muted></video></div>
+  <div class="s5-inline"><button type="button" id="changeCamera">切换摄像头</button><button type="button" id="manualScan">手动查找设施</button></div>
+</dialog>
+<dialog id="inspectionDialog" class="s5-dialog s5-inspection"><header><div><h2 id="facility"></h2><p id="inspectionContext"></p></div><button id="cancelInspection" type="button" aria-label="取消">×</button></header>
+  <form id="inspection">
+    <div class="s5-inspection-fields">
+      <label>核销状态<select name="status" required></select></label>
+      <label>实际巡查日期<input name="observedOn" type="date" required></label>
+      <button type="button" id="correctDate" hidden>更正巡查日期</button>
+      <label>日期更正原因<input name="dateCorrectionReason" type="text" maxlength="200" placeholder="仅在更正已保存的巡查日期时填写"></label>
+      <div class="s5-heading"><h3 id="countsTitle">虫害监测</h3><button type="button" id="zeroCounts" hidden>全部为 0</button></div>
+      <div id="inspectionCounts" class="s5-grid s5-counts"></div>
+      <fieldset><legend>检查与处理</legend><div id="inspectionActions" class="s5-checks"></div></fieldset>
+      <div id="inspectionMaterials" class="s5-grid s5-counts"></div>
+      <label>巡查照片<input name="photos" type="file" accept="image/*" capture="environment" multiple></label>
+      <p id="existingPhotos" class="s5-muted"></p>
+      <label>备注<textarea name="note" rows="3" placeholder="异常情况或无法巡查原因"></textarea></label>
+      <p id="inspectionMessage" role="status" class="s5-message"></p>
+    </div>
+    <footer><a id="issueFromFacility" href="PCO问题整改管理.html">登记设施问题</a><button type="button" id="closeInspection">取消</button><button value="stay">保存记录</button><button value="next" class="s5-primary">保存并继续扫码</button></footer>
+  </form>
+</dialog>
+<dialog id="facilityChoice" class="s5-dialog">
+  <header><h2>已识别设施</h2><button id="closeFacilityChoice" type="button" aria-label="关闭">×</button></header>
+  <p id="facilityChoiceInfo"></p><p id="facilityChoiceStatus" role="status"></p>
+  <div class="s5-inline"><button id="facilityHistory" type="button">查看历史数据</button><button class="s5-primary" id="facilityInspect" type="button">填写新数据</button></div>
+</dialog>
+<dialog id="recordDialog" class="s5-dialog"><header><h2>巡查详情</h2><button type="button" aria-label="关闭">×</button></header><div id="recordDetail"></div></dialog>
+<dialog id="patrolAdminDialog" class="s5-dialog"><header><h2 id="patrolAdminTitle"></h2><button id="closePatrolAdmin" aria-label="关闭">×</button></header><div id="patrolAdminBody"></div></dialog>
+<dialog id="legacyReviewDialog" class="s5-dialog"><header><h2>待核对的历史数据</h2><button id="closeLegacyReview" aria-label="关闭">×</button></header><div id="legacyReviewRows"></div></dialog>
+<script src="js/shared-api.js"></script><script src="js/shared-migration.js"></script><script src="js/inspection-dictionary.js"></script>
+<script src="js/defense-line.js"></script>
+<script src="js/jsQR.js"></script><script src="js/shared-inspection.js"></script>
+</body></html>

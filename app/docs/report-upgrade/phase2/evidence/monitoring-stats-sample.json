@@ -1,0 +1,352 @@
+{
+  "filter": {
+    "customerId": "a10d4b91-f742-47a1-aa9b-10d72ef2c679",
+    "contractIds": [],
+    "workorderIds": [],
+    "facilityIds": [],
+    "site": "",
+    "building": "",
+    "floor": "",
+    "area": "",
+    "defenseLine": "",
+    "facilityType": "",
+    "pest": "苍蝇",
+    "from": "2026-12-01",
+    "to": "2026-12-31",
+    "grain": "month",
+    "mode": "overview",
+    "scope": "internal",
+    "customerName": "阶段2验收客户"
+  },
+  "totals": {
+    "苍蝇": 57
+  },
+  "flyLampTotal": 63,
+  "validWorkorderCount": 6,
+  "series": [
+    {
+      "period": "2026-12",
+      "values": {
+        "苍蝇": 57
+      },
+      "flyLampTotal": 63,
+      "hasData": true,
+      "recordCount": 6
+    }
+  ],
+  "bait": {
+    "assignedCount": 1,
+    "inspectedCount": 1,
+    "judgedCount": 1,
+    "stolenCount": 1,
+    "uninspectedCount": 0,
+    "unknownOnlyCount": 0,
+    "fewCount": 1,
+    "manyCount": 0,
+    "noneCount": 0,
+    "rate": 100,
+    "rateDisplay": "100%",
+    "stolenFacilityIds": [
+      "80287a91d9282000479622c7572ec73562e4d1dc9688809f904542d5396dc39c"
+    ],
+    "unknownOnlyFacilityIds": [],
+    "uninspectedFacilityIds": [],
+    "formula": "stolenUniqueFacilities / judgedUniqueFacilities",
+    "rule": {
+      "uniqueByFacilityId": "confirmed",
+      "sameFacilityManyVisitsCountAsOne": "confirmed",
+      "unknownIsNotNone": "confirmed",
+      "monthlyHighestClass": "suggested",
+      "unknownOnlyInDenominator": "pending",
+      "uninspectedInDenominator": "pending"
+    },
+    "ruleStatus": {
+      "formula": "suggested",
+      "uniqueFacility": "confirmed",
+      "highestClass": "suggested"
+    }
+  },
+  "rodent": {
+    "trapFacilityCount": 1,
+    "byType": {
+      "sticky-board": 1,
+      "cage": 0,
+      "catcher": 0
+    },
+    "baitStationExcludedCount": 1,
+    "monitoredCount": 1,
+    "positiveCount": 1,
+    "actualCount": 2,
+    "recommendedRate": 100,
+    "recommendedRateDisplay": "100%",
+    "abnormalFacilityIds": [],
+    "dataGaps": {
+      "snapTrapCount": 0,
+      "otherRodentCount": 0,
+      "catcherMappedFrom": "视窗捕鼠器/SC 及名称含捕鼠器的类型"
+    },
+    "formula": "positiveUniqueFacilities / assignedRodentFacilities",
+    "rule": {
+      "denominatorTypes": "confirmed",
+      "baitStationExcluded": "confirmed",
+      "positivePointNumerator": "suggested",
+      "officialCustomerReportFormula": "pending"
+    },
+    "snapTrapCaptured": 0,
+    "snapTrapNote": "捕鼠夹不进入老板确认的分母，捕获只数单独列出。",
+    "ruleStatus": {
+      "denominator": "confirmed",
+      "rateFormula": "suggested"
+    }
+  },
+  "defense": {
+    "outer": {
+      "facilityCount": 2,
+      "recordCount": 4,
+      "byPest": {
+        "苍蝇": 53
+      },
+      "flyLampTotal": 56
+    },
+    "passage": {
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": 4
+      },
+      "flyLampTotal": 7
+    },
+    "buffer": {
+      "facilityCount": 1,
+      "recordCount": 1,
+      "byPest": {
+        "苍蝇": null
+      },
+      "flyLampTotal": null
+    },
+    "unset": {
+      "facilityCount": 0,
+      "recordCount": 0,
+      "byPest": {
+        "苍蝇": null
+      },
+      "flyLampTotal": null
+    },
+    "unrecorded": {
+      "facilityCount": 0,
+      "recordCount": 0,
+      "byPest": {
+        "苍蝇": null
+      },
+      "flyLampTotal": null
+    }
+  },
+  "records": [
+    {
+      "customerId": "a10d4b91-f742-47a1-aa9b-10d72ef2c679",
+      "contractId": "8eef6a96-7036-436d-9944-4bc9c3cb486b",
+      "workorderId": "552cf74b-bcab-44e1-99c4-1b49a9c29713",
+      "workorderNo": "WO-1",
+      "facilityId": "69c990b260fe663585909b9cebe299c78913d0444d5447ab5ec312ee72ab9800",
+      "code": "MY-A",
+      "version": 1,
+      "status": "已检查",
+      "observedOn": "2026-12-01",
+      "dateSource": "observedOn",
+      "dateUncertain": false,
+      "serviceMonth": "2026-12",
+      "completedOn": null,
+      "completedMonth": null,
+      "crossMonth": false,
+      "defenseLine": "outer",
+      "defenseLineLabel": "第一道防线（建筑外环境）",
+      "area": "仓储",
+      "site": null,
+      "building": null,
+      "floor": null,
+      "type": "灭蝇灯",
+      "counts": {
+        "苍蝇": 10,
+        "蚊子": 1,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0
+      },
+      "workorderStatus": "in-progress",
+      "countable": true,
+      "abnormal": false,
+      "attributeUncertain": true
+    },
+    {
+      "customerId": "a10d4b91-f742-47a1-aa9b-10d72ef2c679",
+      "contractId": "8eef6a96-7036-436d-9944-4bc9c3cb486b",
+      "workorderId": "61e44753-b6de-4fb7-9a47-90ce2bc384a9",
+      "workorderNo": "WO-3",
+      "facilityId": "69c990b260fe663585909b9cebe299c78913d0444d5447ab5ec312ee72ab9800",
+      "code": "MY-A",
+      "version": 1,
+      "status": "已检查",
+      "observedOn": "2026-12-15",
+      "dateSource": "observedOn",
+      "dateUncertain": false,
+      "serviceMonth": "2026-12",
+      "completedOn": null,
+      "completedMonth": null,
+      "crossMonth": false,
+      "defenseLine": "outer",
+      "defenseLineLabel": "第一道防线（建筑外环境）",
+      "area": "仓储",
+      "site": null,
+      "building": null,
+      "floor": null,
+      "type": "灭蝇灯",
+      "counts": {
+        "苍蝇": 25,
+        "蚊子": 1,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0
+      },
+      "workorderStatus": "in-progress",
+      "countable": true,
+      "abnormal": false,
+      "attributeUncertain": true
+    },
+    {
+      "customerId": "a10d4b91-f742-47a1-aa9b-10d72ef2c679",
+      "contractId": "8eef6a96-7036-436d-9944-4bc9c3cb486b",
+      "workorderId": "acc5ba25-7329-42ea-8783-3b938916d00f",
+      "workorderNo": "WO-S",
+      "facilityId": "80287a91d9282000479622c7572ec73562e4d1dc9688809f904542d5396dc39c",
+      "code": "SE-1",
+      "version": 1,
+      "status": "已检查",
+      "observedOn": "2026-12-08",
+      "dateSource": "observedOn",
+      "dateUncertain": false,
+      "serviceMonth": "2026-12",
+      "completedOn": null,
+      "completedMonth": null,
+      "crossMonth": false,
+      "defenseLine": "outer",
+      "defenseLineLabel": "第一道防线（建筑外环境）",
+      "area": "外环境",
+      "site": null,
+      "building": null,
+      "floor": null,
+      "type": "鼠饵站",
+      "counts": {
+        "盗食情况": "少量盗食"
+      },
+      "workorderStatus": "in-progress",
+      "countable": true,
+      "abnormal": false,
+      "attributeUncertain": true
+    },
+    {
+      "customerId": "a10d4b91-f742-47a1-aa9b-10d72ef2c679",
+      "contractId": "8eef6a96-7036-436d-9944-4bc9c3cb486b",
+      "workorderId": "c3f451f4-7cac-4d7f-b880-61eebeb3a3da",
+      "workorderNo": "WO-R",
+      "facilityId": "3873443dbb8bedfaa7fc8c3523e71df7ead840edaa05f0916790964f2a521528",
+      "code": "SB-1",
+      "version": 1,
+      "status": "已检查",
+      "observedOn": "2026-12-08",
+      "dateSource": "observedOn",
+      "dateUncertain": false,
+      "serviceMonth": "2026-12",
+      "completedOn": null,
+      "completedMonth": null,
+      "crossMonth": false,
+      "defenseLine": "buffer",
+      "defenseLineLabel": "第三道防线（内部缓冲区）",
+      "area": "仓储",
+      "site": null,
+      "building": null,
+      "floor": null,
+      "type": "粘鼠板",
+      "counts": {
+        "老鼠": 2
+      },
+      "workorderStatus": "in-progress",
+      "countable": true,
+      "abnormal": false,
+      "attributeUncertain": true
+    },
+    {
+      "customerId": "a10d4b91-f742-47a1-aa9b-10d72ef2c679",
+      "contractId": "8eef6a96-7036-436d-9944-4bc9c3cb486b",
+      "workorderId": "d2d82ed7-951a-49b8-b275-70ccd0b4cc17",
+      "workorderNo": "WO-2",
+      "facilityId": "69c990b260fe663585909b9cebe299c78913d0444d5447ab5ec312ee72ab9800",
+      "code": "MY-A",
+      "version": 1,
+      "status": "已检查",
+      "observedOn": "2026-12-08",
+      "dateSource": "observedOn",
+      "dateUncertain": false,
+      "serviceMonth": "2026-12",
+      "completedOn": null,
+      "completedMonth": null,
+      "crossMonth": false,
+      "defenseLine": "outer",
+      "defenseLineLabel": "第一道防线（建筑外环境）",
+      "area": "仓储",
+      "site": null,
+      "building": null,
+      "floor": null,
+      "type": "灭蝇灯",
+      "counts": {
+        "苍蝇": 18,
+        "蚊子": 1,
+        "绿化飞虫": 0,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0
+      },
+      "workorderStatus": "in-progress",
+      "countable": true,
+      "abnormal": false,
+      "attributeUncertain": true
+    },
+    {
+      "customerId": "a10d4b91-f742-47a1-aa9b-10d72ef2c679",
+      "contractId": "8eef6a96-7036-436d-9944-4bc9c3cb486b",
+      "workorderId": "f7e99b51-5d1a-471d-bced-1c3ef7b7ea01",
+      "workorderNo": "WO-B",
+      "facilityId": "d60ea65955a31adf0db33ffc33692931feb1fc96706f31a7064e8873119f5303",
+      "code": "MY-B",
+      "version": 1,
+      "status": "已检查",
+      "observedOn": "2026-12-08",
+      "dateSource": "observedOn",
+      "dateUncertain": false,
+      "serviceMonth": "2026-12",
+      "completedOn": null,
+      "completedMonth": null,
+      "crossMonth": false,
+      "defenseLine": "passage",
+      "defenseLineLabel": "第二道防线（人流物流通道）",
+      "area": "通道",
+      "site": null,
+      "building": null,
+      "floor": null,
+      "type": "灭蝇灯",
+      "counts": {
+        "苍蝇": 4,
+        "蚊子": 1,
+        "绿化飞虫": 2,
+        "仓储害虫": 0,
+        "卫生性飞虫": 0,
+        "其他": 0
+      },
+      "workorderStatus": "in-progress",
+      "countable": true,
+      "abnormal": false,
+      "attributeUncertain": true
+    }
+  ]
+}

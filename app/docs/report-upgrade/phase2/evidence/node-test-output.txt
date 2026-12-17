@@ -1,0 +1,49 @@
+✔ shared employee accounts enforce approval, authorization, audit and session revocation (2314.8871ms)
+✔ administrator backs up, verifies, downloads and restores linked business records and attachments (4169.3095ms)
+备份任务失败 backup_20261216_063548_0ca8466688b7 C:\Users\qianwang\AppData\Local\Temp\simax-r6-schedule-vTo25H\storage：类型不正确或为链接
+备份任务失败 backup_20261216_063548_54636fab9249 磁盘剩余空间不足
+✔ scheduler catches up once per local date, preserves settings and records disk/path failures (252.3169ms)
+✔ a killed backup process is recorded and the earlier verified backup remains available (649.1998ms)
+✔ startup rolls back when the restore process dies at original-parked (707.9544ms)
+✔ startup rolls back when the restore process dies at candidate-installed (721.4189ms)
+✔ dosage models use confirmed inputs and do not invent a result (0.9787ms)
+✔ inspection tasks keep unfinished facilities first and stable within each group (9.6154ms)
+✔ bait linkage, inspection status and survey signatures stay on the shared record (364.8326ms)
+✔ existing SQLite identities and sessions remain scoped to their deployment and legacy partition (381.6481ms)
+✔ drawing publication and deletion use the actual SQLite database (794.0129ms)
+✔ defense line labels and missing history stay distinct (5.2264ms)
+✔ facility as-of uses revision when current update is after the observation date (19.9241ms)
+✔ old inspections without context fall back to the task snapshot and mark date source (0.8763ms)
+✔ uncertain facility restore uses the task snapshot and does not invent a defense line (1.0038ms)
+✔ label origin classifies public IP, domain, and private addresses (1.6509ms)
+✔ label API keeps facility tokens and separates test labels from official labels (251.2381ms)
+✔ Test A: monthly capture sums independent visits and ignores superseded revisions (1.292ms)
+✔ Test B: bait theft counts unique facilityId, not visit count (0.8741ms)
+✔ Test C: rodent denominator excludes bait stations; rate is recommended only (0.7587ms)
+✔ Test D: improvement rate uses unique tracked issues and is not 100% when empty (0.8707ms)
+✔ Test E: formal reports drop unfinished work orders; internal keeps submitted rows (0.2885ms)
+✔ phase 1 defense lines, inspection snapshots, dates, history and isolation (824.053ms)
+✔ phase 1 data can support confirmed statistics rules A B C E (584.8722ms)
+✔ phase 1A supplement: employee chain, seal rules, workorder locks, idempotency (1117.977ms)
+✔ phase 1A customer grant, signed contracts and workorder links (1404.4679ms)
+✔ phase 1B final: freq parse, license lock, seal submit with grant (1366.3945ms)
+✔ phase 1B: survey freq merge, seal submit-only, file integrity, legacy-import (987.5874ms)
+✔ phase 2 monitoring stats T01-T13 (1217.7104ms)
+✔ phase 2A closeout F01-F05: seal identity, snapshots, idempotency, cache, upstream ids (422.082ms)
+✔ phase 2A: shared service-units, customer link, permissions, contract snapshot protection (1086.897ms)
+✔ phase 2A supplement: relations ACL, seal snapshot, version, no local fallback (1441.1676ms)
+✔ phase 2B closeout F01-F18: versions, drafts, quote rules, digest, conflict, chain, files (1340.6969ms)
+✔ phase 2B: shared surveys, quotes, proposals, frozen versions, ACL (1236.2731ms)
+✔ phase 3: contract workorders inspections service-records reports (1287.4061ms)
+✔ phase 4: customer archive history trace timeline report sources (1334.4256ms)
+✔ phase 5: finance materials archive acl migration (1494.4405ms)
+✔ rc1 helpers: invoice no, tax split, due dates, term 0 (11.0001ms)
+✔ rc1: unique invoice, attachment, contract finance, materials, payments (1411.8965ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6695.6367

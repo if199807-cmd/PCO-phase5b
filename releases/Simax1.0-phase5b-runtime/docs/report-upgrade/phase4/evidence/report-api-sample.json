@@ -1,0 +1,78 @@
+{
+  "monthly": {
+    "id": "4d9e9e69-407f-4dcc-874b-ebd3b91e0b27",
+    "reportNo": "BG-202611-0001",
+    "formalCapture": 56,
+    "pdfDigest": "af5325dd0c374a80b1257cc90797052e17eb56fcd52b301f26abb81591637e12",
+    "version": 2,
+    "dateBasis": {
+      "id": "observed-or-uninspected-plan",
+      "status": "pending",
+      "note": "跨月归属尚未由老板确认。当前候选口径：已有巡查的任务按实际巡查日期计入；完全没有巡查的任务按计划日期计入。总体、单月、分防线和分区域使用同一规则。服务日期和完工日期仍随记录返回，供对照。",
+      "candidates": [
+        "observed-or-uninspected-plan",
+        "planned-date",
+        "completed-date"
+      ]
+    },
+    "coverage": {
+      "hasData": true,
+      "assignedFacilityCount": 12,
+      "checkedFacilityCount": 12,
+      "inspectionRecordCount": 12,
+      "validMonitoringRecordCount": 12,
+      "pestRecordCount": 12,
+      "uninspectedOrUnmonitorableCount": 0,
+      "countableRecordCount": 12,
+      "abnormalRecordCount": 0,
+      "unknownExcluded": 0,
+      "missingPest": null,
+      "note": "应检设施、完成检查设施、检查记录、有效监测记录和所选虫种记录分开计数。检查状态不等于已经有捕获数量。"
+    },
+    "issues": {
+      "rate": 100,
+      "trackedCount": 1,
+      "improvedCount": 1,
+      "recurrence": {
+        "recurredIssueCount": 0,
+        "recurrenceEventCount": 0,
+        "reimprovedCount": 0,
+        "stillRecurredCount": 0,
+        "rule": {
+          "eventsAreNotIssues": "confirmed"
+        },
+        "unresolvedAfterRecurrenceCount": 0,
+        "unresolvedAfterRecurrenceIds": []
+      },
+      "closedWithoutImprovementCount": 0,
+      "closedAfterImprovementCount": 0,
+      "details": [
+        {
+          "id": "156337d6-3e51-40ac-a390-784207fde2fb",
+          "no": "WT-0001",
+          "title": "物流门缝",
+          "statusAtPeriodEnd": "已改善",
+          "currentStatus": "已改善",
+          "confirmedImproved": true,
+          "recurredInPeriod": false
+        }
+      ]
+    }
+  },
+  "quarterly": {
+    "id": "880364a4-da62-4526-baaa-f55339f44039",
+    "formalCapture": 56,
+    "pdfDigest": "8fc278db9f76176ad33d12aec07546c3e9b1446a4b7383c598e8bb00907ab3ae"
+  },
+  "annual": {
+    "id": "7c51dc2f-b1bb-40d6-869e-47729787de15",
+    "formalCapture": 56,
+    "pdfDigest": "073202901a4c732e7e660c4b4ec282f6e6045a3bc425d31b29caa50e5fc9e4ad"
+  },
+  "multi": {
+    "id": "4601de30-db25-4de8-95e8-ccc3e28b33f2",
+    "devices": 9,
+    "formalCapture": 54,
+    "pdfDigest": "4f88c36665413ae926b1a37d163f4af7e480498800a097aeb04e48f11ba38f95"
+  }
+}

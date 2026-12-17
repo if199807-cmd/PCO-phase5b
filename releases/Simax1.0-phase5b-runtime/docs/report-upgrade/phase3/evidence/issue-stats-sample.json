@@ -1,0 +1,137 @@
+{
+  "ok": true,
+  "from": "2026-12-01",
+  "to": "2026-12-31",
+  "timeZone": "Asia/Shanghai",
+  "legacyOpenIds": [],
+  "newIds": [
+    "0e64365d-ffc1-4932-944e-b2f2cfa82607",
+    "d5de97b3-3593-4cf7-aa5f-570d44c66af4"
+  ],
+  "recurredIds": [],
+  "trackedIds": [
+    "0e64365d-ffc1-4932-944e-b2f2cfa82607",
+    "d5de97b3-3593-4cf7-aa5f-570d44c66af4"
+  ],
+  "trackedCount": 2,
+  "improvedCount": 1,
+  "openAtEndCount": 1,
+  "closedWithoutImprovementCount": 0,
+  "openAtEndIds": [
+    "0e64365d-ffc1-4932-944e-b2f2cfa82607"
+  ],
+  "closedWithoutImprovementIds": [],
+  "confirmedImprovedIds": [
+    "d5de97b3-3593-4cf7-aa5f-570d44c66af4"
+  ],
+  "rate": 50,
+  "rateDisplay": "50%",
+  "recurrence": {
+    "recurredIssueCount": 0,
+    "recurrenceEventCount": 0,
+    "reimprovedCount": 0,
+    "stillRecurredCount": 0,
+    "rule": {
+      "eventsAreNotIssues": "confirmed"
+    }
+  },
+  "areas": [
+    {
+      "area": "未标注区域",
+      "tracked": 2,
+      "improved": 1
+    }
+  ],
+  "risks": {
+    "高": 1,
+    "中": 0,
+    "低": 1
+  },
+  "parties": {
+    "甲方负责": 1,
+    "乙方负责": 1
+  },
+  "rule": {
+    "formula": "confirmed",
+    "uniqueByIssueId": "confirmed",
+    "capAt100": "confirmed",
+    "emptyIsNot100": "confirmed",
+    "cutoffStatus": "suggested"
+  },
+  "note": "改善率按统计截止日的现场确认状态计算。部分改善、待复查、未整改、关闭未确认改善，以及截止时仍未解决的复发，都不计入已改善。截止状态判断为实施建议。",
+  "customerId": "68399408-82ff-4dc7-9bcc-4466989e4867",
+  "details": [
+    {
+      "id": "0e64365d-ffc1-4932-944e-b2f2cfa82607",
+      "no": "WT-0001",
+      "customerId": "68399408-82ff-4dc7-9bcc-4466989e4867",
+      "contractId": "264de203-fee9-4e91-bfb2-23138f663aca",
+      "workorderId": "fbf579c7-ccd1-4af7-b7e9-b78d81c99174",
+      "surveyId": null,
+      "facilityId": null,
+      "site": "",
+      "building": "",
+      "floor": "",
+      "area": "",
+      "defenseLine": "",
+      "facilityCode": "",
+      "category": "门窗及通道问题",
+      "title": "物流入口门缝",
+      "description": "物流入口门缝约8毫米",
+      "risk": "高",
+      "foundOn": "2026-12-01",
+      "foundBy": "7c55bd6b-8881-423d-8af5-fb60ef89a6ac",
+      "foundByName": "admin",
+      "photoIds": [
+        "1f18a0b9-ebf1-4b85-b71e-6f7a7480655a"
+      ],
+      "party": "甲方负责",
+      "ownerName": "",
+      "measure": "封堵至3毫米以内",
+      "planDate": null,
+      "status": "待整改",
+      "recurCount": 0,
+      "lastReviewAt": null,
+      "origin": null,
+      "createdAt": "2026-12-16T07:23:41.310Z",
+      "updatedAt": "2026-12-16T07:23:41.310Z",
+      "createdBy": "7c55bd6b-8881-423d-8af5-fb60ef89a6ac",
+      "version": 1
+    },
+    {
+      "id": "d5de97b3-3593-4cf7-aa5f-570d44c66af4",
+      "no": "WT-0002",
+      "customerId": "68399408-82ff-4dc7-9bcc-4466989e4867",
+      "contractId": "264de203-fee9-4e91-bfb2-23138f663aca",
+      "workorderId": "fbf579c7-ccd1-4af7-b7e9-b78d81c99174",
+      "surveyId": null,
+      "facilityId": null,
+      "site": "",
+      "building": "",
+      "floor": "",
+      "area": "",
+      "defenseLine": "",
+      "facilityCode": "",
+      "category": "环境卫生问题",
+      "title": "地漏异味",
+      "description": "地漏周围有积水",
+      "risk": "低",
+      "foundOn": "2026-12-02",
+      "foundBy": "7c55bd6b-8881-423d-8af5-fb60ef89a6ac",
+      "foundByName": "admin",
+      "photoIds": [],
+      "party": "乙方负责",
+      "ownerName": "",
+      "measure": "",
+      "planDate": null,
+      "status": "已改善",
+      "recurCount": 0,
+      "lastReviewAt": "2026-12-03",
+      "origin": null,
+      "createdAt": "2026-12-16T07:23:41.313Z",
+      "updatedAt": "2026-12-16T07:23:41.316Z",
+      "createdBy": "7c55bd6b-8881-423d-8af5-fb60ef89a6ac",
+      "version": 2
+    }
+  ]
+}

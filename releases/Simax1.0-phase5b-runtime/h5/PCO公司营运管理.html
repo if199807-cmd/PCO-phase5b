@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><script src="js/local-entry.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公司营运管理 · Simax1.0</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#17332d;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:24px 16px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2{line-height:1.3;margin:0 0 12px}h2{font-size:20px}a{color:#08746a}form,section{background:white;margin:16px 0;padding:18px;border:1px solid #d6e1dd;border-radius:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+input,select,button{font:inherit;padding:7px 10px;border:1px solid #bbcfc9;border-radius:6px;min-width:0}button{background:#08695e;color:white;cursor:pointer}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.secondary{background:white;color:#08695e}.hint{color:#4e655f;margin:8px 0}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:7px;border-bottom:1px solid #dce6e3}.table{overflow:auto}
+#status{position:sticky;bottom:0;background:#f1f5f6;margin:0;padding:8px 0}#status:empty{display:none}
+</style><link rel="stylesheet" href="web.css">
+</head><body class="web"><nav class="web-nav" aria-label="业务导航"><a class="web-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span><strong>Simax1.0</strong><small>虫害防制作业系统</small></span></a><div class="web-links"><a href="PCO%E5%B7%A5%E4%BD%9C%E5%8F%B0.html">业务工作台</a><a href="PCO%E5%AE%A2%E6%88%B7%E4%BF%A1%E6%81%AF.html">客户档案</a><a href="PCO%E5%8B%98%E5%AF%9F%E9%A3%8E%E6%8E%A7.html">勘察风控</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%8A%A5%E4%BB%B7%E5%99%A8.html">报价测算</a><a href="PCO%E6%96%B9%E6%A1%88%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">技术方案</a><a href="PCO%E5%90%88%E5%90%8C%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">合同签订</a><a href="PCO%E5%B7%A5%E5%8D%95%E8%AE%A1%E5%88%92.html">工单计划</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%96%BD%E5%B7%A5%E6%9C%8D%E5%8A%A1%E5%B7%A5%E4%BD%9C%E5%8D%95.html">现场施工</a><a href="PCO%E8%99%AB%E6%8E%A7%E8%AE%BE%E6%96%BD%E5%B9%B3%E9%9D%A2%E5%9B%BE.html">设施平面图</a><a href="PCO%E9%97%AE%E9%A2%98%E6%95%B4%E6%94%B9%E7%AE%A1%E7%90%86.html">问题整改管理</a><a href="PCO%E6%8A%A5%E5%91%8A%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">服务报告</a><a href="PCO%E5%BC%80%E7%A5%A8%E4%B8%8E%E5%BA%94%E6%94%B6.html">开票应收</a><a href="PCO%E5%85%AC%E5%8F%B8%E8%90%A5%E8%BF%90%E7%AE%A1%E7%90%86.html" aria-current="page">公司营运管理</a><a href="PCO%E5%AE%A2%E6%88%B7%E7%9C%8B%E6%9D%BF.html">客户看板</a></div></nav><main id="operations" hidden>
+<header class="web-page-header"><h1>公司营运管理</h1><a class="web-button-link" href="PCO邮件发送记录.html">邮件发送记录</a> <a class="web-button-link" href="PCO工作台.html">返回工作台</a></header>
+<section id="shared-ops">
+<h2>共享正式统计</h2>
+<p class="hint" id="shared-ops-note">正式客户、合同、工单、开票及回款从共享数据库读取。本地预算明细仍保存在本机，不与共享数据重复累计。没有可靠成本依据的指标显示待核对，不生成公司利润。</p>
+<div class="grid" id="shared-ops-grid"></div>
+<div class="table" id="shared-ops-materials"></div>
+</section>
+<form id="contract-form">
+<h2>合同成本预算</h2>
+<label class="operations-saved"><span>已记录合同</span><select id="saved"><option value="">新建合同预算</option></select></label>
+<div class="grid">
+<label>合同编号<input name="no" required maxlength="80"></label>
+<label>合同总金额（元）<input name="total" type="number" min="0.01" step=".01" required></label>
+<label>合同推广费（元）<input name="promotion" type="number" min="0" step=".01" value="0" required></label>
+<label>合同设备费用（元）<input name="equipment" type="number" min="0" step=".01" value="0" required></label>
+<label>执行方式<select name="external"><option value="no">自营服务</option><option value="yes">外包服务</option></select></label>
+<label>业务员工<select name="sales" required><option value="">请选择业务员工</option></select></label>
+</div><div class="actions"><button type="submit" class="operations-save">保存合同预算</button><button type="button" class="secondary" id="from-contract" data-account-action="create edit">带入当前生效合同</button></div>
+<p class="hint operations-budget-note">自营预算另列 25% 服务人工；外包预算按合同总额的 60% 估算服务执行、15% 估算管理，业务提成单列。6% 为预算费率。</p>
+<div class="table" id="estimate"></div></form>
+<form id="entry-form"><h2>结算明细</h2>
+<div class="grid">
+<label>业务类型<select name="kind">
+<option value="receipt">客户实际回款</option><option value="service">自营已完成工单</option>
+<option value="vendor">外包公司已验收工单</option><option value="internal">内部员工外包已验收工单</option>
+<option value="salesBase">业务基本工资</option><option value="adminBase">管理员工工资</option><option value="serviceBase">服务员工基本工资</option>
+</select></label>
+<label>回款 / 完工 / 验收 / 结算日期<input name="date" type="date" required></label>
+<label>回款流水号 / 工单号 / 工资单号<input name="ref" required maxlength="100"></label>
+<label id="payee">员工或外包方<input name="name" maxlength="80"></label>
+<label>原始金额（元）<input name="value" type="number" min=".01" step=".01" required></label>
+</div>
+<div class="actions"><button>登记明细</button><button type="button" class="secondary" id="import-receipts" data-account-action="edit">带入本合同已登记回款</button></div>
+<p class="hint">服务工资按已完成工单的 25% 计算。外包应付按已验收工单的 60% 计算。同一工单只登记一次。工资单以公司实际分摊到本合同的金额登记。</p>
+</form>
+<section><h2>月度应结</h2><label>结算月份<input type="month" id="month"></label>
+<p class="hint">以累计实际回款按比例分摊推广费，按 5% 计算累计业务提成，再减去上期累计应计。以下为应结试算。</p>
+<div id="settlement" class="table"></div>
+<div id="entries" class="table"></div></section><p id="status" role="status"></p>
+</main><p id="startup-error" role="alert"></p>
+<script src="js/tenant-scope.js"></script><script src="js/tenant-model.js"></script><script src="js/tenant-data.js"></script>
+<script src="js/module-catalog.js"></script><script src="js/shared-api.js"></script>
+<script src="js/account-forms.js"></script>
+<script src="js/simax-auth.js"></script><script src="js/operations-model.js"></script><script src="js/operations.js"></script></body></html>

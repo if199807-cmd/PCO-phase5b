@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script src="js/local-entry.js"></script>
+<script src="js/workflow-session.js"></script>
+<link rel="stylesheet" href="worktop-panels.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simax1.0 业务工作台 · 八环全链路</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  background:#f4f6f9;color:#1e293b;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 20px 60px}
+/* ── 顶栏 ── */
+.top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.top h1{font-size:22px;font-weight:700;letter-spacing:.3px}
+.top h1 span{color:#0f766e}
+.sub{font-size:12.5px;color:#64748b;margin-top:3px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;border:1px solid #cbd5e1;
+  background:#fff;color:#334155;font-size:13px;cursor:pointer;transition:.15s;font-family:inherit}
+.btn:hover{border-color:#0f766e;color:#0f766e}
+.btn.primary{background:#0f766e;border-color:#0f766e;color:#fff}
+.btn.primary:hover{background:#0d6159;color:#fff}
+.btn.ghost{background:transparent}
+/* ── 指标带 ── */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;position:relative;overflow:hidden}
+.kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#0f766e;opacity:.85}
+.kpi.warn::after{background:#d97706}.kpi.bad::after{background:#dc2626}
+.kpi .k{font-size:12px;color:#64748b;margin-bottom:4px}
+.kpi .v{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.kpi .v small{font-size:12px;font-weight:500;color:#94a3b8;margin-left:3px}
+/* ── 八环 ── */
+.sec-h{display:flex;align-items:center;gap:10px;margin:26px 0 12px}
+.sec-h h2{font-size:15px;font-weight:700}
+.sec-h .line{flex:1;height:1px;background:#e2e8f0}
+.sec-h .tip{font-size:12px;color:#94a3b8}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.chain{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.chain{grid-template-columns:1fr}}
+.step{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:15px 15px 13px;
+  position:relative;transition:.18s;display:flex;flex-direction:column;min-height:150px}
+.step:hover{border-color:#94a3b8;box-shadow:0 4px 14px rgba(15,23,42,.07);transform:translateY(-1px)}
+.step.next{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.09)}
+.step.done{background:#fbfdfc}
+.step .no{font-size:11px;font-weight:700;color:#94a3b8;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.step .nm{font-size:14.5px;font-weight:650;margin:3px 0 2px;display:flex;align-items:center;gap:6px}
+.step .desc{font-size:11.5px;color:#94a3b8;line-height:1.45;min-height:32px}
+.step .meta{font-size:12px;color:#475569;margin-top:auto;padding-top:9px;border-top:1px dashed #e8edf3;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.step .meta b{font-variant-numeric:tabular-nums;font-size:14px;color:#0f172a}
+.badge{font-size:10.5px;padding:1.5px 7px;border-radius:20px;font-weight:600;white-space:nowrap}
+.b-done{background:#dcfce7;color:#15803d}
+.b-todo{background:#f1f5f9;color:#94a3b8}
+.b-next{background:#ccfbf1;color:#0f766e}
+.b-warn{background:#fef3c7;color:#b45309}
+.go{font-size:12px;color:#0f766e;text-decoration:none;font-weight:600;white-space:nowrap}
+.go:hover{text-decoration:underline}
+.dim{color:#cbd5e1}
+/* ── 校验 ── */
+.check{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden}
+.crow{display:flex;align-items:flex-start;gap:11px;padding:11px 15px;border-bottom:1px solid #f1f5f9;font-size:13px}
+.crow:last-child{border-bottom:0}
+.crow .ic{width:19px;height:19px;border-radius:50%;flex:none;display:flex;align-items:center;
+  justify-content:center;font-size:11px;font-weight:700;color:#fff;margin-top:2px}
+.ic.ok{background:#16a34a}.ic.warn{background:#d97706}.ic.bad{background:#dc2626}.ic.skip{background:#cbd5e1}
+.crow .tx{flex:1}
+.crow .tx b{font-weight:650}
+.crow .tx em{font-style:normal;color:#64748b;font-size:12px;display:block;margin-top:1px}
+.crow .to{font-size:11.5px;color:#94a3b8;white-space:nowrap;align-self:center}
+/* ── 数据表 ── */
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e2e8f0;
+  border-radius:12px;overflow:hidden;font-size:12.5px}
+th{background:#f8fafc;text-align:left;padding:9px 13px;font-weight:600;color:#64748b;
+  font-size:11.5px;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+td{padding:9px 13px;border-bottom:1px solid #f1f5f9;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#475569}
+.tag{font-size:10.5px;padding:1px 6px;border-radius:4px;background:#f1f5f9;color:#64748b}
+.tag.on{background:#dcfce7;color:#15803d}.tag.off{background:#fee2e2;color:#b91c1c}
+/* ── 页脚 ── */
+.foot{margin-top:30px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:11.5px;color:#94a3b8;line-height:1.8}
+.foot b{color:#64748b}
+.bar{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+/* ── 项目切换（新增区块，不改变既有布局） ── */
+.project-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+.project-bar b{color:#0f766e}
+.project-bar select{font:inherit;padding:5px 9px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#334155}
+.project-bar .tip{color:#94a3b8;font-size:11.5px}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='36' font-family='-apple-system,Segoe UI,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="web.css">
+</head>
+<body class="web web-home"><nav class="web-nav" aria-label="业务导航"><a class="web-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span><strong>Simax1.0</strong><small>虫害防制作业系统</small></span></a><div class="web-links"><a href="PCO%E5%B7%A5%E4%BD%9C%E5%8F%B0.html" aria-current="page">业务工作台</a><a href="PCO%E5%AE%A2%E6%88%B7%E4%BF%A1%E6%81%AF.html">客户档案</a><a href="PCO%E5%8B%98%E5%AF%9F%E9%A3%8E%E6%8E%A7.html">勘察风控</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%8A%A5%E4%BB%B7%E5%99%A8.html">报价测算</a><a href="PCO%E6%96%B9%E6%A1%88%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">技术方案</a><a href="PCO%E5%90%88%E5%90%8C%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">合同签订</a><a href="PCO%E5%B7%A5%E5%8D%95%E8%AE%A1%E5%88%92.html">工单计划</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%96%BD%E5%B7%A5%E6%9C%8D%E5%8A%A1%E5%B7%A5%E4%BD%9C%E5%8D%95.html">现场施工</a><a href="PCO%E8%99%AB%E6%8E%A7%E8%AE%BE%E6%96%BD%E5%B9%B3%E9%9D%A2%E5%9B%BE.html">设施平面图</a><a href="PCO%E9%97%AE%E9%A2%98%E6%95%B4%E6%94%B9%E7%AE%A1%E7%90%86.html">问题整改管理</a><a href="PCO%E6%8A%A5%E5%91%8A%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">服务报告</a><a href="PCO%E5%BC%80%E7%A5%A8%E4%B8%8E%E5%BA%94%E6%94%B6.html">开票应收</a><a href="PCO%E5%85%AC%E5%8F%B8%E8%90%A5%E8%BF%90%E7%AE%A1%E7%90%86.html">公司营运管理</a><a href="PCO%E5%AE%A2%E6%88%B7%E7%9C%8B%E6%9D%BF.html">客户看板</a></div></nav>
+<div id="sxaload" style="position:fixed;inset:0;z-index:99999;background:#f4f6f9;display:flex;align-items:center;justify-content:center;flex-direction:column;font:14px/1.6 -apple-system,'PingFang SC',sans-serif;color:#0f766e"><style>@keyframes sxasp{to{transform:rotate(360deg)}}</style><div style="width:34px;height:34px;border:3px solid #cbd5e1;border-top-color:#0f766e;border-radius:50%;animation:sxasp .8s linear infinite;margin-bottom:12px"></div><div id="sxaloadmsg">Simax1.0 加载中…</div></div>
+<script>(function(){var d=document.getElementById('sxaload');function rm(){if(!d)return;var x=d;d=null;x.style.opacity='0';x.style.transition='opacity .25s';setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},280);}window.addEventListener('load',rm);setTimeout(rm,9000);window.addEventListener('error',function(e){if(d&&e&&e.message){var t=document.getElementById('sxaloadmsg');if(t){t.textContent='加载异常：'+e.message;t.style.color='#b45309';}}},true);})();</script>
+
+<div class="wrap">
+
+  <div class="top web-page-header">
+    <div>
+      <h1>业务工作台</h1>
+      <span id="s5ServiceStatus" class="web-attn" role="status">正在检查共享服务</span>
+      <div class="sub" id="subline">正在读取本机数据…</div>
+    </div>
+    <div class="bar web-page-actions">
+      <button class="btn" onclick="refresh()">刷新数据</button>
+      <a class="btn web-button-link" id="s5BackupManage" href="系统数据备份与恢复.html" hidden>备份管理</a>
+      <a class="btn ghost web-button-link" id="s5RestoreManage" href="系统数据备份与恢复.html#restore" hidden>恢复数据</a>
+    </div>
+  </div>
+
+  <!-- 项目级分键：新增项目条（不改变既有八环 / 工具 / 台账区域） -->
+  <div class="project-bar" id="projectBar">
+    <b>当前项目</b>
+    <select id="projectSel" onchange="switchProject(this.value)"></select>
+    <button class="btn" onclick="createProject()">新建项目</button>
+    <button class="btn primary" id="continue-flow" type="button" hidden></button>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+  <div class="sec-h"><h2>现场设施作业</h2><div class="line"></div></div>
+  <section class="chain" aria-label="现场设施作业">
+    <article class="step"><div class="nm">设施巡查管理</div><p class="desc">应检设施、扫码录入和巡查记录</p><a class="go web-button-link" href="PCO共享巡查.html">进入巡查管理</a></article>
+    <article class="step"><div class="nm">二维码标签管理</div><p class="desc">按设施选取、预览和下载打印 PDF</p><a class="go web-button-link" href="PCO二维码标签管理.html">进入标签管理</a></article>
+  </section>
+
+  <div class="sec-h">
+    <h2>业务流程</h2><div class="line"></div>
+    <div class="flow-filters" role="group" aria-label="筛选业务流程">
+      <button type="button" data-flow-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-flow-filter="todo" aria-pressed="false">待处理</button>
+      <button type="button" data-flow-filter="done" aria-pressed="false">已完成</button>
+    </div>
+  </div>
+  <div class="chain" id="chain"></div>
+  <p id="flow-empty" role="status" hidden>当前筛选条件下没有流程。</p>
+
+  <div class="worktop-disclosures">
+    <details id="tools-section" data-worktop-panel open>
+      <summary>辅助工具</summary>
+      <div class="panel-body"><div class="chain" id="tools"></div></div>
+    </details>
+
+    <details id="check-section" data-worktop-panel>
+      <summary>逻辑校验 <span id="checkTip"></span></summary>
+      <div class="panel-body"><div class="check" id="checks"></div></div>
+    </details>
+
+    <details id="decision-section" data-worktop-panel hidden>
+      <summary id="decision-heading">智能决策 · 博弈引擎</summary>
+      <section class="panel-body" id="decision-panel" aria-labelledby="decision-heading" hidden></section>
+    </details>
+
+    <details id="archive-section" data-worktop-panel>
+      <summary>完整业务档案</summary>
+      <div class="panel-body">
+        <p class="tip">查询共享正式记录。请选择客户后筛选合同与日期。</p>
+        <div class="bd-row" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0">
+          <label>客户 <select id="caCustomer"><option value="">请选择客户</option></select></label>
+          <label>合同 <select id="caContract"><option value="">全部合同</option></select></label>
+          <label>日期起 <input id="caFrom" type="date"></label>
+          <label>至 <input id="caTo" type="date"></label>
+          <label>类型 <select id="caKind"><option value="">全部</option><option value="surveys">勘察</option><option value="quotes">报价</option><option value="contracts">合同</option><option value="workorders">工单</option><option value="inspections">设施巡查</option><option value="services">施工</option><option value="reports">报告</option></select></label>
+          <button type="button" class="btn primary" id="caQuery">查询</button>
+        </div>
+        <div id="caResult"></div>
+        <div id="caTrace"></div>
+      </div>
+    </details>
+    <details id="ledger-section" data-worktop-panel>
+      <summary>数据台账</summary>
+      <div class="panel-body panel-table"><table id="tbl"></table></div>
+    </details>
+
+    <details id="board-section" data-worktop-panel hidden>
+      <summary id="bdAdminHeading">客户看板账号管理</summary>
+      <section id="boardAdmin" class="bd-admin panel-body" aria-labelledby="bdAdminHeading" hidden></section>
+    </details>
+  </div>
+
+  <div class="foot">
+    <b>说明</b>：八个模块为独立单文件，共用本机浏览器 localStorage 传递数据，无需导入导出。<br>
+    <b>使用前提</b>：同一浏览器、同一目录打开，且不要使用「无痕/隐私」模式（关闭即清空）。<br>
+    <b>存储</b>：共享模式下巡查和关联业务使用服务器。旧数据和本机草稿保留在原浏览器。<br>
+    <b>版本</b>：Simax1.0 · v1.0.0　｜　全链路业务操作系统（客户档案 → 勘察 → 报价 → 方案 → 合同 → 工单 → 施工 → 平面图 → 报告 → 开票）<br>
+    <span id="stamp"></span>
+  </div>
+</div>
+
+<script src="js/plan-schema.js?v=20261116a"></script>
+<script src="js/worktop-disclosures.js"></script>
+<script>
+/* ════════════ 配置 ════════════ */
+let flowFilter='all';
+function applyFlowFilter(value) {
+  flowFilter=value;
+  const cards=[...document.querySelectorAll('#chain [data-flow-state]')];
+  for (const card of cards) card.hidden=value!=='all' && card.dataset.flowState!==value;
+  for (const button of document.querySelectorAll('[data-flow-filter]')) {
+    button.setAttribute('aria-pressed',String(button.dataset.flowFilter===value));
+  }
+  document.getElementById('flow-empty').hidden=cards.some(card=>!card.hidden);
+}
+for (const button of document.querySelectorAll('[data-flow-filter]')) {
+  button.addEventListener('click',()=>applyFlowFilter(button.dataset.flowFilter));
+}
+
+const STEPS=[
+  {id:0, key:'pco_customers_v1', file:'PCO客户信息.html', nm:'客户档案', desc:'客户信息 · 勘察一键带入'},
+  {id:1, key:'pco_risk_v1', file:'PCO勘察风控.html', nm:'勘察风控', desc:'现场勘察、风险分级、设备点位'},
+  {id:2, key:'pco_quote_v3', file:'PCO现场报价器.html', nm:'报价测算', desc:'成本核算、三线定价'},
+  {id:3, key:'pco_plan_v1', file:'PCO方案智能模块.html', nm:'技术方案', desc:'八章 IPM 方案'},
+  {id:4, key:'pco_contract_active', file:'PCO合同智能模块.html', nm:'合同签订', desc:'条款、签署、生效'},
+  {id:5, key:'pco_workorders_v1', file:'PCO工单计划.html', nm:'工单计划', desc:'合同拆解为服务工单'},
+  {id:6, key:'pco_service_order_v1', file:'PCO现场施工服务工作单.html', nm:'现场施工', desc:'作业记录、双签完工'},
+  {id:7, key:'pco_report_v1', file:'PCO报告智能模块.html', nm:'服务报告', desc:'月/季/年报告'},
+  {id:8, key:'pco_invoice_v1', file:'PCO开票与应收.html', nm:'开票应收', desc:'开票、回款、账龄'}
+];
+const ALL_KEYS=[
+  ['pco_customers_v1','客户档案'],['pco_risk_v1','勘察记录'],['pco_quote_v3','报价记录'],['pco_quote_v3_co','报价公司名'],
+  ['pco_quote_v3_name','报价项目名'],['pco_plan_v1','技术方案'],['pco_contract_v1','合同存档'],
+  ['pco_contract_active','生效合同'],['pco_workorders_v1','工单计划'],['pco_service_order_v1','施工单'],
+  ['pco_temp_orders_v1','临时工单'],['pco_report_v1','服务报告'],['pco_invoice_v1','开票记录'],
+  ['pco_invoice_v1_rec','收款记录'],['pco_plan_facility_v1','平面图'],['pco_facility_log_v1','点位核销'],
+  ['pco_region_learn_v1','区域学习'],['pco_plan_facility_v2','v2 平面图（当前项目）'],
+  ['pco_plan_suggest_v1','建议态（当前项目）']
+];
+
+/* ════════════ 工具 ════════════ */
+const R=(k,def)=>{ try{ const v=localStorage.getItem(k); return v===null?def:JSON.parse(v); }catch(e){ return def; } };
+/* 当前项目分键读取：4 个设施域逻辑键 → 物理键；默认项目回退无后缀旧档。
+   台账只存逻辑裸键，寻址统一走共享层 physicalKey（04 §8.2 硬规则 2/3）。 */
+const PS=window.PlanSchema||null;
+const activePid=()=>PS?PS.activeProjectId(localStorage):'default';
+const scopedKey=k=>PS&&PS.isSharded(PS.baseKeyOf(k))?PS.physicalKey(k,activePid()):k;
+const RS=(k,def)=>{ const v=R(scopedKey(k),def); if(v===def&&activePid()==='default'&&PS&&PS.isSharded(PS.baseKeyOf(k))) return R(k,def); return v; };
+const num=v=>{ const n=parseFloat(v); return isFinite(n)?n:0; };
+const money=v=>'¥'+Math.round(num(v)).toLocaleString('zh-CN');
+const arr=v=>Array.isArray(v)?v:(v&&typeof v==='object'?[v]:[]);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ════════════ 取数 ════════════ */
+function load(){
+  const risk=arr(R('pco_risk_v1',[]));
+  const quote=arr(R('pco_quote_v3',[]));
+  const plan=arr(R('pco_plan_v1',[]));
+  const active=R('pco_contract_active',null);
+  const wo=R('pco_workorders_v1',null);
+  const svc=arr(R('pco_service_order_v1',[]));
+  const rep=R('pco_report_v1',null);
+  const inv=arr(R('pco_invoice_v1',[]));
+  const rec=arr(R('pco_invoice_v1_rec',[]));
+  const temp=arr(R('pco_temp_orders_v1',[]));
+
+  const wos=arr(wo&&wo.wos), st=(wo&&wo.status)||{};
+  const wosDone=wos.filter(w=>(w.status==='done')||st[w.no]==='done');
+  const wosPending=wos.filter(w=>!((w.status==='done')||st[w.no]==='done'));
+
+  const signed=svc.filter(s=>{const g=s&&s.sign;return !!(g&&g.staff&&g.staff.name&&g.staff.data&&g.client&&g.client.name&&g.client.data&&(s.confirmedAt===undefined||s.confirmedAt));});
+  const unsigned=svc.filter(s=>!signed.includes(s));
+
+  const invoicedWo={};
+  inv.forEach(i=>(i.woNos||[]).forEach(n=>invoicedWo[n]=1));
+
+  return {custs:arr(R('pco_customers_v1',[])),risk,quote,plan,active,wo,wos,wosDone,wosPending,svc,signed,unsigned,rep,inv,rec,temp,invoicedWo};
+}
+/* 合同金额口径：合同只标「年服务费 feeYear」，合同期非 12 个月时须按实际月/天数折算，
+   与《工单计划》同一套算法，避免两处口径不一致。 */
+const parseD=s=>{ if(!s) return null; const d=new Date(String(s).length<=10?s+'T00:00:00':s); return isNaN(d)?null:d; };
+function contractTotal(act){
+  if(!act) return 0;
+  const y=num(act.feeYear); if(!y) return num(act.amount||act.total||act.fee);
+  const s=parseD(act.start), e=parseD(act.end);
+  if(!s||!e||e<s) return y;
+  const e1=new Date(e.getTime()+864e5);
+  const wholeMonth=(e1.getDate()===s.getDate())
+    ? (e1.getFullYear()-s.getFullYear())*12+(e1.getMonth()-s.getMonth()) : 0;
+  const years=wholeMonth>0 ? wholeMonth/12 : (Math.round((e-s)/864e5)+1)/365;
+  return Math.round(y*years*100)/100;
+}
+const lastCust=D=>{
+  const c=[ D.svc.slice(-1)[0]&&D.svc.slice(-1)[0].meta&&D.svc.slice(-1)[0].meta.cust,
+            D.active&&(D.active.cust||D.active.client),
+            D.quote.slice(-1)[0]&&D.quote.slice(-1)[0].cust,
+            D.risk.slice(-1)[0]&&D.risk.slice(-1)[0].meta&&D.risk.slice(-1)[0].meta.cust ];
+  return c.find(x=>x)||'';
+};
+
+/* ════════════ 渲染 ════════════ */
+function refresh(){
+  const D=load();
+  const done={
+    0:D.custs.length>0, 1:D.risk.length>0, 2:D.quote.length>0, 3:D.plan.length>0,
+    4:!!(D.active&&Object.keys(D.active).length),
+    5:D.wos.length>0, 6:D.signed.length>0, 7:!!(D.rep&&Object.keys(D.rep).length), 8:D.inv.length>0
+  };
+  let next=0; for(let i=0;i<=8;i++){ if(done[i]===undefined) continue; if(!done[i]){ next=i; break; } }
+
+  /* 指标 */
+  const contractAmt=contractTotal(D.active);
+  const contractYear=num(D.active&&D.active.feeYear);
+  const woAmt=D.wos.reduce((a,w)=>a+num(w.amt||w.amount),0);
+  const doneAmt=D.wosDone.reduce((a,w)=>a+num(w.amt||w.amount),0);
+  const pendingInv=D.wosDone.filter(w=>!D.invoicedWo[w.no]).reduce((a,w)=>a+num(w.amt||w.amount),0)
+    + D.temp.filter(t=>!D.invoicedWo[t.no]).reduce((a,t)=>a+num(t.amt),0);
+  const invAmt=D.inv.reduce((a,i)=>a+num(i.amt||i.amount||i.total),0);
+  const recAmt=D.rec.reduce((a,r)=>a+num(r.amt||r.amount),0);
+
+  document.getElementById('kpis').innerHTML=[
+    ['服务客户',lastCust(D)||'—',''],
+    ['生效合同额',contractAmt?money(contractAmt):'—',contractAmt?'':'warn',
+      contractYear&&Math.abs(contractTotal(D.active)-contractYear)>0.01?'年费 '+money(contractYear):''],
+    ['工单完成',D.wos.length?D.wosDone.length+' / '+D.wos.length:'—',D.wosPending.length?'warn':''],
+    ['未双签施工单',D.unsigned.length?D.unsigned.length+' 份':'0 份',D.unsigned.length?'bad':''],
+    ['待开票',pendingInv?money(pendingInv):'¥0',pendingInv?'warn':''],
+    ['已开票 / 已回款',invAmt?money(invAmt):'—',recAmt?'':''],
+  ].map(([k,v,cls,note])=>`<div class="kpi ${cls}"><div class="k">${k}</div><div class="v">${
+    k==='已开票 / 已回款'&&invAmt? money(invAmt)+' <small>回款 '+money(recAmt)+'</small>' : esc(v)
+  }${note?' <small>'+note+'</small>':''}</div></div>`).join('');
+
+  /* 八环 */
+  const metaOf={
+    0:()=>D.custs.length?D.custs.length+' 家客户':'',
+    1:()=>D.risk.length?`${D.risk.length} 条 · ${esc(lastCust(D)||'—')}`:'',
+    2:()=>D.quote.length?money(D.quote.slice(-1)[0].finalP||D.quote.slice(-1)[0].total):'',
+    3:()=>D.plan.length?`${D.plan.length} 份方案`:'',
+    4:()=>D.active?money(contractAmt):'',
+    5:()=>D.wos.length?`<b>${D.wosDone.length}</b>/${D.wos.length} 完成`:'',
+    6:()=>D.svc.length?`<b>${D.signed.length}</b> 完工`+(D.unsigned.length?` / ${D.unsigned.length} 待签`:''):'',
+    7:()=>D.rep&&Object.keys(D.rep).length?esc((D.rep.year||'')+(D.rep.month?('-'+D.rep.month):''))||'已生成':'',
+    8:()=>D.inv.length?`<b>${D.inv.length}</b> 张 · ${money(invAmt)}`:''
+  };
+  document.getElementById('chain').innerHTML=STEPS.map(s=>{
+    const d=done[s.id], nx=(s.id===next);
+    const bcls=d?'b-done':(nx?'b-next':'b-todo');
+    const btx=d?'已完成':(nx?'建议下一步':'未开始');
+    return `<article class="step ${d?'done':''} ${nx?'next':''}" data-flow-state="${d?'done':'todo'}">
+      <div class="nm">${s.nm}<span class="badge ${bcls}">${btx}</span></div>
+      <div class="desc">${s.desc}</div>
+      <div class="meta">
+        <span>${metaOf[s.id]()||'<span class="dim">暂无数据</span>'}</span>
+        <a class="go" href="${encodeURI(s.file)}" aria-label="打开${s.nm}">打开</a>
+      </div></article>`;
+  }).join('');
+
+  applyFlowFilter(flowFilter);
+  const follow=document.getElementById('continue-flow');
+  const recommended=STEPS.find(step=>step.id===next);
+  follow.hidden=!recommended;
+  follow.textContent=recommended?'继续'+recommended.nm:'';
+  follow.onclick=()=>document.querySelector('#chain .next a.go')?.click();
+
+  /* 辅助工具（不参与八环判定） */
+  const TOOLS=[
+    {k:'', nm:'公司营运管理', desc:'合同成本、工资与外包结算', file:'PCO公司营运管理.html', meta:()=>''},
+    {k:'⑨', nm:'设施平面图', desc:'上传图纸 · 拖拽布点 · 自动编码与间距校验', file:'PCO虫控设施平面图.html',
+      meta:()=>{ const f=RS('pco_plan_facility_v1',null); const n=f?(f.points||[]).length:0; return n?n+' 个点位（当前项目 '+activePid()+'）':'<span class="dim">当前项目 '+activePid()+' 未布点</span>'; }},
+    {k:'◎', nm:'全链路验证', desc:'八环贯通断言 · 回归报告', file:'PCO全链路贯通验证报告.html',
+      meta:()=>'<span class="dim">只读报告</span>'},
+    {k:'▦', nm:'客户看板', desc:'只读聚合 · 客户自助 · 短信验证码登录', file:'PCO客户看板.html',
+      meta:()=>'<span class="dim">客户自助 / 员工代看需授权</span>'}
+  ];
+  document.getElementById('tools').innerHTML=TOOLS.map(t=>`<div class="step" style="min-height:126px">
+      <div class="nm">${t.nm}</div>
+      <div class="desc">${t.desc}</div>
+      <div class="meta"><span>${t.meta()}</span>
+      <a class="go" href="${encodeURI(t.file)}" aria-label="打开${t.nm}">打开</a></div>
+    </div>`).join('');
+
+  /* 逻辑校验 */
+  const C=[];
+  const add=(lv,t,d,to)=>C.push({lv,t,d,to});
+
+  // 1 面积一致
+  const rArea=num(D.risk.slice(-1)[0]&&D.risk.slice(-1)[0].meta&&D.risk.slice(-1)[0].meta.sqm);
+  const qArea=num(D.quote.slice(-1)[0]&&D.quote.slice(-1)[0].area);
+  if(!rArea&&!qArea) add('skip','勘察面积 → 报价面积','尚无数据，跳过');
+  else if(rArea&&qArea&&Math.abs(rArea-qArea)<0.01) add('ok','勘察面积 = 报价面积',`${rArea} ㎡ 一致`);
+  else add('warn','勘察面积 ≠ 报价面积',`勘察 ${rArea} ㎡ / 报价 ${qArea} ㎡ —— 面积不一致会导致成本基数偏差`,'报价测算');
+
+  // 2 报价不亏本
+  const q=D.quote.slice(-1)[0];
+  if(!q) add('skip','报价 ≥ 成本','尚无报价');
+  else{
+    const fp=num(q.finalP||q.total), cs=num(q.cost);
+    if(!fp) add('skip','报价 ≥ 成本','报价记录无终价字段');
+    else if(fp>=cs) add('ok','报价 ≥ 成本',`终价 ${money(fp)} ≥ 成本 ${money(cs)}，毛利 ${money(fp-cs)}`);
+    else add('bad','报价 < 成本',`终价 ${money(fp)} < 成本 ${money(cs)}，亏 ${money(cs-fp)}`,'报价测算');
+  }
+
+  // 3 合同额 vs 报价
+  if(!D.active) add('skip','合同额 ≈ 报价终价','尚无生效合同');
+  else{
+    const ca=contractAmt;
+    if(!q||!q.finalP) add('skip','合同额 ≈ 报价终价','缺少报价终价，无法比对');
+    else{
+      const diff=Math.abs(ca-num(q.finalP)), base=num(q.finalP)||1;
+      if(diff/base<0.01) add('ok','合同额 ≈ 报价终价',`${money(ca)}，偏差 ${(diff/base*100).toFixed(2)}%`);
+      else add('warn','合同额 ≠ 报价终价',`合同 ${money(ca)} / 报价 ${money(q.finalP)}，偏差 ${(diff/base*100).toFixed(1)}%`,'合同签订');
+    }
+  }
+
+  // 4 工单合计 = 合同额
+  if(!D.wos.length) add('skip','工单合计 = 合同总额','尚未拆分工单');
+  else if(!contractAmt) add('skip','工单合计 = 合同总额','无生效合同金额可比');
+  else{
+    const diff=Math.abs(woAmt-contractAmt), base=contractAmt||1;
+    if(diff/base<0.01) add('ok','工单合计 = 合同总额',`${money(woAmt)}，${D.wos.length} 张工单`);
+    else add('bad','工单合计 ≠ 合同总额',`工单 ${money(woAmt)} / 合同 ${money(contractAmt)}，差 ${money(diff)}`,'工单计划');
+  }
+
+  // 5 施工单归属工单存在
+  if(!D.svc.length) add('skip','施工单归属有效工单','尚无施工单');
+  else{
+    const nos=new Set(D.wos.map(w=>w.no));
+    const bad=D.svc.filter(s=>s.meta&&s.meta.workorderNo&&!nos.has(s.meta.workorderNo)&&!(s.meta.temp));
+    if(!bad.length) add('ok','施工单归属有效工单',`${D.svc.length} 份施工单均可追溯到工单计划`);
+    else add('warn','施工单指向不存在的工单',bad.map(b=>b.meta.workorderNo).slice(0,3).join('、')+' 不在工单计划中（可能是临时工单，需确认）','现场施工');
+  }
+
+  // 6 双签 → 完成
+  if(!D.svc.length) add('skip','双签才计入完工','尚无施工单');
+  else{
+    const mis=D.svc.filter(s=>{ const g=s.sign;
+      const sg=g&&g.staff&&g.staff.name&&g.staff.data, cg=g&&g.client&&g.client.name&&g.client.data;
+      const marked=(s.meta&&s.meta.status==='done')||(s.status==='done');
+      return marked&&!(sg&&cg);
+    });
+    if(!mis.length) add('ok','双签才计入完工',`${D.signed.length} 份已双签，${D.unsigned.length} 份待签不占用完成额度`);
+    else add('bad','存在未双签却标记完工的施工单',mis.map(m=>m.meta&&m.meta.workorderNo).slice(0,3).join('、'),'现场施工');
+  }
+
+  // 7 开票不超已完成
+  if(!D.inv.length) add('skip','开票 ≤ 已完成工单金额','尚未开票');
+  else if(!doneAmt) add('warn','有开票但无已完成工单',`已开 ${money(invAmt)}，但工单完成金额为 0 —— 可能提前开票`,'开票应收');
+  else if(invAmt<=doneAmt*1.001) add('ok','开票 ≤ 已完成工单金额',`已开 ${money(invAmt)} / 完成 ${money(doneAmt)}`);
+  else add('warn','开票额超过已完成工单金额',`已开 ${money(invAmt)} > 完成 ${money(doneAmt)}，超 ${money(invAmt-doneAmt)}`,'开票应收');
+
+  // 8 回款不超开票
+  if(!recAmt) add('skip','回款 ≤ 开票额','尚无收款记录');
+  else if(recAmt<=invAmt*1.001) add('ok','回款 ≤ 开票额',`已回 ${money(recAmt)} / 已开 ${money(invAmt)}`);
+  else add('bad','回款超过开票额',`已回 ${money(recAmt)} > 已开 ${money(invAmt)}`,'开票应收');
+
+  // 9 报告数据源存在
+  if(!D.rep||!Object.keys(D.rep).length) add('skip','报告有可引用的施工记录','尚无报告');
+  else if(D.signed.length) add('ok','报告有可引用的施工记录',`${D.signed.length} 份双签完工单可引用`);
+  else add('warn','报告无可用施工记录',`报告已存（${esc(D.rep.cust||'')}），但尚无双签完工的施工单，数据可能为空`,'现场施工');
+
+  const okN=C.filter(c=>c.lv==='ok').length, badN=C.filter(c=>c.lv==='bad').length, warnN=C.filter(c=>c.lv==='warn').length;
+  document.getElementById('checkTip').textContent=`${okN} 项通过 · ${warnN} 项待确认 · ${badN} 项异常`;
+  document.getElementById('checks').innerHTML=C.map(c=>{
+    const ic={ok:'✓',warn:'!',bad:'✕',skip:'–'}[c.lv];
+    return `<div class="crow"><div class="ic ${c.lv}">${ic}</div>
+      <div class="tx"><b>${c.t}</b>${c.d?`<em>${c.d}</em>`:''}</div>
+      ${c.to?`<div class="to">${c.to}</div>`:''}</div>`;
+  }).join('');
+
+  /* 数据台账 */
+  document.getElementById('tbl').innerHTML=
+    `<thead><tr><th>存储键</th><th>用途</th><th>条数</th><th>体积</th><th>状态</th></tr></thead><tbody>`+
+    ALL_KEYS.map(([k,nm])=>{
+      let v=null,raw=''; try{ raw=localStorage.getItem(scopedKey(k))||''; v=raw?JSON.parse(raw):null; }catch(e){}
+      const cnt=Array.isArray(v)?v.length:(v&&typeof v==='object'?Object.keys(v).length:0);
+      const kb=raw?(new Blob([raw]).size/1024):0;
+      return `<tr><td class="mono">${k}</td><td>${nm}</td>
+        <td>${cnt||'<span class="dim">0</span>'}</td>
+        <td style="color:#94a3b8">${kb?kb.toFixed(1)+' KB':'—'}</td>
+        <td>${raw?`<span class="tag on">有数据</span>`:`<span class="tag off">空</span>`}</td></tr>`;
+    }).join('')+`</tbody>`;
+
+  /* 副标题 */
+  const total=(()=>{let s=0;try{ALL_KEYS.forEach(([k])=>{s+=(localStorage.getItem(scopedKey(k))||'').length;});}catch(e){}return s;})();
+  document.getElementById('subline').textContent=
+    `当前项目：${activePid()} · 本机数据 ${(total/1024).toFixed(1)} KB · 最近客户：${lastCust(D)||'无'} · 数据全程本地存储，不上传`;
+  document.getElementById('stamp').textContent='读取时间 '+new Date().toLocaleString('zh-CN');
+}
+
+/* ════════════ 项目切换（新增区块） ════════════ */
+function renderProjectBar(){
+  if(!PS) return;
+  const sel=document.getElementById('projectSel');
+  if(!sel) return;
+  const list=PS.listProjects(localStorage), cur=activePid();
+  sel.innerHTML=list.map(p=>`<option value="${esc(p.id)}"${p.id===cur?' selected':''}>${esc(p.name)}（${esc(p.id)}）</option>`).join('');
+}
+function switchProject(pid){
+  if(!PS||!PS.projectIdOf(pid)) return;
+  PS.setActiveProject(localStorage,pid);
+  renderProjectBar(); refresh();
+}
+function createProject(){
+  if(!PS) return;
+  const raw=prompt('新建项目：输入稳定项目 ID（字母/数字/_-，≤64 字符，例如 P01）','P'+Date.now().toString(36).toUpperCase());
+  if(raw===null) return;
+  const pid=PS.projectIdOf(raw.trim());
+  if(!pid){ alert('项目 ID 不合法（不得以 __ 开头，仅允许字母/数字/_-），已取消'); return; }
+  const ctx=PS.readProjectContext(localStorage);
+  if(!ctx.projects.some(p=>p.id===pid)) ctx.projects.push({id:pid,name:pid,createdAt:new Date().toISOString()});
+  ctx.activeProjectId=pid;
+  PS.writeProjectContext(localStorage,ctx);
+  renderProjectBar(); refresh();
+}
+renderProjectBar();
+
+refresh();
+window.addEventListener('storage',e=>{ if(e.key&&e.key.indexOf('pco_')===0) refresh(); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) refresh(); });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SIMAX-SHELL :start -->
+<style id="simaxShellCss">
+#sxdk{position:fixed;left:14px;bottom:14px;z-index:9990;display:flex;align-items:center;gap:1px;
+  padding:4px 7px 4px 11px;border-radius:26px;background:rgba(15,23,42,.9);color:#fff;
+  font:600 12px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  box-shadow:0 4px 16px rgba(15,23,42,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);user-select:none}
+#sxdk a,#sxdk span.sxb{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:16px;
+  color:#fff;text-decoration:none;cursor:pointer;transition:.15s;white-space:nowrap}
+#sxdk a:hover,#sxdk span.sxb:hover{background:rgba(255,255,255,.15)}
+#sxdk .dot{width:6px;height:6px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 0 3px rgba(45,212,191,.2)}
+#sxdk .nm{color:#cbd5e1;font-weight:500;max-width:108px;overflow:hidden;text-overflow:ellipsis}
+#sxdk .sep{width:1px;height:13px;background:rgba(255,255,255,.18);margin:0 3px}
+#sxdk .ar{opacity:.6;font-weight:700;padding:4px 6px;border-radius:14px}
+#sxdk .ar:hover{opacity:1}
+#sxdk .ar.off{opacity:.18;pointer-events:none}
+#sxdk .q{font-weight:700;color:#5eead4}
+#sxmask{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9998;display:none;align-items:center;justify-content:center;padding:18px}
+#sxmask.on{display:flex}
+#sxcard{background:#fff;border-radius:14px;max-width:660px;width:100%;max-height:86vh;overflow:auto;
+  box-shadow:0 24px 60px rgba(15,23,42,.35);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1e293b}
+#sxcard .h{padding:18px 20px 12px;border-bottom:1px solid #eef2f6;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#sxcard .h b{font-size:16px}
+#sxcard .h i{font-style:normal;font-size:11px;font-weight:700;color:#0f766e;background:#ccfbf1;padding:2px 7px;border-radius:20px}
+#sxcard .h .x{margin-left:auto;cursor:pointer;color:#94a3b8;font-size:18px;line-height:1;padding:0 3px}
+#sxcard .h .x:hover{color:#0f172a}
+#sxcard .b{padding:14px 20px 4px}
+#sxcard .kv{display:flex;gap:8px;font-size:12.5px;margin-bottom:7px}
+#sxcard .kv span:first-child{color:#94a3b8;flex:0 0 52px}
+#sxcard .kv span:last-child{color:#334155}
+#sxcard h4{font-size:12px;color:#64748b;margin:15px 0 7px;letter-spacing:.4px;font-weight:700}
+#sxcard ol{margin:0;padding-left:19px;font-size:13px}
+#sxcard ol li{margin-bottom:5px;color:#334155}
+#sxcard ul.warn{margin:0;padding-left:17px;font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 9px 9px 26px}
+#sxcard ul.warn li{margin-bottom:3px}
+#sxcard .f{padding:12px 20px 18px;display:flex;gap:8px;justify-content:flex-end}
+#sxcard .f a{padding:6px 14px;border-radius:8px;border:1px solid #cbd5e1;color:#334155;text-decoration:none;font-size:12.5px;font-weight:600}
+#sxcard .f a.p{background:#0f766e;border-color:#0f766e;color:#fff}
+#sxcard .f a:hover{opacity:.88}
+@media(max-width:560px){#sxdk{left:8px;bottom:8px;padding:3px 5px 3px 8px;font-size:11px}#sxdk .nm{display:none}}
+</style>
+<div id="sxdk" data-mod="0">
+  <span class="sxb" id="sxBrand" title="模块说明 / 全链路导航"><i class="dot"></i>Simax1.0</span>
+  <span class="sep"></span>
+  <span class="nm" id="sxName">模块</span>
+  <a class="ar" id="sxPrev" title="上一环">‹</a>
+  <a href="PCO工作台.html" target="_blank" title="返回业务工作台">⌂</a>
+  <a class="ar" id="sxNext" title="下一环">›</a>
+  <span class="sep"></span>
+  <span class="sxb q" id="sxHelp" title="这一环怎么用">?</span>
+</div>
+<div id="sxmask"><div id="sxcard"></div></div>
+<script>
+(function(){
+  var M={"0":{"no":"⌂","name":"业务工作台","file":"PCO工作台.html","up":"全部模块的汇总视图","out":"只读聚合，不写入","steps":["看六个指标卡：服务客户 / 合同额 / 工单完成 / 待双签 / 待开票 / 已开票回款","看八环卡片的「已完成 / 下一步」状态，点「进入 ›」直达该环","看「逻辑校验」9 条红线，异常项会标红并给出应回到哪一环","看「数据台账」确认每个存储键的条数与体积"],"notes":["数据只在本机浏览器，换机前先「备份数据」","八环数据都存在同一域名下，别用无痕模式"]},"1":{"no":"①","name":"勘察风控","file":"PCO勘察风控.html","up":"⓪ 客户档案带入 + 厂区实测","out":"pco_risk_v1","steps":["填客户、厂区、面积、服务频次等基础信息","按 PDCA 逐项过检查表（文件审查 / 外围 / 内部 / 监控装置 / 设施）","对不符合项定风险等级并写改善措施与客户配合事项","点「保存」留存，点「生成报告」输出评估报告"],"notes":["面积是报价成本基数，必须与实测一致","风险等级分关键 / 一般，关键项直接影响方案章节"]},"2":{"no":"②","name":"现场报价","file":"PCO现场报价器.html","up":"① 勘察风控（面积、点位、频次）","out":"pco_quote_v3 / pco_quote_v3_co / pco_quote_v3_name","steps":["点「带入勘察」自动拉面积与点位","填作业频次、人天、药剂耗材与差旅，算出成本","设毛利率出三条线（底价 / 标准 / 目标价），或按客户目标价倒推作业档","点「保存」把本次报价写入台账（下游合同取的就是这条）","需要留报价人/摘要时再点「归档」"],"notes":["终价必须 ≥ 成本，工作台会校验","报价面积与勘察面积不一致会直接告警","「归档」只生成摘要与报价人，真正写入台账的是「保存」"]},"3":{"no":"③","name":"技术方案","file":"PCO方案智能模块.html","up":"① 勘察风控 + ② 报价（参数包）","out":"pco_plan_v1","steps":["点「带入数据」拉客户、面积、风险项与报价参数","选客户类型与审核体系，匹配知识库依据","点「生成八章方案」（顶栏「生成方案」是同一入口）输出 IPM 方案（含点位、频次、药剂、考核）","「导出PDF」交付客户，「暂存」留在本机"],"notes":["方案里的点位与频次必须和报价口径一致，否则毛利会对不上","八章结构固定，缺失章节会提示补齐"]},"4":{"no":"④","name":"合同管理","file":"PCO合同智能模块.html","up":"② 报价终价 + ③ 方案服务内容","out":"pco_contract_v1 / pco_contract_active","steps":["「带入客户档案」一键填甲方名称/地址/联系人/电话（同名客户也会随「带入报价」自动补全）","「带入报价」取终价、面积、频次与签订地点","附件三「从报价单带入设备」：按报价设备明细生成清单，布防区域自动取勘察同类型设备区域","附件四「从勘察带入区域」：区域取自勘察勾选区域与设备布防区，风险等级按区域性质判定，阈值随取值基准填充","在线签署（双方签字）或线下签署（上传盖章扫描件），完成后「进入工单生成」"],"notes":["未签署时工单生成是锁定的","合同期≠12 个月时，年费要按实际月/天折算，工单与工作台用同一套算法","附件三设备数与报价点位不一致时，以报价为准；区域为空说明勘察没录该类型设备"]},"5":{"no":"⑤","name":"工单计划","file":"PCO工单计划.html","up":"④ 已生效合同","out":"pco_workorders_v1 / pco_temp_orders_v1","steps":["读入合同期与频次，自动排出全年服务次数","核对每张工单的日期、服务内容、金额分摊","按需插入临时工单（应急 / 投诉复检）","保存后进入现场施工环节"],"notes":["工单金额合计必须等于合同折算总额，差一分都会在工作台标红","逾期未做的工单会进预警"]},"6":{"no":"⑥","name":"现场施工","file":"PCO现场施工服务工作单.html","up":"⑤ 工单计划（或临时工单）","out":"pco_service_order_v1","steps":["点「接计划工单」带出客户、点位与本次作业内容","填虫害数据（捕获数 / 趋势）、药剂耗材用量、待改善项","上传现场照片（可选）","甲方与作业人员双签后点完成"],"notes":["只有双签的施工单才计入完工，工作台会校验","施工单指向的工单号必须在计划里存在"]},"7":{"no":"⑦","name":"服务报告","file":"PCO报告智能模块.html","up":"① 勘察风控 + ⑥ 施工单","out":"pco_report_v1","steps":["选报告类型（月 / 季 / 年）与期间","系统汇总期间的施工次数、捕获趋势、药剂用量","补写趋势分析与改善建议","导出 PDF 或直接阅读"],"notes":["没有双签施工单时报告数据会为空，先补施工记录","趋势分析必须带上月对比，审核会看"]},"8":{"no":"⑧","name":"开票应收","file":"PCO开票与应收.html","up":"⑥ 已完成（双签）的施工单","out":"pco_invoice_v1 / pco_invoice_v1_rec","steps":["在期次卡片上点「开具发票」，一次带入该期全部已完成工单","填票号、开票日期与金额，点「确认开票并生成应收」","在应收台账点「登记回款」→「确认核销」","看账龄与逾期提醒，导出应收台账交给财务"],"notes":["开票额不应超过已完成工单金额","回款不能超过开票额"]},"9":{"no":"⑨","name":"设施平面图","file":"PCO虫控设施平面图.html","up":"① 勘察风控（区域与风险）","out":"pco_plan_facility_v1 / pco_facility_log_v1","steps":["上传厂区图纸作为底图（或点「示例图」体验）","从图例拖拽设施点位到图上，自动编码","按规则校验间距、覆盖与数量","导出点位清单，供施工与报告引用"],"notes":["点位编码要唯一，重复会拦下","换图后原点位需要重新核销"]},"10":{"no":"◎","name":"全链路验证","file":"PCO全链路贯通验证报告.html","up":"八个模块的真实页面与存储","out":"只读","steps":["逐条看八环是否贯通（数据能否跨模块引用）","看断言明细与失败项","失败项回到对应模块修复后重跑"],"notes":["这份报告是自动化驱动的结果，不是人工填写"]},"11":{"no":"⓪","name":"客户档案","file":"PCO客户信息.html","up":"全链路的起点，客户信息的唯一录入入口","out":"pco_customers_v1","steps":["新增客户：名称 / 联系人 / 地址 / 场所类型 / 面积 / 点位 / 年频次 / 税号","点卡片上的「去勘察 ▶」，勘察页自动带入客户名、地址、面积与场所类型","同名客户会拦下，避免重复建档","「导出备份」复制全部档案 JSON 到剪贴板"],"notes":["客户名称应与合同甲方一致，否则合同校验会告警","删除客户不影响已生成的勘察 / 报价 / 合同数据"]},"12":{"no":"▦","name":"客户看板","file":"PCO客户看板.html","up":"管理员在「客户看板账号管理」预置手机号与绑定项目","out":"只读：云端 pco_docs 快照","steps":["客户用预置手机号 + 短信验证码登录（无口令、无注册）","按绑定项目查看服务计划 / 已完成工单 / 服务报告 / 风险 / 图纸","选周期查看工单完成率、服务次数、风险项的同比与环比","按项目勾选五类资料，逐份下载 PDF 或打包 ZIP"],"notes":["普通员工默认无权限；员工代看需管理员授权且必须选定一个客户账号","看板只读云端快照，绝不写回上游业务数据"]}}, SEQ=[11,1,2,3,4,5,6,9,7,8], CUR=0;
+  var dk=document.getElementById('sxdk');
+  var meta=M[CUR]||{no:'·',name:'模块',file:''};
+  document.getElementById('sxName').textContent=meta.no+' '+meta.name;
+  var i=SEQ.indexOf(CUR);
+  var prevId=(i>0)?SEQ[i-1]:null, nextId=(i>=0&&i<SEQ.length-1)?SEQ[i+1]:null;
+  var pvEl=document.getElementById('sxPrev'), nxEl=document.getElementById('sxNext');
+  if(prevId!==null && M[prevId]){ pvEl.title='上一环：'+M[prevId].name; pvEl.onclick=function(){ location.href=M[prevId].file; }; }
+  else { pvEl.className='ar off'; pvEl.title='已是第一环'; }
+  if(nextId!==null && M[nextId]){ nxEl.title='下一环：'+M[nextId].name; nxEl.onclick=function(){ location.href=M[nextId].file; }; }
+  else { nxEl.className='ar off'; nxEl.title='已是最后一环'; }
+  function render(id){
+    var m=M[id]; if(!m) return;
+    var steps=(m.steps||[]).map(function(s){return '<li>'+s+'</li>';}).join('');
+    var notes=(m.notes||[]).map(function(s){return '<li>'+s+'</li>';}).join('');
+    document.getElementById('sxcard').innerHTML=
+      '<div class="h"><b>'+m.no+' '+m.name+'</b><i>Simax1.0 八环全链路</i><span class="x" id="sxClose">×</span></div>'+
+      '<div class="b">'+
+        '<div class="kv"><span>上游</span><span>'+m.up+'</span></div>'+
+        '<div class="kv"><span>输出</span><span>'+m.out+'</span></div>'+
+        '<h4>怎么用</h4><ol>'+steps+'</ol>'+
+        (notes?'<h4>这条线要守住</h4><ul class="warn">'+notes+'</ul>':'')+
+      '</div>'+
+      '<div class="f"><a href="PCO工作台.html" target="_blank">⌂ 业务工作台</a><a class="p" href="'+m.file+'" target="_blank">打开本模块 ›</a></div>';
+    document.getElementById('sxClose').onclick=close;
+  }
+  function open(id){ render(id||CUR); document.getElementById('sxmask').classList.add('on'); }
+  function close(){ document.getElementById('sxmask').classList.remove('on'); }
+  document.getElementById('sxBrand').onclick=function(){ open(CUR); };
+  document.getElementById('sxHelp').onclick=function(){ open(CUR); };
+  document.getElementById('sxmask').onclick=function(e){ if(e.target===this) close(); };
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') close();
+    if((e.key==='?'||e.key==='/')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))){ open(CUR); }
+  });
+  window.Simax={version:'1.0.0',openGuide:open};
+
+  /* 避让页面底部固定操作栏：否则悬浮导航会压住「暂存 / 保存」等按钮（z-index 更高，点击被吞） */
+  function avoidFootbar(){
+    var h=0;
+    var all=document.body.getElementsByTagName('*');
+    for(var i=0;i<all.length;i++){
+      var el=all[i];
+      if(el===dk||el.id==='sxmask'||el.id==='sxcard') continue;
+      var cs=window.getComputedStyle(el);
+      if(cs.position!=='fixed') continue;
+      if(cs.bottom!=='0px'&&cs.bottom!=='0') continue;
+      var r=el.getBoundingClientRect();
+      if(r.height>24&&r.width>200) h=Math.max(h,r.height);
+    }
+    if(h>0){
+      dk.style.bottom=(h+12)+'px';
+      document.body.style.paddingBottom=(h+52)+'px';
+    }else{
+      dk.style.bottom='';
+    }
+  }
+  avoidFootbar();
+  window.addEventListener('resize',avoidFootbar);
+  setTimeout(avoidFootbar,300);
+})();
+</script>
+<!-- SIMAX-SHELL :end -->
+
+<!-- SIMAX-CLOUD :start -->
+<script src="js/tenant-scope.js?v=20261201a"></script>
+<script src="js/tenant-model.js"></script>
+<script src="js/tenant-data.js"></script>
+<script src="js/simax-cloud.js?v=20261106a"></script>
+<!-- SIMAX-AUTO-SYNC :start -->
+<!-- SIMAX-AUTO-SYNC :end -->
+<!-- SIMAX-CLOUD :end -->
+<!-- SIMAX-AUTH :start -->
+<script src="js/module-catalog.js"></script><script src="js/shared-api.js"></script>
+<script src="js/customer-archive.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  if(window.SimaxCustomerArchive) window.SimaxCustomerArchive.mount({
+    root:'archive-section',customer:'caCustomer',contract:'caContract',from:'caFrom',to:'caTo',
+    kind:'caKind',button:'caQuery',result:'caResult',trace:'caTrace'
+  });
+});
+</script>
+<script src="js/account-forms.js"></script>
+<script src="js/simax-auth.js?v=20261106a"></script>
+<script src="js/worktop-account.js?v=20261106a"></script>
+<script src="js/simax-mobile.js?v=20261106a"></script>
+<!-- 客户看板账号管理依赖：board-data(纯函数) → board-cloud(云端读写) → board-admin(面板)，顺序不可颠倒 -->
+<script src="js/board-data.js"></script>
+
+<script src="js/customer-source.js"></script>
+
+<!-- SIMAX-AUTH :end -->
+<script>
+fetch('/api/status').then(response=>response.ok?response.json():null).then(status=>{
+  const display=document.getElementById('s5ServiceStatus');
+  if(display)display.textContent=status?.shared?'共享服务已连接':'本机模式 · 共享服务未启用';
+}).catch(()=>{document.getElementById('s5ServiceStatus').textContent='共享服务连接失败';});
+</script>
+</body>
+</html>

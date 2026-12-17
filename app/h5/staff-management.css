@@ -1,0 +1,25 @@
+.staff-shell{max-width:1100px;margin:24px auto 64px;padding:0 18px}
+.staff-tabs{margin:12px 0;color:#194663}
+.staff-tabs button[aria-pressed="true"],.staff-primary{background:#08746b!important;color:#fff!important}
+.staff-toolbar,.staff-actions{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.staff-toolbar{padding-bottom:16px}
+.staff-toolbar label{display:grid;gap:5px;flex:0 1 240px}.staff-toolbar label[hidden]{display:none}
+.staff-toolbar input,.staff-toolbar select{min-height:36px}
+.staff-table{width:100%;border-collapse:collapse;text-align:left}
+.staff-table td,.staff-table th{padding:10px;border-bottom:1px solid #dce9ee;vertical-align:top}
+.staff-table th{background:#edf5f7}
+.staff-table caption{text-align:left;margin-bottom:8px}
+.staff-scroll{overflow-x:auto}
+.staff-note{max-width:34ch;overflow-wrap:anywhere;white-space:pre-wrap}
+.staff-dialog{width:min(860px,calc(100vw - 32px));max-height:88vh;overflow:auto;background:white;color:#17354a;border:1px solid #a9d6db;border-radius:14px;padding:20px}
+.staff-dialog::backdrop{background:rgba(11,29,44,.55)}
+.staff-dialog label{display:grid;gap:4px;margin:6px 0}
+.staff-dialog input:not([type="checkbox"]),.staff-dialog textarea{width:100%}
+.staff-dialog fieldset{border:1px solid #dce9ee;border-radius:8px;margin:10px 0}
+.staff-dialog .staff-check{display:inline-flex;flex-direction:row;align-items:center;gap:4px;margin-right:10px}
+.staff-customers{max-height:155px;overflow:auto;padding:4px 0}
+.staff-grant-row{padding:5px 2px;border-bottom:1px solid #dce9ee}
+.staff-grant-row .staff-module{font-weight:700;min-width:100px}
+.staff-dialog .staff-actions{position:sticky;bottom:-20px;background:white;padding:10px 0;border-top:1px solid #dce9ee}
+#staffNotice{color:#095c66;min-height:1.2em}
+.staff-dialog [role="status"]{color:#96521d}

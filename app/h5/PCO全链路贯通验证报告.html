@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script src="js/local-entry.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simax1.0 八环全链路贯通验证报告</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  background:#eef2f6;color:#1e293b;line-height:1.65;font-size:14px}
+.page{max-width:1080px;margin:0 auto;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.08);min-height:100vh}
+.hd{padding:38px 48px 30px;background:linear-gradient(135deg,#0f766e,#115e59);color:#fff}
+.hd h1{font-size:25px;font-weight:700;letter-spacing:.5px;margin-bottom:6px}
+.hd .meta{font-size:12.5px;opacity:.85;line-height:1.9}
+.bd{padding:34px 48px 56px}
+h2{font-size:16px;font-weight:700;margin:34px 0 14px;padding-left:11px;border-left:3px solid #0f766e;
+  display:flex;align-items:center;gap:9px}
+h2:first-child{margin-top:0}
+h2 span{font-size:11.5px;font-weight:500;color:#94a3b8;margin-left:auto;letter-spacing:0}
+h3{font-size:13.5px;font-weight:650;margin:20px 0 8px;color:#0f172a}
+p{margin:8px 0;color:#334155}
+/* 结论 */
+.verdict{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e2e8f0;
+  border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;margin-bottom:6px}
+.vd{background:#fff;padding:17px 16px;text-align:center}
+.vd .n{font-size:26px;font-weight:700;color:#0f766e;font-variant-numeric:tabular-nums;line-height:1.2}
+.vd .n small{font-size:13px;color:#94a3b8;font-weight:500}
+.vd .l{font-size:11.5px;color:#64748b;margin-top:3px}
+.vd.bad .n{color:#dc2626}
+/* 表 */
+table{width:100%;border-collapse:collapse;border:1px solid #e2e8f0;border-radius:9px;
+  overflow:hidden;font-size:12.5px;margin:10px 0}
+th{background:#f8fafc;padding:9px 12px;text-align:left;font-weight:600;color:#64748b;
+  font-size:11.5px;border-bottom:1px solid #e2e8f0;white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.c{text-align:center;font-variant-numeric:tabular-nums}
+.pass{color:#15803d;font-weight:700}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#0f766e;
+  background:#f0fdfa;padding:1px 5px;border-radius:4px}
+.badge{display:inline-block;font-size:10.5px;padding:1px 7px;border-radius:20px;font-weight:600}
+.b-ok{background:#dcfce7;color:#15803d}.b-w{background:#fef3c7;color:#b45309}
+.b-s{background:#f1f5f9;color:#64748b}
+/* 链路 */
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 4px}
+.fn{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;font-size:12px;
+  min-width:104px;text-align:center}
+.fn b{display:block;font-size:12.5px;color:#0f172a;margin-bottom:2px}
+.fn code{font-size:10px;color:#0f766e;background:#fff;padding:0 3px;border-radius:3px}
+.ar{color:#cbd5e1;font-size:15px;font-weight:700}
+/* 问题卡 */
+.issue{border:1px solid #e2e8f0;border-left:3px solid #d97706;border-radius:8px;
+  padding:13px 16px;margin:10px 0;background:#fffdf7}
+.issue.fix{border-left-color:#15803d;background:#fafffe}
+.issue .ih{font-weight:650;font-size:13px;color:#0f172a;display:flex;gap:8px;align-items:center}
+.issue .ih .t{font-size:10.5px;padding:1px 7px;border-radius:20px;background:#fef3c7;color:#b45309;font-weight:600}
+.issue .ih .t.g{background:#dcfce7;color:#15803d}
+.issue .ib{font-size:12.5px;color:#475569;margin-top:5px}
+.issue .ib b{color:#0f172a}
+.risk{border:1px solid #fecaca;background:#fff7f7;border-radius:8px;padding:12px 16px;margin:9px 0;font-size:12.5px}
+.risk b{color:#b91c1c}
+.note{font-size:11.5px;color:#94a3b8;margin-top:6px}
+.ft{margin-top:40px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:11.5px;color:#94a3b8;line-height:1.9}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='36' font-family='-apple-system,Segoe UI,sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="web.css">
+</head>
+<body class="web"><nav class="web-nav" aria-label="业务导航"><a class="web-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span><strong>Simax1.0</strong><small>虫害防制作业系统</small></span></a><div class="web-links"><a href="PCO%E5%B7%A5%E4%BD%9C%E5%8F%B0.html">业务工作台</a><a href="PCO%E5%AE%A2%E6%88%B7%E4%BF%A1%E6%81%AF.html">客户档案</a><a href="PCO%E5%8B%98%E5%AF%9F%E9%A3%8E%E6%8E%A7.html">勘察风控</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%8A%A5%E4%BB%B7%E5%99%A8.html">报价测算</a><a href="PCO%E6%96%B9%E6%A1%88%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">技术方案</a><a href="PCO%E5%90%88%E5%90%8C%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">合同签订</a><a href="PCO%E5%B7%A5%E5%8D%95%E8%AE%A1%E5%88%92.html">工单计划</a><a href="PCO%E7%8E%B0%E5%9C%BA%E6%96%BD%E5%B7%A5%E6%9C%8D%E5%8A%A1%E5%B7%A5%E4%BD%9C%E5%8D%95.html">现场施工</a><a href="PCO%E8%99%AB%E6%8E%A7%E8%AE%BE%E6%96%BD%E5%B9%B3%E9%9D%A2%E5%9B%BE.html">设施平面图</a><a href="PCO%E9%97%AE%E9%A2%98%E6%95%B4%E6%94%B9%E7%AE%A1%E7%90%86.html">问题整改管理</a><a href="PCO%E6%8A%A5%E5%91%8A%E6%99%BA%E8%83%BD%E6%A8%A1%E5%9D%97.html">服务报告</a><a href="PCO%E5%BC%80%E7%A5%A8%E4%B8%8E%E5%BA%94%E6%94%B6.html">开票应收</a><a href="PCO%E5%85%AC%E5%8F%B8%E8%90%A5%E8%BF%90%E7%AE%A1%E7%90%86.html">公司营运管理</a><a href="PCO%E5%AE%A2%E6%88%B7%E7%9C%8B%E6%9D%BF.html">客户看板</a></div></nav>
+<div id="sxaload" style="position:fixed;inset:0;z-index:99999;background:#f4f6f9;display:flex;align-items:center;justify-content:center;flex-direction:column;font:14px/1.6 -apple-system,'PingFang SC',sans-serif;color:#0f766e"><style>@keyframes sxasp{to{transform:rotate(360deg)}}</style><div style="width:34px;height:34px;border:3px solid #cbd5e1;border-top-color:#0f766e;border-radius:50%;animation:sxasp .8s linear infinite;margin-bottom:12px"></div><div id="sxaloadmsg">Simax1.0 加载中…</div></div>
+<script>(function(){var d=document.getElementById('sxaload');function rm(){if(!d)return;var x=d;d=null;x.style.opacity='0';x.style.transition='opacity .25s';setTimeout(function(){if(x.parentNode)x.parentNode.removeChild(x)},280);}window.addEventListener('load',rm);setTimeout(rm,9000);window.addEventListener('error',function(e){if(d&&e&&e.message){var t=document.getElementById('sxaloadmsg');if(t){t.textContent='加载异常：'+e.message;t.style.color='#b45309';}}},true);})();</script>
+
+<div class="page">
+
+<div class="hd">
+  <h1>Simax1.0 八环全链路贯通验证报告</h1>
+  <div class="meta">
+    验证对象：勘察 · 报价 · 方案 · 合同 · 工单 · 施工 · 报告 · 开票（8 个业务模块 + 平面图 + 工作台）<br>
+    验证方式：jsdom 自动化驱动真实页面，逐环操作 → 读本机存储 → 交叉校验；非人工填写<br>
+    验证日期：2026-11-04　｜　数据基线：10 个客户场景（不同面积、合同期、结算周期、审核体系）
+  </div>
+</div>
+
+<div class="bd">
+
+  <h2>一、验证结论</h2>
+  <div class="verdict">
+    <div class="vd"><div class="n">404<small>/404</small></div><div class="l">断言通过</div></div>
+    <div class="vd"><div class="n">8<small>/8</small></div><div class="l">八环真实贯通</div></div>
+    <div class="vd"><div class="n">0</div><div class="l">逻辑异常</div></div>
+    <div class="vd"><div class="n">3</div><div class="l">验证中发现并修复</div></div>
+  </div>
+  <p>全链路在 <b>10 个参数化场景</b>下均一次跑通，数据从勘察一路传递到开票，金额、状态、工单号均可闭环追溯。
+  存在 <b>1 项设计性缺口</b>（报告只保留最后一次暂存，见第五节）与若干容量类风险，已列明但未擅自改动。</p>
+
+  <table>
+    <thead><tr><th>验证套件</th><th class="c">断言数</th><th class="c">通过</th><th>覆盖内容</th></tr></thead>
+    <tbody>
+      <tr><td>八环全链路 E2E</td><td class="c">310</td><td class="c pass">310</td><td>10 场景 × 31 项，逐环数据传递与落盘</td></tr>
+      <tr><td>工作台中枢</td><td class="c">37</td><td class="c pass">37</td><td>空态 / 健康态 / 4 类异常注入 / 入口完整性</td></tr>
+      <tr><td>施工单双签</td><td class="c">20</td><td class="c pass">20</td><td>签署、完工判定、下游拦截</td></tr>
+      <tr><td>临时工单</td><td class="c">18</td><td class="c pass">18</td><td>合同外工单、进开票池</td></tr>
+      <tr><td>编码联动</td><td class="c">12</td><td class="c pass">12</td><td>施工单序号 ↔ 平面图点位</td></tr>
+      <tr><td>点位状态回写</td><td class="c">7</td><td class="c pass">7</td><td>lastSt 核销时间</td></tr>
+    </tbody>
+  </table>
+
+  <h2>二、链路拓扑<span>数据靠本机 localStorage 传递，无导入导出</span></h2>
+  <div class="flow">
+    <div class="fn"><b>勘察风控</b><code>pco_risk_v1</code></div><div class="ar">→</div>
+    <div class="fn"><b>报价测算</b><code>pco_quote_v3</code></div><div class="ar">→</div>
+    <div class="fn"><b>技术方案</b><code>pco_plan_v1</code></div><div class="ar">→</div>
+    <div class="fn"><b>合同签订</b><code>pco_contract_active</code></div><div class="ar">→</div>
+    <div class="fn"><b>工单计划</b><code>pco_workorders_v1</code></div><div class="ar">→</div>
+    <div class="fn"><b>现场施工</b><code>pco_service_order_v1</code></div><div class="ar">→</div>
+    <div class="fn"><b>服务报告</b><code>pco_report_v1</code></div><div class="ar">→</div>
+    <div class="fn"><b>开票应收</b><code>pco_invoice_v1</code></div>
+  </div>
+  <p class="note">旁挂：施工单完工后回写 <span class="mono">pco_facility_log_v1</span> 与平面图点位 <span class="mono">lastSt</span>；
+  临时工单经 <span class="mono">pco_temp_orders_v1</span> 并入开票池。全部 16 个存储键由工作台统一台账化。</p>
+
+  <h2>三、逐环验证明细<span>每轮 31 项 · 10 轮共 310 项 · 全部通过</span></h2>
+  <table>
+    <thead><tr><th style="width:110px">环节</th><th class="c" style="width:52px">项数</th><th>校验点</th></tr></thead>
+    <tbody>
+      <tr><td>① 勘察风控</td><td class="c">1</td><td>存档完整：客户、面积、设备清单落盘</td></tr>
+      <tr><td>② 报价测算</td><td class="c">3</td><td>自动带入勘察客户与面积 · 设备点位数量一致 · 成本与建议价生成</td></tr>
+      <tr><td>③ 技术方案</td><td class="c">6</td><td>带入勘察数据 · 知识库匹配依据 · 八章齐全 · 客户与不符合项唯一性 · 标准出处与验证状态 · 存档</td></tr>
+      <tr><td>④ 合同签订</td><td class="c">3</td><td>带入报价金额 · 条款存档 · 签署后生效解锁（写入 active）</td></tr>
+      <tr><td>⑤ 工单计划</td><td class="c">4</td><td>带入合同（含年费按合同期折算） · 按频次生成排期 · 金额拆分合计等于合同额 · 状态双写</td></tr>
+      <tr><td>⑥ 现场施工</td><td class="c">5</td><td>接单列表 · 带入客户与工单号 · 序号与平面图对齐 · 双签后回写完成 · 存档</td></tr>
+      <tr><td>⑦ 服务报告</td><td class="c">4</td><td>数据源读到勘察与施工单 · 正文可生成 · 含勘察发现与整改追踪 · 暂存落盘</td></tr>
+      <tr><td>⑧ 开票应收</td><td class="c">5</td><td>账期取自合同 · 待开票额等于已完成工单合计 · 列出待开票工单号 · 开票落盘并关联工单 · 生成应收到期日</td></tr>
+    </tbody>
+  </table>
+
+  <h2>四、逻辑一致性校验<span>工作台实时体检 · 实测 8 项通过 1 项跳过</span></h2>
+  <table>
+    <thead><tr><th style="width:150px">校验项</th><th class="c" style="width:70px">结果</th><th>实测值</th></tr></thead>
+    <tbody>
+      <tr><td>勘察面积 = 报价面积</td><td class="c"><span class="badge b-ok">通过</span></td><td>5500 ㎡ 一致（面积不一致会直接放大成本基数错误）</td></tr>
+      <tr><td>报价 ≥ 成本</td><td class="c"><span class="badge b-ok">通过</span></td><td>终价 ¥20,801 ≥ 成本 ¥13,420，毛利 ¥7,381</td></tr>
+      <tr><td>合同额 ≈ 报价终价</td><td class="c"><span class="badge b-ok">通过</span></td><td>¥20,801，偏差 0.00%</td></tr>
+      <tr><td>工单合计 = 合同总额</td><td class="c"><span class="badge b-ok">通过</span></td><td>¥20,801，35 张工单，合计误差 0</td></tr>
+      <tr><td>施工单归属有效工单</td><td class="c"><span class="badge b-ok">通过</span></td><td>1 份施工单均可追溯到工单计划</td></tr>
+      <tr><td>双签才计入完工</td><td class="c"><span class="badge b-ok">通过</span></td><td>1 份已双签，0 份待签未占用完成额度</td></tr>
+      <tr><td>开票 ≤ 已完成工单金额</td><td class="c"><span class="badge b-ok">通过</span></td><td>已开 ¥867 / 完成 ¥867</td></tr>
+      <tr><td>回款 ≤ 开票额</td><td class="c"><span class="badge b-s">跳过</span></td><td>场景中未做回款核销，无数据可比</td></tr>
+      <tr><td>报告有可引用施工记录</td><td class="c"><span class="badge b-ok">通过</span></td><td>1 份双签完工单可引用</td></tr>
+    </tbody>
+  </table>
+  <p class="note">异常注入测试另验 4 组：合同额与工单不符、未双签却标完工、开票超完成额、报价低于成本 —— 均被正确拦截并给出差额。</p>
+
+  <h2>五、验证中发现并修复的问题<span>3 项</span></h2>
+
+  <div class="issue fix">
+    <div class="ih">① 合同金额口径断层 <span class="t g">已修复</span></div>
+    <div class="ib">合同存档只写 <span class="mono">feeYear</span>（<b>年服务费</b>），并非合同期总额；工单模块按合同实际月/天数折算，
+    而新建的工作台若直读 <span class="mono">amount / total / fee</span> 会<b>取空 → 显示 ¥0 并误报「工单合计≠合同额」</b>。
+    已把工单模块的折算算法（整月优先、否则按天）复用到工作台，两处口径统一。<br>
+    <b>影响面</b>：任何按合同金额做统计的新页面都会踩到，属于跨模块隐性依赖。</div>
+  </div>
+
+  <div class="issue fix">
+    <div class="ih">② 导航注入破坏报告模块脚本 <span class="t g">已修复</span></div>
+    <div class="ib">批量给 9 个模块加「返回工作台」入口时，按首个 <span class="mono">&lt;/body&gt;</span> 定位，
+    而报告模块的 PDF 预览代码里存在字符串 <span class="mono">'+buildReportHTML()+\'&lt;/body&gt;&lt;/html&gt;\'</span>，
+    注入点落进了<b>JS 字符串内部</b>，且注入片段含单引号，直接截断字符串 → 报告模块整段脚本失效。<br>
+    <b>修复</b>：改为只匹配文档末尾的 <span class="mono">&lt;/body&gt;</span>，并增加「注入点不得位于 script 内」的前置校验；
+    对所有模块的内联脚本做 <span class="mono">node --check</span> 全量语法回归，0 错误。<br>
+    <b>教训</b>：批量改 HTML 不能只靠字符串替换，必须带上下文约束 + 事后语法验证。</div>
+  </div>
+
+  <div class="issue fix">
+    <div class="ih">③ 报告与开票的落盘环节此前未被验证 <span class="t g">已补</span></div>
+    <div class="ib">原 280 项断言中，⑦报告只验「正文可生成」、⑧开票只验「待开票金额正确」，
+    <b>都没有点击保存</b>——即数据是否真正写入 localStorage 从未被证明。补 3 项：报告暂存落盘、
+    开票落盘并关联工单号、应收到期日生成。断言由 280 提升至 310，全部通过。</div>
+  </div>
+
+  <h2>六、遗留风险<span>已识别，未擅自改动，待决策</span></h2>
+
+  <div class="risk"><b>报告只保留最后一次暂存。</b> <span class="mono">pco_report_v1</span> 存的是<b>单个对象</b>而非列表，
+  每次暂存覆盖上一条。做年度报告时按月份连续出报，历史期次不会留存，也无法回溯比对。
+  建议改为数组并设上限（如 50 条），或明确「报告为即用即出、不留档」的产品定位。</div>
+
+  <div class="risk"><b>容量压力集中在两类数据。</b> 发票影像与手写签名均以 base64 存 localStorage，
+  单条 20—500 KB 不等，浏览器上限约 5 MB。按当前设计，<b>约 10—50 份带影像的发票即可触顶</b>，
+  触顶后保存会失败（已做提示，但不会自动清理）。建议增加「归档导出后清理」入口。</div>
+
+  <div class="risk"><b>跨文件共享依赖浏览器行为。</b> 八个模块靠 <span class="mono">file://</span> 同源共享存储，
+  Chrome / Edge 正常；<b>Safari 与部分国产浏览器会按文件隔离或直接拒绝</b>，表现为「上一环数据带不过来」。
+  对外交付建议统一说明「用 Chrome / Edge 打开」，或走已打包的小程序 / 本地服务方式。</div>
+
+  <div class="risk"><b>工作台只能看到本机数据。</b> 换电脑、换浏览器、清缓存都会表现为「数据全空」。
+  已在工作台提供一键备份 / 恢复，但需要用户主动执行，<b>没有自动备份</b>。</div>
+
+  <h2>七、本次交付</h2>
+  <table>
+    <thead><tr><th style="width:280px">文件</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td><b>PCO工作台.html</b>（新增）</td><td>八环中枢：流程状态灯、六项经营指标、9 项逻辑体检、16 键数据台账、备份恢复</td></tr>
+      <tr><td>9 个业务模块（已更新）</td><td>各页左下角统一「⌂ 工作台」返回入口，可随时回到中枢换环</td></tr>
+      <tr><td>PCO现场施工服务工作单.html</td><td>双签完工判定：双方姓名 + 手写笔迹齐备才算完工，否则不生成 PDF、不推开票</td></tr>
+      <tr><td><b>PCO全链路贯通验证报告.html</b>（本文件）</td><td>验证方法与实测结果留档，可供内部复盘或对外说明</td></tr>
+    </tbody>
+  </table>
+
+  <div class="ft">
+    <b>验证口径说明</b>：所有断言均由自动化脚本在真实页面上执行后读取页面状态与本机存储得出，非静态代码审查结论；
+    「通过」指该场景下行为符合设计预期，不等同于生产环境全量回归。金额类断言采用 ±0.01 元容差。<br>
+    <b>数据基线</b>：10 个客户场景覆盖 3200—22000 ㎡、15 天至 3 个月账期、按月至按年四种结算周期、
+    AIB / BRCGS / FSSC / SQF / IFS / YUM / 沃尔玛七类审核体系。<br>
+    编制：专业 Simax1.0 技术服务团队　｜　生成时间：2026-11-04
+  </div>
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SIMAX-SHELL :start -->
+<style id="simaxShellCss">
+#sxdk{position:fixed;left:14px;bottom:14px;z-index:9990;display:flex;align-items:center;gap:1px;
+  padding:4px 7px 4px 11px;border-radius:26px;background:rgba(15,23,42,.9);color:#fff;
+  font:600 12px/1 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  box-shadow:0 4px 16px rgba(15,23,42,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);user-select:none}
+#sxdk a,#sxdk span.sxb{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:16px;
+  color:#fff;text-decoration:none;cursor:pointer;transition:.15s;white-space:nowrap}
+#sxdk a:hover,#sxdk span.sxb:hover{background:rgba(255,255,255,.15)}
+#sxdk .dot{width:6px;height:6px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 0 3px rgba(45,212,191,.2)}
+#sxdk .nm{color:#cbd5e1;font-weight:500;max-width:108px;overflow:hidden;text-overflow:ellipsis}
+#sxdk .sep{width:1px;height:13px;background:rgba(255,255,255,.18);margin:0 3px}
+#sxdk .ar{opacity:.6;font-weight:700;padding:4px 6px;border-radius:14px}
+#sxdk .ar:hover{opacity:1}
+#sxdk .ar.off{opacity:.18;pointer-events:none}
+#sxdk .q{font-weight:700;color:#5eead4}
+#sxmask{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9998;display:none;align-items:center;justify-content:center;padding:18px}
+#sxmask.on{display:flex}
+#sxcard{background:#fff;border-radius:14px;max-width:660px;width:100%;max-height:86vh;overflow:auto;
+  box-shadow:0 24px 60px rgba(15,23,42,.35);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#1e293b}
+#sxcard .h{padding:18px 20px 12px;border-bottom:1px solid #eef2f6;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+#sxcard .h b{font-size:16px}
+#sxcard .h i{font-style:normal;font-size:11px;font-weight:700;color:#0f766e;background:#ccfbf1;padding:2px 7px;border-radius:20px}
+#sxcard .h .x{margin-left:auto;cursor:pointer;color:#94a3b8;font-size:18px;line-height:1;padding:0 3px}
+#sxcard .h .x:hover{color:#0f172a}
+#sxcard .b{padding:14px 20px 4px}
+#sxcard .kv{display:flex;gap:8px;font-size:12.5px;margin-bottom:7px}
+#sxcard .kv span:first-child{color:#94a3b8;flex:0 0 52px}
+#sxcard .kv span:last-child{color:#334155}
+#sxcard h4{font-size:12px;color:#64748b;margin:15px 0 7px;letter-spacing:.4px;font-weight:700}
+#sxcard ol{margin:0;padding-left:19px;font-size:13px}
+#sxcard ol li{margin-bottom:5px;color:#334155}
+#sxcard ul.warn{margin:0;padding-left:17px;font-size:12.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:9px 9px 9px 26px}
+#sxcard ul.warn li{margin-bottom:3px}
+#sxcard .f{padding:12px 20px 18px;display:flex;gap:8px;justify-content:flex-end}
+#sxcard .f a{padding:6px 14px;border-radius:8px;border:1px solid #cbd5e1;color:#334155;text-decoration:none;font-size:12.5px;font-weight:600}
+#sxcard .f a.p{background:#0f766e;border-color:#0f766e;color:#fff}
+#sxcard .f a:hover{opacity:.88}
+@media(max-width:560px){#sxdk{left:8px;bottom:8px;padding:3px 5px 3px 8px;font-size:11px}#sxdk .nm{display:none}}
+</style>
+<div id="sxdk" data-mod="10">
+  <span class="sxb" id="sxBrand" title="模块说明 / 全链路导航"><i class="dot"></i>Simax1.0</span>
+  <span class="sep"></span>
+  <span class="nm" id="sxName">模块</span>
+  <a class="ar" id="sxPrev" title="上一环">‹</a>
+  <a href="PCO工作台.html" target="_blank" title="返回业务工作台">⌂</a>
+  <a class="ar" id="sxNext" title="下一环">›</a>
+  <span class="sep"></span>
+  <span class="sxb q" id="sxHelp" title="这一环怎么用">?</span>
+</div>
+<div id="sxmask"><div id="sxcard"></div></div>
+<script>
+(function(){
+  var M={"0":{"no":"⌂","name":"业务工作台","file":"PCO工作台.html","up":"全部模块的汇总视图","out":"只读聚合，不写入","steps":["看六个指标卡：服务客户 / 合同额 / 工单完成 / 待双签 / 待开票 / 已开票回款","看八环卡片的「已完成 / 下一步」状态，点「进入 ›」直达该环","看「逻辑校验」9 条红线，异常项会标红并给出应回到哪一环","看「数据台账」确认每个存储键的条数与体积"],"notes":["数据只在本机浏览器，换机前先「备份数据」","八环数据都存在同一域名下，别用无痕模式"]},"1":{"no":"①","name":"勘察风控","file":"PCO勘察风控.html","up":"⓪ 客户档案带入 + 厂区实测","out":"pco_risk_v1","steps":["填客户、厂区、面积、服务频次等基础信息","按 PDCA 逐项过检查表（文件审查 / 外围 / 内部 / 监控装置 / 设施）","对不符合项定风险等级并写改善措施与客户配合事项","点「保存」留存，点「生成报告」输出评估报告"],"notes":["面积是报价成本基数，必须与实测一致","风险等级分关键 / 一般，关键项直接影响方案章节"]},"2":{"no":"②","name":"现场报价","file":"PCO现场报价器.html","up":"① 勘察风控（面积、点位、频次）","out":"pco_quote_v3 / pco_quote_v3_co / pco_quote_v3_name","steps":["点「带入勘察」自动拉面积与点位","填作业频次、人天、药剂耗材与差旅，算出成本","设毛利率出三条线（底价 / 标准 / 目标价），或按客户目标价倒推作业档","点「保存」把本次报价写入台账（下游合同取的就是这条）","需要留报价人/摘要时再点「归档」"],"notes":["终价必须 ≥ 成本，工作台会校验","报价面积与勘察面积不一致会直接告警","「归档」只生成摘要与报价人，真正写入台账的是「保存」"]},"3":{"no":"③","name":"技术方案","file":"PCO方案智能模块.html","up":"① 勘察风控 + ② 报价（参数包）","out":"pco_plan_v1","steps":["点「带入数据」拉客户、面积、风险项与报价参数","选客户类型与审核体系，匹配知识库依据","点「生成八章方案」（顶栏「生成方案」是同一入口）输出 IPM 方案（含点位、频次、药剂、考核）","「导出PDF」交付客户，「暂存」留在本机"],"notes":["方案里的点位与频次必须和报价口径一致，否则毛利会对不上","八章结构固定，缺失章节会提示补齐"]},"4":{"no":"④","name":"合同管理","file":"PCO合同智能模块.html","up":"② 报价终价 + ③ 方案服务内容","out":"pco_contract_v1 / pco_contract_active","steps":["「带入客户档案」一键填甲方名称/地址/联系人/电话（同名客户也会随「带入报价」自动补全）","「带入报价」取终价、面积、频次与签订地点","附件三「从报价单带入设备」：按报价设备明细生成清单，布防区域自动取勘察同类型设备区域","附件四「从勘察带入区域」：区域取自勘察勾选区域与设备布防区，风险等级按区域性质判定，阈值随取值基准填充","在线签署（双方签字）或线下签署（上传盖章扫描件），完成后「进入工单生成」"],"notes":["未签署时工单生成是锁定的","合同期≠12 个月时，年费要按实际月/天折算，工单与工作台用同一套算法","附件三设备数与报价点位不一致时，以报价为准；区域为空说明勘察没录该类型设备"]},"5":{"no":"⑤","name":"工单计划","file":"PCO工单计划.html","up":"④ 已生效合同","out":"pco_workorders_v1 / pco_temp_orders_v1","steps":["读入合同期与频次，自动排出全年服务次数","核对每张工单的日期、服务内容、金额分摊","按需插入临时工单（应急 / 投诉复检）","保存后进入现场施工环节"],"notes":["工单金额合计必须等于合同折算总额，差一分都会在工作台标红","逾期未做的工单会进预警"]},"6":{"no":"⑥","name":"现场施工","file":"PCO现场施工服务工作单.html","up":"⑤ 工单计划（或临时工单）","out":"pco_service_order_v1","steps":["点「接计划工单」带出客户、点位与本次作业内容","填虫害数据（捕获数 / 趋势）、药剂耗材用量、待改善项","上传现场照片（可选）","甲方与作业人员双签后点完成"],"notes":["只有双签的施工单才计入完工，工作台会校验","施工单指向的工单号必须在计划里存在"]},"7":{"no":"⑦","name":"服务报告","file":"PCO报告智能模块.html","up":"① 勘察风控 + ⑥ 施工单","out":"pco_report_v1","steps":["选报告类型（月 / 季 / 年）与期间","系统汇总期间的施工次数、捕获趋势、药剂用量","补写趋势分析与改善建议","导出 PDF 或直接阅读"],"notes":["没有双签施工单时报告数据会为空，先补施工记录","趋势分析必须带上月对比，审核会看"]},"8":{"no":"⑧","name":"开票应收","file":"PCO开票与应收.html","up":"⑥ 已完成（双签）的施工单","out":"pco_invoice_v1 / pco_invoice_v1_rec","steps":["在期次卡片上点「开具发票」，一次带入该期全部已完成工单","填票号、开票日期与金额，点「确认开票并生成应收」","在应收台账点「登记回款」→「确认核销」","看账龄与逾期提醒，导出应收台账交给财务"],"notes":["开票额不应超过已完成工单金额","回款不能超过开票额"]},"9":{"no":"⑨","name":"设施平面图","file":"PCO虫控设施平面图.html","up":"① 勘察风控（区域与风险）","out":"pco_plan_facility_v1 / pco_facility_log_v1","steps":["上传厂区图纸作为底图（或点「示例图」体验）","从图例拖拽设施点位到图上，自动编码","按规则校验间距、覆盖与数量","导出点位清单，供施工与报告引用"],"notes":["点位编码要唯一，重复会拦下","换图后原点位需要重新核销"]},"10":{"no":"◎","name":"全链路验证","file":"PCO全链路贯通验证报告.html","up":"八个模块的真实页面与存储","out":"只读","steps":["逐条看八环是否贯通（数据能否跨模块引用）","看断言明细与失败项","失败项回到对应模块修复后重跑"],"notes":["这份报告是自动化驱动的结果，不是人工填写"]},"11":{"no":"⓪","name":"客户档案","file":"PCO客户信息.html","up":"全链路的起点，客户信息的唯一录入入口","out":"pco_customers_v1","steps":["新增客户：名称 / 联系人 / 地址 / 场所类型 / 面积 / 点位 / 年频次 / 税号","点卡片上的「去勘察 ▶」，勘察页自动带入客户名、地址、面积与场所类型","同名客户会拦下，避免重复建档","「导出备份」复制全部档案 JSON 到剪贴板"],"notes":["客户名称应与合同甲方一致，否则合同校验会告警","删除客户不影响已生成的勘察 / 报价 / 合同数据"]}}, SEQ=[11,1,2,3,4,5,6,9,7,8], CUR=10;
+  var dk=document.getElementById('sxdk');
+  var meta=M[CUR]||{no:'·',name:'模块',file:''};
+  document.getElementById('sxName').textContent=meta.no+' '+meta.name;
+  var i=SEQ.indexOf(CUR);
+  var prevId=(i>0)?SEQ[i-1]:null, nextId=(i>=0&&i<SEQ.length-1)?SEQ[i+1]:null;
+  var pvEl=document.getElementById('sxPrev'), nxEl=document.getElementById('sxNext');
+  if(prevId!==null && M[prevId]){ pvEl.title='上一环：'+M[prevId].name; pvEl.onclick=function(){ location.href=M[prevId].file; }; }
+  else { pvEl.className='ar off'; pvEl.title='已是第一环'; }
+  if(nextId!==null && M[nextId]){ nxEl.title='下一环：'+M[nextId].name; nxEl.onclick=function(){ location.href=M[nextId].file; }; }
+  else { nxEl.className='ar off'; nxEl.title='已是最后一环'; }
+  function render(id){
+    var m=M[id]; if(!m) return;
+    var steps=(m.steps||[]).map(function(s){return '<li>'+s+'</li>';}).join('');
+    var notes=(m.notes||[]).map(function(s){return '<li>'+s+'</li>';}).join('');
+    document.getElementById('sxcard').innerHTML=
+      '<div class="h"><b>'+m.no+' '+m.name+'</b><i>Simax1.0 八环全链路</i><span class="x" id="sxClose">×</span></div>'+
+      '<div class="b">'+
+        '<div class="kv"><span>上游</span><span>'+m.up+'</span></div>'+
+        '<div class="kv"><span>输出</span><span>'+m.out+'</span></div>'+
+        '<h4>怎么用</h4><ol>'+steps+'</ol>'+
+        (notes?'<h4>这条线要守住</h4><ul class="warn">'+notes+'</ul>':'')+
+      '</div>'+
+      '<div class="f"><a href="PCO工作台.html" target="_blank">⌂ 业务工作台</a><a class="p" href="'+m.file+'" target="_blank">打开本模块 ›</a></div>';
+    document.getElementById('sxClose').onclick=close;
+  }
+  function open(id){ render(id||CUR); document.getElementById('sxmask').classList.add('on'); }
+  function close(){ document.getElementById('sxmask').classList.remove('on'); }
+  document.getElementById('sxBrand').onclick=function(){ open(CUR); };
+  document.getElementById('sxHelp').onclick=function(){ open(CUR); };
+  document.getElementById('sxmask').onclick=function(e){ if(e.target===this) close(); };
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape') close();
+    if((e.key==='?'||e.key==='/')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||''))){ open(CUR); }
+  });
+  window.Simax={version:'1.0.0',openGuide:open};
+
+  /* 避让页面底部固定操作栏：否则悬浮导航会压住「暂存 / 保存」等按钮（z-index 更高，点击被吞） */
+  function avoidFootbar(){
+    var h=0;
+    var all=document.body.getElementsByTagName('*');
+    for(var i=0;i<all.length;i++){
+      var el=all[i];
+      if(el===dk||el.id==='sxmask'||el.id==='sxcard') continue;
+      var cs=window.getComputedStyle(el);
+      if(cs.position!=='fixed') continue;
+      if(cs.bottom!=='0px'&&cs.bottom!=='0') continue;
+      var r=el.getBoundingClientRect();
+      if(r.height>24&&r.width>200) h=Math.max(h,r.height);
+    }
+    if(h>0){
+      dk.style.bottom=(h+12)+'px';
+      document.body.style.paddingBottom=(h+52)+'px';
+    }else{
+      dk.style.bottom='';
+    }
+  }
+  avoidFootbar();
+  window.addEventListener('resize',avoidFootbar);
+  setTimeout(avoidFootbar,300);
+})();
+</script>
+<!-- SIMAX-SHELL :end -->
+
+<!-- SIMAX-CLOUD :start -->
+<script src="js/plan-schema.js?v=20261116a"></script>
+<script>if (!window.PlanSchema || typeof window.PlanSchema.serializeV2 !== 'function') { throw new Error('PlanSchema 加载失败：请确认 js/plan-schema.js 已同步且与 shared 源同版本'); }</script>
+<script src="js/tenant-scope.js?v=20261201a"></script>
+<script src="js/tenant-model.js"></script>
+<script src="js/tenant-data.js"></script>
+<script src="js/simax-cloud.js?v=20261106a"></script>
+<!-- SIMAX-AUTO-SYNC :start -->
+<!-- SIMAX-AUTO-SYNC :end -->
+<!-- SIMAX-CLOUD :end -->
+<!-- SIMAX-AUTH :start -->
+<script src="js/module-catalog.js"></script><script src="js/shared-api.js"></script>
+<script src="js/account-forms.js"></script>
+<script src="js/simax-auth.js?v=20261106a"></script>
+<script src="js/auth-guard.js?v=20261106a" data-module="verify"></script>
+<script src="js/simax-mobile.js?v=20261106a"></script>
+<!-- SIMAX-AUTH :end -->
+</body>
+</html>

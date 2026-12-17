@@ -1,0 +1,48 @@
+.backup-page {background:#edf4f9;color:#182f48}
+.bk-shell {width:min(1280px,calc(100% - 32px));margin:0 auto 26px}
+.bk-shell h1 {margin:8px 0 16px}
+.bk-shell h2,.backup-page dialog h2 {font-size:1.17rem;margin:0 0 12px}
+.bk-metrics,.bk-columns,.bk-settings-grid {display:grid;gap:14px}
+.bk-metrics {grid-template-columns:repeat(4,minmax(0,1fr))}
+.bk-columns,.bk-settings-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.bk-shell .s5-card {min-width:0;border-color:#cfdee9;padding:18px}
+.bk-metrics span,.bk-muted {color:#506579;font-size:.9rem}
+.bk-metrics strong {display:block;margin-top:7px;font-size:1.17rem;overflow-wrap:anywhere}
+.bk-muted {line-height:1.6;overflow-wrap:anywhere}
+.bk-notice:empty {display:none}
+.bk-notice,.bk-warning {padding:10px 12px;border-radius:8px;background:#e1f4ee}
+.bk-warning,.bk-error {color:#9a202b}
+.bk-warning,.bk-notice.bk-error {background:#fbe8e6}
+.bk-ok {color:#12694f}
+.bk-shell label,.backup-page dialog label {display:block;margin:8px 0}
+.bk-shell input:not([type=checkbox]):not([type=file]),.bk-shell select,.backup-page dialog input:not([type=checkbox]){display:block;width:100%;max-width:100%;margin-top:4px}
+.bk-shell input[type=checkbox],.backup-page dialog input[type=checkbox] {width:auto;margin-right:6px;accent-color:#087467}
+.backup-page .bk-primary {background:#087467;color:white;border-color:#087467}
+.backup-page button:disabled {opacity:.55;cursor:wait}
+.bk-section-head,.bk-actions {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bk-section-head {justify-content:space-between;margin-bottom:10px}
+.bk-section-head h2 {margin:0}
+.bk-table-wrap {overflow-x:auto}
+.bk-table-wrap table {border-collapse:collapse;width:100%;min-width:900px}
+.bk-table-wrap th,.bk-table-wrap td {padding:9px 8px;border-bottom:1px solid #dce7ee;text-align:left;vertical-align:top;font-size:.875rem}
+.bk-table-wrap th {background:#edf5f9}
+.bk-table-wrap td:nth-child(2) {white-space:nowrap}
+.bk-table-wrap td:first-child {max-width:210px;overflow-wrap:anywhere}
+.bk-actions button,.bk-actions a {white-space:nowrap}
+.bk-actions a[aria-disabled=true] {opacity:.5;pointer-events:none}
+.bk-progress-list {padding-left:22px;line-height:1.55}
+.bk-restoration {padding:8px 0;border-bottom:1px solid #dce7ee;overflow-wrap:anywhere}
+.backup-page dialog {width:min(560px,calc(100% - 24px));max-height:90vh;overflow:auto;border:1px solid #cbdcea;border-radius:14px;padding:20px;color:#182f48}
+.backup-page dialog::backdrop {background:#13283d99}
+.backup-page dialog dl {display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.backup-page dialog dd {margin:0;overflow-wrap:anywhere}
+.bk-date-code {user-select:all;overflow-wrap:anywhere}
+@media(max-width:760px) {
+  .bk-shell {width:calc(100% - 24px)}
+  .bk-metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bk-columns {grid-template-columns:1fr;gap:2px}
+  .bk-shell .s5-card {padding:12px}
+  .bk-metrics strong {font-size:1rem}
+  .bk-actions {align-items:flex-start;flex-direction:column}
+  .bk-shell .bk-primary,.backup-page dialog button {min-height:42px}
+}

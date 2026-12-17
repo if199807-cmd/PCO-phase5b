@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>邮件发送记录 · Simax</title>
+<link rel="stylesheet" href="web.css"><link rel="stylesheet" href="stage5.css">
+</head>
+<body class="stage5-patrol">
+<header class="s5-patrol-header">
+  <a class="s5-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span>Simax 1.0</span></a>
+  <a class="s5-button" href="PCO公司营运管理.html">返回营运管理</a>
+</header>
+<main class="s5-patrol-main">
+  <h1>邮件发送记录</h1>
+  <p id="mailStatus" class="s5-message">正在读取邮件服务状态…</p>
+  <section class="s5-card">
+    <div class="s5-grid">
+      <label>客户<select id="customer"></select></label>
+      <label>状态<select id="status"><option value="">全部</option><option>模拟发送完成</option><option>邮件服务器已接收</option><option>部分收件人被拒绝</option><option>发送失败</option><option>发送结果未知</option><option>发送中</option></select></label>
+      <label>开始<input id="from" type="date"></label>
+      <label>结束<input id="to" type="date"></label>
+    </div>
+    <button id="reload" class="s5-primary" type="button">查询</button>
+  </section>
+  <section class="s5-card"><div class="issue-table"><table><thead><tr><th>客户</th><th>主题</th><th>收件人</th><th>附件</th><th>版本</th><th>发送人</th><th>时间</th><th>状态</th><th></th></tr></thead><tbody id="rows"></tbody></table></div></section>
+  <dialog id="detail"></dialog>
+</main>
+<script src="js/shared-api.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+function cell(row,value){const td=document.createElement('td');td.textContent=value==null?'':String(value);row.append(td);}
+async function load(){
+  const status=await SimaxShared.request('mail-status');
+  $('mailStatus').textContent=status.enabled?(status.mode==='mock'?'邮件服务为模拟发送，不会发给真实客户。发件邮箱 '+status.from:'邮件服务已配置。发件邮箱 '+status.from+'。服务器接收不等于客户已阅读。'):'邮件未配置。发件邮箱 '+(status.from||'sxico@xicopco.cn')+'。原有业务可以继续使用。';
+  const query=new URLSearchParams({customerId:$('customer').value||''});
+  if($('status').value)query.set('status',$('status').value);
+  if($('from').value)query.set('from',$('from').value);
+  if($('to').value)query.set('to',$('to').value);
+  const result=await SimaxShared.request('mail-dispatches?'+query);
+  $('rows').replaceChildren(...result.dispatches.map(item=>{
+    const tr=document.createElement('tr');
+    [item.customerName,item.subject,(item.to||[]).join(', '),item.filename,'V'+item.archiveVersion,item.createdByName,item.finishedAt||item.createdAt,item.status].forEach(value=>cell(tr,value));
+    const action=document.createElement('td');
+    const open=document.createElement('button');open.type='button';open.textContent='详情';
+    open.onclick=()=>show(item.id);action.append(open);tr.append(action);return tr;
+  }));
+}
+async function show(id){
+  const item=await SimaxShared.request('mail-dispatches/'+encodeURIComponent(id));
+  const box=$('detail');box.replaceChildren();
+  const title=document.createElement('h2');title.textContent=item.subject||'发送详情';box.append(title);
+  for(const [label,value] of [['状态',item.status],['运行模式',item.mailMode],['收件人',(item.to||[]).join(', ')],['实际投递',(item.actualTo||[]).join(', ')],['测试重定向',item.redirectedToTest?'已改投到测试地址':'未改投'],['已接收',(item.accepted||[]).join(', ')],['被拒绝',(item.rejected||[]).join(', ')],['失败原因',item.failureReason||''],['核实说明',item.verifyNote||''],['附件',item.filename],['版本',item.archiveVersion],['摘要',item.pdfDigest]]){
+    const p=document.createElement('p');p.textContent=label+'：'+(value||'—');box.append(p);
+  }
+  const pdf=document.createElement('a');pdf.href='/api/files/'+encodeURIComponent(item.fileId)+'?inline=1';pdf.textContent='查看正式 PDF';pdf.target='_blank';box.append(pdf);
+  const message=document.createElement('p');
+  if(item.status==='发送失败'){
+    const retry=document.createElement('button');retry.type='button';retry.textContent='重新发送失败任务';
+    retry.onclick=async()=>{
+      if(retry.disabled)return;
+      retry.dataset.key=retry.dataset.key||crypto.randomUUID();
+      retry.disabled=true;
+      try{await SimaxShared.request('mail-dispatches/'+encodeURIComponent(id)+'/retry',{method:'POST',key:retry.dataset.key,data:{}});message.textContent='已重新提交。';await load();}
+      catch(error){
+        try{const found=await SimaxShared.request('mail-dispatches?requestKey='+encodeURIComponent(retry.dataset.key));if(found.dispatches&&found.dispatches[0]){message.textContent=found.dispatches[0].status;return;}}catch{}
+        retry.disabled=false;message.textContent=error.message;
+      }
+    };
+    box.append(retry);
+  }
+  if(item.status==='发送结果未知'){
+    const note=document.createElement('textarea');
+    const verify=document.createElement('button');verify.type='button';verify.textContent='登记人工核实';
+    verify.onclick=async()=>{try{await SimaxShared.request('mail-dispatches/'+encodeURIComponent(id)+'/verify',{method:'POST',data:{note:note.value}});message.textContent='已记录核实，没有自动重发。';}catch(error){message.textContent=error.message;}};
+    box.append(note,verify);
+  }
+  if(['模拟发送完成','邮件服务器已接收','部分收件人被拒绝'].includes(item.status)){
+    const again=document.createElement('button');again.type='button';again.textContent='确认后再次发送';
+    again.onclick=async()=>{
+      if(again.disabled)return;
+      if(!confirm('这将新发一封邮件，不会覆盖原记录。'))return;
+      again.dataset.key=again.dataset.key||crypto.randomUUID();
+      again.disabled=true;
+      try{await SimaxShared.request('mail-dispatches/'+encodeURIComponent(id)+'/resend',{method:'POST',key:again.dataset.key,data:{confirmResend:true}});message.textContent='已创建新的发送记录。';await load();}
+      catch(error){again.disabled=false;message.textContent=error.message;}
+    };
+    box.append(again);
+  }
+  box.append(message);
+  const close=document.createElement('button');close.type='button';close.textContent='关闭';close.onclick=()=>box.close();box.append(close);
+  box.showModal();
+}
+async function boot(){
+  const customers=await SimaxShared.request('customers');
+  $('customer').replaceChildren(new Option('全部授权客户',''),...customers.map(row=>new Option(row.name,row.id)));
+  $('reload').onclick=()=>load().catch(error=>{$('mailStatus').textContent=error.message;});
+  await load();
+}
+boot().catch(error=>{$('mailStatus').textContent=error.message||'请先登录。';});
+</script>
+</body>
+</html>

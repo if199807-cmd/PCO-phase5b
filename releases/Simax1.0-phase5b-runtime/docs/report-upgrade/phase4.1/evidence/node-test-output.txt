@@ -1,0 +1,56 @@
+✔ shared employee accounts enforce approval, authorization, audit and session revocation (2435.4588ms)
+✔ administrator backs up, verifies, downloads and restores linked business records and attachments (5288.1534ms)
+备份任务失败 backup_20261216_092229_303cd618d0e9 C:\Users\qianwang\AppData\Local\Temp\simax-r6-schedule-jrVK5q\storage：类型不正确或为链接
+备份任务失败 backup_20261216_092229_597a1a632f4b 磁盘剩余空间不足
+✔ scheduler catches up once per local date, preserves settings and records disk/path failures (362.7419ms)
+✔ a killed backup process is recorded and the earlier verified backup remains available (908.3522ms)
+✔ startup rolls back when the restore process dies at original-parked (789.5921ms)
+✔ startup rolls back when the restore process dies at candidate-installed (854.1715ms)
+✔ dosage models use confirmed inputs and do not invent a result (1.6932ms)
+✔ inspection tasks keep unfinished facilities first and stable within each group (11.237ms)
+✔ bait linkage, inspection status and survey signatures stay on the shared record (364.4318ms)
+✔ existing SQLite identities and sessions remain scoped to their deployment and legacy partition (354.6604ms)
+✔ drawing publication and deletion use the actual SQLite database (824.1426ms)
+✔ defense line labels and missing history stay distinct (8.6508ms)
+✔ facility as-of uses revision when current update is after the observation date (20.6213ms)
+✔ old inspections without context fall back to the task snapshot and mark date source (0.5367ms)
+✔ uncertain facility restore uses the task snapshot and does not invent a defense line (0.7717ms)
+✔ label origin classifies public IP, domain, and private addresses (1.4405ms)
+✔ label API keeps facility tokens and separates test labels from official labels (263.1305ms)
+✔ Test A: monthly capture sums independent visits and ignores superseded revisions (1.3475ms)
+✔ Test B: bait theft counts unique facilityId, not visit count (1.1477ms)
+✔ Test C: rodent denominator excludes bait stations; rate is recommended only (0.9962ms)
+✔ Test D: improvement rate uses unique tracked issues and is not 100% when empty (0.9815ms)
+✔ Test E: formal reports drop unfinished work orders; internal keeps submitted rows (0.3362ms)
+✔ phase 1 defense lines, inspection snapshots, dates, history and isolation (887.5415ms)
+✔ phase 1 data can support confirmed statistics rules A B C E (595.1054ms)
+✔ phase 1A supplement: employee chain, seal rules, workorder locks, idempotency (1189.3693ms)
+✔ phase 1A customer grant, signed contracts and workorder links (1573.7672ms)
+✔ phase 1B final: freq parse, license lock, seal submit with grant (1328.6929ms)
+✔ phase 1B: survey freq merge, seal submit-only, file integrity, legacy-import (1026.0901ms)
+✔ phase 2 monitoring stats T01-T13 (1368.3526ms)
+✔ phase 2.1 denominator, trend, empty values and draft date (839.5335ms)
+✔ phase 2A closeout F01-F05: seal identity, snapshots, idempotency, cache, upstream ids (463.4407ms)
+✔ phase 2A: shared service-units, customer link, permissions, contract snapshot protection (1028.4707ms)
+✔ phase 2A supplement: relations ACL, seal snapshot, version, no local fallback (1514.2005ms)
+✔ phase 2B closeout F01-F18: versions, drafts, quote rules, digest, conflict, chain, files (1403.8329ms)
+✔ phase 2B: shared surveys, quotes, proposals, frozen versions, ACL (1415.9743ms)
+✔ phase 3 issue remediation T01-T15 (1839.2164ms)
+✔ phase 3: contract workorders inspections service-records reports (1473.6069ms)
+✔ phase 3.5 issue follow-up T01-T04 and close permission (786.7998ms)
+✔ phase 3.5 mock mail T07-T17 (1246.5721ms)
+✔ phase 4 report totals, versions, mail result and permissions (4194.6115ms)
+✔ phase 4: customer archive history trace timeline report sources (1586.396ms)
+✔ phase 4.1 report permissions, versions, charts and pdf (2748.3809ms)
+✔ phase 4.1 font self check rejects collection fonts (10.324ms)
+✔ phase 5: finance materials archive acl migration (1675.7394ms)
+✔ rc1 helpers: invoice no, tax split, due dates, term 0 (5.4158ms)
+✔ rc1: unique invoice, attachment, contract finance, materials, payments (1570.1696ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 46
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8438.5939

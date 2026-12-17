@@ -1,0 +1,24 @@
+{
+  "customerId": "663e13e2-5976-4401-b561-bb8db63477dc",
+  "facilityId": "9aba8a9a968b38df2dd6eebe7b23a04cc0726666d61940bb52f061c88eafef05",
+  "qrToken": "_GAFk_eRuiQWnx11Wtft8-KDj7uW207a",
+  "orderId": "1f655827-76dd-4c4f-8a2b-9ba5dfc9e6b1",
+  "historySample": {
+    "facilityId": "9aba8a9a968b38df2dd6eebe7b23a04cc0726666d61940bb52f061c88eafef05",
+    "workorderId": "1f655827-76dd-4c4f-8a2b-9ba5dfc9e6b1",
+    "observedOn": "2026-11-28",
+    "dateSource": "observedOn",
+    "historicalDefenseLine": "outer",
+    "historicalDefenseLineLabel": "第一道防线（建筑外环境）",
+    "counts": {
+      "苍蝇": 30,
+      "蚊子": 0,
+      "绿化飞虫": 0,
+      "仓储害虫": 0,
+      "卫生性飞虫": 0,
+      "其他": 0
+    },
+    "version": 1
+  },
+  "errors": []
+}

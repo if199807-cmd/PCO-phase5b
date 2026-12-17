@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>问题整改管理 · Simax</title>
+<link rel="stylesheet" href="web.css"><link rel="stylesheet" href="stage5.css">
+<style>
+  .issue-table{overflow:auto} table{width:max-content;min-width:100%;border-collapse:collapse}
+  th,td{border-bottom:1px solid #d7e3ea;padding:8px;text-align:left;font-size:13px;white-space:nowrap}
+  .risk-高{color:#b91c1c;font-weight:700}.risk-中{color:#b45309}.risk-低{color:#0f766e}
+  dialog{width:min(720px,96vw);border:0;border-radius:12px;padding:16px}
+  dialog::backdrop{background:rgba(15,35,55,.45)}
+  textarea,input,select{width:100%}
+  .photos img{width:120px;height:90px;object-fit:cover;margin:4px}
+  @media(max-width:720px){.s5-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="stage5-patrol">
+<header class="s5-patrol-header">
+  <a class="s5-brand" href="PCO工作台.html"><img src="assets/xico-mark.png" alt=""><span>Simax 1.0</span></a>
+  <div class="s5-inline"><a class="s5-button" id="backToService" href="PCO现场施工服务工作单.html" hidden>返回施工单</a><a class="s5-button" href="PCO现场施工服务工作单.html">现场施工</a><a class="s5-button" href="PCO工作台.html">返回工作台</a></div>
+</header>
+<main class="s5-patrol-main">
+  <div class="s5-page-title"><div><h1>问题整改管理</h1><p>问题保存在共享服务器。关闭本页不会改变问题状态。</p></div></div>
+  <p id="status" class="s5-message" role="status">正在连接共享服务…</p>
+  <section class="s5-card">
+    <div class="s5-grid s5-scope">
+      <label>客户<select id="customer"></select></label>
+      <label>合同<select id="contract"><option value="">全部合同</option></select></label>
+      <label>状态<select id="bucket"><option value="">全部问题</option><option value="open">待整改及待复查</option><option value="improved">已改善</option><option value="recurred">复发问题</option></select></label>
+      <label>风险<select id="risk"><option value="">全部</option><option>高</option><option>中</option><option>低</option></select></label>
+      <label>类型<select id="category"><option value="">全部类型</option></select></label>
+      <label>责任方<select id="party"><option value="">全部</option><option>甲方负责</option><option>乙方负责</option><option>双方配合</option></select></label>
+      <label>厂区<input id="site" list="siteOptions"></label>
+      <label>建筑<input id="building" list="buildingOptions"></label>
+      <label>楼层<input id="floor" list="floorOptions"></label>
+      <label>区域<input id="area" list="areaOptions"></label>
+      <datalist id="siteOptions"></datalist><datalist id="buildingOptions"></datalist><datalist id="floorOptions"></datalist><datalist id="areaOptions"></datalist>
+      <label>发现开始<input id="from" type="date"></label>
+      <label>发现结束<input id="to" type="date"></label>
+      <label>搜索<input id="q" type="search" placeholder="编号或关键词"></label>
+    </div>
+    <div class="s5-inline"><button id="reload" class="s5-primary" type="button">刷新</button><button id="create" type="button">新增问题</button></div>
+  </section>
+  <nav class="s5-tabs">
+    <button type="button" data-tab="overview">问题管理总览</button>
+    <button type="button" data-tab="list">全部问题</button>
+    <button type="button" data-tab="stats">整改统计分析</button>
+  </nav>
+  <section class="s5-card">
+    <div id="metrics" class="s5-metrics"></div>
+    <p id="rateNote" class="s5-muted"></p>
+    <div id="listWrap" class="issue-table"><table><thead><tr><th>编号</th><th>标题</th><th>客户</th><th>位置</th><th>发现日期</th><th>风险</th><th>责任</th><th>状态</th><th>最近复查</th><th>复发</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="s5-inline"><button id="prev" type="button">上一页</button><span id="pageNote"></span><button id="next" type="button">下一页</button></div>
+  </section>
+</main>
+<dialog id="editor"><form id="issueForm" method="dialog">
+  <h2>登记问题</h2>
+  <label>标题<input name="title" required maxlength="80"></label>
+  <label>描述<textarea name="description" required maxlength="2000"></textarea></label>
+  <label>分类<select name="category" required></select></label>
+  <label>风险<select name="risk" required><option>高</option><option>中</option><option>低</option></select></label>
+  <label>责任方<select name="party" required><option>甲方负责</option><option>乙方负责</option><option>双方配合</option></select></label>
+  <label>责任人<input name="ownerName" maxlength="40"></label>
+  <label>整改建议<textarea name="measure" maxlength="2000"></textarea></label>
+  <label>发现日期<input name="foundOn" type="date" required></label>
+  <label>计划日期<input name="planDate" type="date"></label>
+  <label>区域<input name="area"></label>
+  <label>首次照片<input name="photos" type="file" accept="image/*" capture="environment" multiple></label>
+  <p id="formMessage" class="s5-message"></p>
+  <footer class="s5-inline"><button value="cancel" type="submit" formnovalidate>取消</button><button value="save" class="s5-primary" type="submit">保存到服务器</button></footer>
+</form></dialog>
+<dialog id="detail"></dialog>
+<script src="js/shared-api.js"></script>
+<script src="js/module-catalog.js"></script>
+<script src="js/auth-guard.js?v=20261106a" data-module="issue"></script>
+<script>
+const $ = id => document.getElementById(id);
+const categories = ['建筑结构及密封问题','门窗及通道问题','环境卫生问题','积水及虫害孳生问题','虫害侵入风险','虫控设施异常','其他问题'];
+const state = {page:1,total:0,tab:'overview',customers:[],contracts:[],workorders:[],prefill:{},visit:{},saveKey:''};
+function safeFileId(id){return /^[A-Za-z0-9_-]{8,80}$/.test(String(id||''))?id:'';}
+function today(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+function params(){
+  const query = new URLSearchParams({customerId:$('customer').value,page:String(state.page),pageSize:'20'});
+  for(const id of ['contract','bucket','risk','category','party','site','building','floor','area','from','to','q']){
+    const value = $(id).value.trim();
+    if(value) query.set(id==='contract'?'contractId':id,value);
+  }
+  return query;
+}
+function metric(label,value){
+  const card=document.createElement('div');
+  card.innerHTML='<strong></strong><span></span>';
+  card.querySelector('strong').textContent=value==null?'不适用':String(value);
+  card.querySelector('span').textContent=label;
+  return card;
+}
+async function uploadPhotos(customerId,files){
+  const ids=[];
+  for(const file of files){
+    const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('照片读取失败'));reader.readAsDataURL(file);});
+    const saved=await SimaxShared.request('files',{method:'POST',data:{customerId,type:file.type||'image/jpeg',base64}});
+    if(!saved.id)throw new Error('照片上传失败');
+    ids.push(saved.id);
+  }
+  return ids;
+}
+async function loadList(){
+  const result=await SimaxShared.request('issues?'+params());
+  state.total=result.total;
+  $('pageNote').textContent='共 '+result.total+' 条，第 '+result.page+' 页';
+  for(const [id,field] of [['siteOptions','site'],['buildingOptions','building'],['floorOptions','floor'],['areaOptions','area']]){
+    const values=[...new Set(result.issues.map(issue=>issue[field]).filter(Boolean))];
+    $(id).replaceChildren(...values.map(value=>{const option=document.createElement('option');option.value=value;return option;}));
+  }
+  $('rows').replaceChildren(...result.issues.map(issue=>{
+    const tr=document.createElement('tr');
+    const place=[issue.site,issue.building,issue.floor,issue.area].filter(Boolean).join(' / ');
+    const customerName=$('customer').selectedOptions[0]?.textContent||'';
+    [issue.no,issue.title,customerName,place,issue.foundOn,issue.risk,issue.party,issue.status,issue.lastReviewAt||'—',issue.recurCount].forEach((value,index)=>{
+      const cell=document.createElement('td');
+      cell.textContent=value==null?'':String(value);
+      if(index===5)cell.className='risk-'+issue.risk;
+      tr.append(cell);
+    });
+    const action=document.createElement('td');
+    const open=document.createElement('button');open.type='button';open.textContent='详情';open.onclick=()=>showDetail(issue.id);
+    action.append(open);tr.append(action);return tr;
+  }));
+}
+async function countIssues(extra){
+  const query=new URLSearchParams({customerId:$('customer').value,page:'1',pageSize:'1',...extra});
+  return (await SimaxShared.request('issues?'+query)).total;
+}
+async function loadOverview(){
+  const from=$('from').value||today().slice(0,8)+'01';
+  const to=$('to').value||today();
+  const customerId=encodeURIComponent($('customer').value);
+  const [stats,open,all,improved,recurred]=await Promise.all([
+    SimaxShared.request('issue-stats?customerId='+customerId+'&from='+from+'&to='+to),
+    SimaxShared.request('issue-reminders?customerId='+customerId),
+    countIssues({}),
+    countIssues({bucket:'improved'}),
+    countIssues({bucket:'recurred'}),
+  ]);
+  const waiting=open.issues.filter(issue=>issue.status==='待复查').length;
+  const pending=open.issues.filter(issue=>issue.status==='待整改').length;
+  $('metrics').replaceChildren(
+    metric('累计问题',all),
+    metric('当前待整改',pending),
+    metric('当前待复查',waiting),
+    metric('高风险未解决',open.high),
+    metric('已改善问题',improved),
+    metric('复发问题',recurred),
+    metric('所选期间改善率',stats.rateDisplay),
+  );
+  $('rateNote').textContent='当前状态与期间统计分开计算。'+(stats.note||'')+' 期间 '+stats.from+' 至 '+stats.to+'。';
+  $('listWrap').hidden=state.tab==='overview';
+}
+async function loadStats(){
+  const from=$('from').value||today().slice(0,4)+'-01-01';
+  const to=$('to').value||today();
+  const stats=await SimaxShared.request('issue-stats?customerId='+encodeURIComponent($('customer').value)+'&from='+from+'&to='+to);
+  $('metrics').replaceChildren(
+    metric('追踪问题',stats.trackedCount),
+    metric('确认改善',stats.improvedCount),
+    metric('期末未改善',stats.openAtEndCount),
+    metric('关闭但未确认改善',stats.closedWithoutImprovementCount),
+    metric('改善率',stats.rateDisplay),
+    metric('复发问题',stats.recurrence.recurredIssueCount),
+    metric('复发事件',stats.recurrence.recurrenceEventCount),
+  );
+  $('rateNote').textContent=(stats.note||'')+' 统计区间 '+stats.from+' 至 '+stats.to+'。';
+  $('listWrap').hidden=true;
+}
+async function refresh(){
+  $('status').textContent='正在读取共享问题…';
+  await loadList();
+  if(state.tab==='stats')await loadStats();
+  else await loadOverview();
+  if(state.tab==='list')$('listWrap').hidden=false;
+  $('status').textContent='问题数据已从服务器更新。';
+}
+function addText(parent,tag,value){const node=document.createElement(tag);node.textContent=value==null?'':String(value);parent.append(node);return node;}
+function photoNode(fileId,alt){
+  const id=safeFileId(fileId);if(!id)return null;
+  const image=document.createElement('img');image.alt=alt;image.src='/api/files/'+encodeURIComponent(id)+'?inline=1';return image;
+}
+function showDetail(id){
+  SimaxShared.request('issues/'+id).then(data=>{
+    const issue=data.issue,box=$('detail');
+    box.replaceChildren();
+    addText(box,'h2',issue.no+' '+issue.title);
+    addText(box,'p',issue.status+' · '+issue.risk+'风险 · 复发 '+issue.recurCount+' 次');
+    addText(box,'p','首次发现合同和工单保持不变。本次复查单独记录。');
+    addText(box,'p',issue.description);
+    addText(box,'p','责任：'+issue.party+' '+(issue.ownerName||''));
+    addText(box,'p','建议：'+(issue.measure||'—'));
+    addText(box,'p','位置：'+[issue.site,issue.building,issue.floor,issue.area].filter(Boolean).join(' / '));
+    const photos=document.createElement('div');photos.className='photos';
+    for(const fileId of issue.photoIds||[]){const image=photoNode(fileId,'首次发现照片');if(image)photos.append(image);}
+    box.append(photos);
+    addText(box,'h3','整改与复查');
+    for(const item of data.reviews||[]){
+      const article=document.createElement('article');
+      addText(article,'p',item.reviewedOn+' · '+(item.reviewerName||'')+' · '+item.fromStatus+' → '+item.toStatus+' · '+item.result+(item.recur?' · 复发事件':''));
+      addText(article,'p',item.note||'');
+      addText(article,'p','本次工单 '+(item.workorderId||'未关联')+' · 本次合同 '+(item.contractId||'未关联'));
+      for(const fileId of item.photoIds||[]){const image=photoNode(fileId,'复查照片');if(image)article.append(image);}
+      box.append(article);
+    }
+    const form=document.createElement('form');form.id='reviewForm';
+    const result=document.createElement('select');result.name='result';
+    for(const name of ['未改善','整改中','待复查','部分改善','已改善','已复发','本次未复查','正式关闭'])result.add(new Option(name));
+    const reviewedOn=document.createElement('input');reviewedOn.type='date';reviewedOn.name='reviewedOn';reviewedOn.value=today();
+    const note=document.createElement('textarea');note.name='note';
+    const workorder=document.createElement('select');workorder.name='workorder';
+    workorder.add(new Option('不关联工单',''));
+    for(const order of state.workorders.filter(row=>row.customerId===issue.customerId))workorder.add(new Option((order.no||order.name||order.id),order.id));
+    if(state.visit.workorderId&&state.visit.customerId===issue.customerId){workorder.value=state.visit.workorderId;workorder.disabled=true;}
+    const photosInput=document.createElement('input');photosInput.type='file';photosInput.accept='image/*';photosInput.capture='environment';
+    const message=document.createElement('p');message.id='reviewMessage';
+    const close=document.createElement('button');close.type='button';close.id='closeDetail';close.textContent='关闭';
+    const submit=document.createElement('button');submit.className='s5-primary';submit.type='submit';submit.textContent='提交复查';
+    form.append(labelOf('结果',result),labelOf('本次关联工单',workorder),labelOf('日期',reviewedOn),labelOf('说明',note),labelOf('复查照片',photosInput),message,close,submit);
+    box.append(form);box.showModal();
+    close.onclick=()=>box.close();
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      try{
+        const photoIds=photosInput.files.length?await uploadPhotos(issue.customerId,photosInput.files):[];
+        const chosen=workorder.value||null;
+        await SimaxShared.request('issues/'+issue.id+'/reviews',{method:'POST',key:crypto.randomUUID(),data:{
+          version:issue.version,result:result.value,reviewedOn:reviewedOn.value,note:note.value,photoIds,
+          workorderId:chosen,
+        }});
+        box.close();await refresh();
+      }catch(error){message.textContent=error.message||'复查没有保存';}
+    };
+  }).catch(error=>{$('status').textContent=error.message;});
+}
+function labelOf(name,field){const label=document.createElement('label');label.append(name,field);return label;}
+$('category').replaceChildren(new Option('全部类型',''),...categories.map(item=>new Option(item,item)));
+document.querySelector('#issueForm [name=category]').replaceChildren(...categories.map(item=>new Option(item,item)));
+document.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>{state.tab=button.dataset.tab;refresh().catch(error=>{$('status').textContent=error.message;});});
+$('reload').onclick=()=>{state.page=1;refresh().catch(error=>{$('status').textContent=error.message;});};
+$('prev').onclick=()=>{if(state.page>1){state.page-=1;refresh();}};
+$('next').onclick=()=>{if(state.page*20<state.total){state.page+=1;refresh();}};
+$('customer').onchange=async()=>{
+  $('metrics').replaceChildren();$('rows').replaceChildren();
+  if(state.visit.customerId&&state.visit.customerId!==$('customer').value){
+    state.visit={customerId:$('customer').value};state.prefill={customerId:$('customer').value};
+  }
+  const rows=state.contracts.filter(row=>row.customerId===$('customer').value);
+  $('contract').replaceChildren(new Option('全部合同',''),...rows.map(row=>new Option(row.name||row.no||row.id,row.id)));
+  state.page=1;await refresh();
+};
+$('create').onclick=()=>{state.saveKey=crypto.randomUUID();$('issueForm').foundOn.value=state.prefill.foundOn||today();$('formMessage').textContent='';$('editor').showModal();};
+$('issueForm').onsubmit=async event=>{
+  if(event.submitter?.value!=='save')return;
+  event.preventDefault();
+  const form=event.target;
+  try{
+    const photoIds=form.photos.files.length?await uploadPhotos($('customer').value,form.photos.files):[];
+    await SimaxShared.request('issues',{method:'POST',key:state.saveKey,data:{
+      customerId:$('customer').value,contractId:$('contract').value||state.prefill.contractId||null,
+      workorderId:state.prefill.workorderId||null,surveyId:state.prefill.surveyId||null,facilityId:state.prefill.facilityId||null,
+      title:form.title.value,description:form.description.value,category:form.category.value,risk:form.risk.value,
+      party:form.party.value,ownerName:form.ownerName.value,measure:form.measure.value,foundOn:form.foundOn.value,
+      planDate:form.planDate.value||null,area:form.area.value||state.prefill.area||'',photoIds,
+    }});
+    $('editor').close();await refresh();
+  }catch(error){$('formMessage').textContent=error.message||'保存失败，没有创建问题';}
+};
+async function boot(){
+  const session=await SimaxShared.request('me').catch(()=>null);
+  if(!session){$('status').textContent='请先登录。';return;}
+  const query=new URLSearchParams(location.search);
+  state.visit={customerId:query.get('customerId')||'',contractId:query.get('visitContractId')||query.get('contractId')||'',workorderId:query.get('visitWorkorderId')||query.get('workorderId')||'',surveyId:query.get('surveyId')||'',facilityId:query.get('facilityId')||'',area:query.get('area')||'',returnTo:query.get('returnTo')||''};
+  state.prefill={...state.visit,foundOn:query.get('foundOn')||''};
+  state.customers=await SimaxShared.request('customers');
+  state.contracts=await SimaxShared.request('contracts');
+  state.workorders=await SimaxShared.request('workorders');
+  $('customer').replaceChildren(...state.customers.map(row=>new Option(row.name,row.id)));
+  if(state.visit.customerId)$('customer').value=state.visit.customerId;
+  if(state.visit.returnTo==='service'){$('backToService').hidden=false;$('backToService').onclick=event=>{event.preventDefault();location.href='PCO现场施工服务工作单.html';};}
+  $('customer').dispatchEvent(new Event('change'));
+  if(query.get('issueId'))showDetail(query.get('issueId'));
+  if(query.get('create')==='1')$('create').click();
+}
+boot().catch(error=>{$('status').textContent=error.message||'无法连接共享服务';});
+</script>
+</body>
+</html>

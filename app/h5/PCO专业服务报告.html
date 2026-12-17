@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<script src="js/local-entry.js"></script>
+<script src="js/shared-api.js"></script>
+<script src="js/mail-dialog.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>专业服务报告</title>
+<style>
+body{margin:0;background:#f2f4f7;color:#1a2332;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+header{background:#123a5f;color:#fff;padding:14px 16px}header a{color:#d7fff6}
+main{max-width:1100px;margin:0 auto;padding:12px}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px}
+h2{margin:0 0 10px;color:#123a5f;font-size:16px}
+label{display:block;margin:8px 0;font-size:13px}input,select,textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #d5deea;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 14px}.checks label{display:flex;align-items:center;gap:6px;width:auto}
+button{background:#0f7b6c;color:#fff;border:0;border-radius:8px;padding:8px 12px;margin:0 8px 8px 0}
+button.alt{background:#123a5f}button:disabled{opacity:.45}
+.note{color:#5b6678;font-size:12px}
+.chart{overflow:auto;border:1px solid #e6edf5;border-radius:8px;padding:8px;margin:8px 0;background:#fff}
+svg{max-width:100%;height:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid #e6edf5;padding:6px;text-align:left}
+#previewBox{transform-origin:top left}
+.page{border:1px solid #d5deea;border-radius:12px;padding:16px;margin:10px 0;background:#fff;min-height:240px}
+</style>
+</head>
+<body>
+<header><img src="assets/xico-print-logo.png" alt="希科智控" style="height:64px;width:auto;background:#fff;border-radius:6px;padding:4px"><h1>专业服务报告</h1><p>月报、季报和年报按已完工工单统计。尚未确认的口径会标明，不能自动变成正式确认口径。<a href="PCO报告智能模块.html">返回原服务报告</a></p></header>
+<main>
+<section class="card" id="step1"><h2>报告设置</h2>
+<div class="grid">
+<label>客户<select id="customer"></select></label>
+<label>合同（可多选）<select id="contracts" multiple size="4"></select></label>
+<label>报告类型<select id="type"><option value="monthly">月度</option><option value="quarterly">季度</option><option value="annual">年度</option><option value="custom">自定义</option></select></label>
+<label>模板<select id="template"><option value="brief">简明版</option><option value="standard" selected>专业标准版</option><option value="full">完整分析版</option></select></label>
+<label>开始日期<input id="from" type="date" value="2026-11-01"></label>
+<label>结束日期<input id="to" type="date" value="2026-11-30"></label>
+<label>报告标题<input id="title"></label>
+<label>编制人员<input id="author"></label>
+<label>审核人员<input id="reviewer"></label>
+</div>
+<p>
+<button type="button" id="pickMonth">自然月</button>
+<button type="button" class="alt" id="pickQuarter">自然季度</button>
+<button type="button" class="alt" id="pickYear">自然年</button>
+<input id="monthValue" type="month" value="2026-11">
+</p>
+</section>
+<section class="card"><h2>统计筛选</h2>
+<div class="grid">
+<label>厂区<select id="site"><option value="">全部</option></select></label>
+<label>建筑<select id="building"><option value="">全部</option></select></label>
+<label>楼层<select id="floor"><option value="">全部</option></select></label>
+<label>区域<select id="area"><option value="">全部</option></select></label>
+<label>防线<select id="defense"><option value="">全部</option><option value="outer">建筑外环境</option><option value="passage">人流物流通道</option><option value="buffer">内部缓冲区</option></select></label>
+<label>设施类型<select id="facilityType"><option value="">全部</option></select></label>
+<label>虫种<select id="pest"><option value="">全部适用虫种</option><option>苍蝇</option><option>蚊子</option><option>绿化飞虫</option><option>仓储害虫</option><option>卫生性飞虫</option><option>蟑螂</option></select></label>
+<label>图表模式<select id="chartMode"><option value="both">单设备与汇总</option><option value="device">单设备</option><option value="summary">汇总</option></select></label>
+<label>设备编号搜索<input id="deviceSearch" placeholder="输入编号后筛选"></label>
+</div>
+<label>设备（可多选，不选表示当前筛选下的全部）<select id="facilities" multiple size="6"></select></label>
+<p><button type="button" id="selectAll">全选当前设备</button><button type="button" class="alt" id="clearDevices">清空设备</button></p>
+<p class="note">这里的条件会传给统一统计服务。趋势图可以包含年初至报告月，本期合计只统计上面的起止日期。</p>
+</section>
+<section class="card"><h2>章节</h2>
+<div class="checks" id="sections"></div>
+</section>
+<section class="card"><h2>统计口径确认</h2>
+<div id="rules" class="note"></div>
+<label>确认说明<textarea id="ruleNote" placeholder="至少 4 个字。这是授权人员留痕，不是系统自动确认。"></textarea></label>
+<button type="button" id="confirmRule">留痕确认所选项</button>
+<p class="note">口径确认一次后，后续报告沿用同一留痕。未留痕的指标可以出现在内部候选，不能进入正式客户报告，也不能通过正式邮件发送。</p>
+</section>
+<section class="card"><h2>分章节说明</h2>
+<label>监测说明<textarea id="monitor"></textarea></label>
+<label>原因分析<textarea id="cause"></textarea></label>
+<label>应对措施<textarea id="measure"></textarea></label>
+<label>甲方建议<textarea id="client"></textarea></label>
+<label>乙方后续计划<textarea id="plan"></textarea></label>
+<label>客观统计说明<textarea id="objective" readonly></textarea></label>
+<p class="note">刷新统计会保留这些文字。系统不自动编写天气、环境或入侵原因。</p>
+</section>
+<section class="card"><h2>预览、草稿与归档</h2>
+<button type="button" id="preview">计算预览</button>
+<button type="button" class="alt" id="draft">保存草稿</button>
+<button type="button" id="refresh" disabled>刷新统计</button>
+<button type="button" id="candidate" disabled>生成内部候选</button>
+<button type="button" id="omit" disabled>移除未确认指标后归档</button>
+<button type="button" id="revise" disabled>生成新版本</button>
+<button type="button" id="send" disabled>发送正式报告</button>
+<button type="button" id="download" disabled>下载 PDF</button>
+<label>版本修改说明<input id="changeNote"></label>
+<p>
+<button type="button" id="zoomOut">缩小</button>
+<button type="button" id="zoomIn">放大</button>
+<button type="button" id="prevPage">上一页</button>
+<button type="button" id="nextPage">下一页</button>
+</p>
+<p id="message"></p>
+<div id="previewBox"></div>
+<h3>报告版本</h3>
+<table><thead><tr><th>编号</th><th>业务版本</th><th>期间</th><th>状态</th><th>说明</th><th></th></tr></thead><tbody id="history"></tbody></table>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const SECTION_LIST=[['cover','封面'],['execution','执行概况'],['facilities','设施分布'],['rodent','鼠类'],['flying','飞虫'],['devices','单设备'],['areas','区域虫种'],['otherPests','其他虫害'],['issues','问题改善'],['narrative','分析与建议']];
+const COLORS=['#0f7b6c','#123a5f','#8c5220','#73404a','#335588','#3d6b3a'];
+let current=null,viewed=null,facilities=[],draftKey=crypto.randomUUID(),dirty=false,previousCustomer='',scale=1,pageIndex=0,pages=[];
+function mark(){dirty=true;}
+function pad(value){return String(value).padStart(2,'0');}
+function monthEnd(month){return new Date(Date.UTC(Number(month.slice(0,4)),Number(month.slice(5,7)),0)).toISOString().slice(0,10);}
+function selectedValues(id){return [...$(id).selectedOptions].map(item=>item.value);}
+function checkedSections(){return [...document.querySelectorAll('#sections input:checked')].map(item=>item.value);}
+function payload(){
+  return {
+    customerId:$('customer').value,contractIds:selectedValues('contracts'),facilityIds:selectedValues('facilities'),
+    type:$('type').value,template:$('template').value,from:$('from').value,to:$('to').value,title:$('title').value,authorName:$('author').value,reviewerName:$('reviewer').value,
+    pest:$('pest').value,site:$('site').value,building:$('building').value,floor:$('floor').value,area:$('area').value,
+    defenseLine:$('defense').value,facilityType:$('facilityType').value,chartMode:$('chartMode').value,
+    sections:checkedSections(),changeNote:$('changeNote').value,
+    narrative:{monitor:$('monitor').value,cause:$('cause').value,analysis:$('cause').value,measure:$('measure').value,client:$('client').value,plan:$('plan').value},
+  };
+}
+function svgText(svg,x,y,text,size){
+  const node=document.createElementNS(svg.namespaceURI,'text');
+  node.setAttribute('x',x);node.setAttribute('y',y);node.setAttribute('font-size',size||11);node.textContent=text;svg.append(node);return node;
+}
+function renderChart(chart){
+  const width=720,left=54,top=34,plotW=640,plotH=160;
+  const height=(chart.labels||[]).length>6&&chart.type!=='pie'?360:280;
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 '+width+' '+height);
+  svg.dataset.chartId=chart.id||'';
+  const series=chart.series||[];
+  const labels=chart.labels||[];
+  const flat=series.flatMap(item=>(item.values||[]).filter(value=>Number.isFinite(value)));
+  svgText(svg,left,18,(chart.title||'')+(chart.unit?'（'+chart.unit+'）':'')+(chart.rule&&chart.rule!=='confirmed'?' 建议口径':''),13);
+  if(!flat.length||(chart.type==='pie'&&!flat.some(value=>value>0))){svgText(svg,left,90,'无有效监测数据',14);return svg;}
+  const max=Math.max(...flat,1);
+  if(chart.type==='pie'){
+    const values=(series[0]?.values||[]).map(value=>Number.isFinite(value)&&value>0?value:0);
+    const total=values.reduce((sum,value)=>sum+value,0);
+    let angle=-Math.PI/2;const cx=220,cy=150,radius=70;
+    values.forEach((value,index)=>{
+      if(!value)return;
+      const sweep=value/total*Math.PI*2;
+      const large=sweep>Math.PI?1:0;
+      const x1=cx+Math.cos(angle)*radius,y1=cy+Math.sin(angle)*radius;
+      const x2=cx+Math.cos(angle+sweep)*radius,y2=cy+Math.sin(angle+sweep)*radius;
+      const path=document.createElementNS(svg.namespaceURI,'path');
+      path.setAttribute('d',`M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${large} 1 ${x2} ${y2} Z`);
+      path.setAttribute('fill',COLORS[index%COLORS.length]);
+      svg.append(path);
+      const mid=angle+sweep/2;
+      svgText(svg,cx+Math.cos(mid)*(radius+18),cy+Math.sin(mid)*(radius+18),(labels[index]||'')+' '+String(Math.round(value*1000)/1000),11);
+      angle+=sweep;
+    });
+  }else{
+    for(let tick=0;tick<=4;tick++){
+      const y=top+plotH-(plotH*tick/4);
+      const line=document.createElementNS(svg.namespaceURI,'line');
+      line.setAttribute('x1',left);line.setAttribute('x2',left+plotW);line.setAttribute('y1',y);line.setAttribute('y2',y);line.setAttribute('stroke','#d5deea');svg.append(line);
+      svgText(svg,4,y+4,String(Math.round(max*tick/4*1000)/1000),10);
+    }
+    const axis=document.createElementNS(svg.namespaceURI,'path');
+    axis.setAttribute('d',`M ${left} ${top} V ${top+plotH} H ${left+plotW}`);
+    axis.setAttribute('fill','none');axis.setAttribute('stroke','#1a2332');svg.append(axis);
+    const barSeries=chart.type==='combo'?series.slice(0,-1):chart.type==='bar'?series:[];
+    const lineSeries=chart.type==='bar'?[]:chart.type==='combo'?series.slice(-1):series;
+    if(barSeries.length){
+      const slot=plotW/Math.max(labels.length,1);
+      const barW=Math.max(4,Math.min(18,(slot-6)/barSeries.length));
+      barSeries.forEach((item,seriesIndex)=>{
+        (item.values||[]).forEach((value,index)=>{
+          if(!Number.isFinite(value))return;
+          const h=Math.max(1,value/max*plotH);
+          const x=left+index*slot+4+seriesIndex*barW;
+          const rect=document.createElementNS(svg.namespaceURI,'rect');
+          rect.setAttribute('x',x);rect.setAttribute('y',top+plotH-h);rect.setAttribute('width',barW-1);rect.setAttribute('height',h);
+          rect.setAttribute('fill',COLORS[seriesIndex%COLORS.length]);svg.append(rect);
+          if(labels.length<=8)svgText(svg,x,top+plotH-h-2,String(Math.round(value*1000)/1000),9);
+        });
+      });
+    }
+    lineSeries.forEach((item,seriesIndex)=>{
+      const color=COLORS[(barSeries.length+seriesIndex)%COLORS.length];
+      let path='',started=false;
+      (item.values||[]).forEach((value,index)=>{
+        if(!Number.isFinite(value)){started=false;return;}
+        const x=labels.length===1?left+plotW/2:left+(plotW*index)/Math.max(labels.length-1,1);
+        const y=top+plotH-(value/max)*plotH;
+        path+=(started?'L':'M')+x+' '+y+' ';
+        started=true;
+        const dot=document.createElementNS(svg.namespaceURI,'circle');
+        dot.setAttribute('cx',x);dot.setAttribute('cy',y);dot.setAttribute('r','4');dot.setAttribute('fill',color);
+        dot.dataset.value=String(value);svg.append(dot);
+        if((item.values||[]).filter(point=>Number.isFinite(point)).length===1||labels.length<=8)svgText(svg,x-8,y-6,String(Math.round(value*1000)/1000),10);
+      });
+      const shape=document.createElementNS(svg.namespaceURI,'path');
+      shape.setAttribute('d',path);shape.setAttribute('fill','none');shape.setAttribute('stroke',color);shape.setAttribute('stroke-width','2');svg.append(shape);
+    });
+    labels.forEach((label,index)=>{
+      if(labels.length>16&&index%2&&index!==labels.length-1)return;
+      const x=labels.length===1?left+plotW/2:left+(plotW*index)/Math.max(labels.length-1,1);
+      const node=svgText(svg,x,top+plotH+14,String(label).slice(0,16),10);
+      if(labels.length>6)node.setAttribute('transform','rotate(-55 '+x+' '+(top+plotH+14)+')');
+    });
+  }
+  if(chart.type==='pie'){
+    (series[0]?.values||[]).forEach((value,index)=>{
+      if(!(Number(value)>0))return;
+      svgText(svg,430,48+index*18,(labels[index]||'')+' '+value,11);
+    });
+  }else series.forEach((item,index)=>svgText(svg,left+index*120,height-12,item.name||'',10));
+  if(chart.note)svgText(svg,left,height-2,String(chart.note).slice(0,42),9);
+  return svg;
+}
+let canConfirmRules=false;
+function ruleStatusText(rule){
+  if(rule.status==='confirmed')return '已确认';
+  if(rule.status==='logged')return '已留痕';
+  return '待确认';
+}
+function showRules(rules){
+  const rows=rules||[];
+  $('rules').replaceChildren(...rows.map(rule=>{
+    const wrap=document.createElement('label');
+    const box=document.createElement('input');
+    box.type='checkbox';
+    box.value=rule.id;
+    box.disabled=!canConfirmRules||rule.status==='logged'||rule.status==='confirmed';
+    const log=rule.log?(rule.log.actorName||'')+' '+(rule.log.confirmedAt||'').slice(0,16)+' '+(rule.log.note||''):'';
+    const stale=rule.stale?' 原留痕对应的规则内容已变化，不能继续用于当前规则。':'';
+    wrap.append(box,document.createTextNode(' '+rule.name+'：'+ruleStatusText(rule)+'。执行规则：'+(rule.execution||rule.detail||'')+(rule.numerator?' 分子 '+rule.numerator+'。分母 '+(rule.denominator||'')+'。':'')+stale+(log?' 留痕：'+log:'')));
+    return wrap;
+  }));
+  $('confirmRule').hidden=!canConfirmRules;
+}
+async function loadRules(){
+  const data=await SimaxShared.request('service-reports/rule-confirmations');
+  canConfirmRules=!!data.canConfirm;
+  showRules(data.rules||[]);
+}
+function showPreview(report){
+  viewed=report;
+  const box=$('previewBox');
+  box.style.transform='scale('+scale+')';
+  box.replaceChildren();
+  const frame=document.createElement('iframe');
+  frame.id='reportFrame';
+  frame.title='报告预览';
+  frame.style.width='210mm';
+  frame.style.minHeight='280mm';
+  frame.style.border='0';
+  frame.style.background='#fff';
+  if(report.pdfFileId&&report.status&&report.status!=='draft')frame.src='/api/files/'+encodeURIComponent(report.pdfFileId)+'?inline=1';
+  else if(report.documentHtml)frame.srcdoc=report.documentHtml;
+  else frame.srcdoc='<p style="font-family:sans-serif;padding:24px">请先计算预览。</p>';
+  box.append(frame);
+  $('objective').value=report.objectiveText||report.snapshot?.objectiveText||'';
+  showRules(report.rules||report.snapshot?.rules||[]);
+}
+function setLocked(locked){
+  for(const id of ['title','author','reviewer','monitor','cause','measure','client','plan','changeNote','from','to'])$(id).disabled=locked;
+  $('draft').disabled=locked;$('candidate').disabled=locked||!current;$('omit').disabled=locked||!current;$('refresh').disabled=locked||!current;
+}
+function applyReport(report){
+  current=report;dirty=false;
+  $('type').value=report.type||'monthly';$('template').value=report.template||'standard';$('from').value=report.from||'';$('to').value=report.to||'';
+  $('title').value=report.title||'';$('author').value=report.authorName||'';$('reviewer').value=report.reviewerName||'';
+  $('pest').value=report.pest||'';$('chartMode').value=report.chartMode||'both';$('changeNote').value=report.changeNote||'';
+  for(const [id,key] of [['site','site'],['building','building'],['floor','floor'],['area','area'],['defense','defenseLine'],['facilityType','facilityType']]){
+    if($(id).querySelector('option[value="'+CSS.escape(report[key]||'')+'"]'))$(id).value=report[key]||'';
+  }
+  const chosen=new Set(report.sections||[]);
+  for(const box of document.querySelectorAll('#sections input'))box.checked=!report.sections||chosen.has(box.value);
+  $('monitor').value=report.narrative?.monitor||'';
+  $('cause').value=report.narrative?.cause||report.narrative?.analysis||'';
+  $('measure').value=report.narrative?.measure||'';
+  $('client').value=report.narrative?.client||'';
+  $('plan').value=report.narrative?.plan||'';
+  fillFacilities();
+  for(const option of $('facilities').options)option.selected=(report.facilityIds||[]).includes(option.value);
+  for(const option of $('contracts').options)option.selected=(report.contractIds||[]).includes(option.value);
+  showPreview(report);
+  const formal=report.status==='formal',candidate=report.status==='internal-candidate',draft=report.status==='draft';
+  setLocked(!draft);
+  $('revise').disabled=!(formal||candidate);
+  $('send').disabled=!formal;
+  $('download').disabled=!report.pdfFileId;
+  $('message').textContent=(report.reportNo||'')+' 业务版本 R'+(report.reportRevision||1)+'，状态 '+(candidate?'内部候选':formal?'正式归档':'草稿')+'。'+(report.releaseNote||'');
+}
+function fillFacilities(){
+  const word=$('deviceSearch').value.trim();
+  const rows=facilities.filter(row=>{
+    if($('site').value&&row.site!==$('site').value)return false;
+    if($('building').value&&row.building!==$('building').value)return false;
+    if($('floor').value&&row.floor!==$('floor').value)return false;
+    if($('area').value&&row.area!==$('area').value)return false;
+    if($('defense').value&&row.defenseLine!==$('defense').value)return false;
+    if($('facilityType').value&&row.type!==$('facilityType').value)return false;
+    if(word&&!String(row.code||row.name||row.id).includes(word))return false;
+    return true;
+  });
+  const selected=new Set(selectedValues('facilities'));
+  $('facilities').replaceChildren(...rows.map(row=>{const option=new Option(row.code||row.name||row.id,row.id);option.selected=selected.has(row.id);return option;}));
+}
+function fillChoices(){
+  const field=(id,key)=>{
+    const values=[...new Set(facilities.map(row=>row[key]).filter(Boolean))];
+    const currentValue=$(id).value;
+    $(id).replaceChildren(new Option('全部',''),...values.map(value=>new Option(value,value)));
+    if(values.includes(currentValue))$(id).value=currentValue;
+  };
+  field('site','site');field('building','building');field('floor','floor');field('area','area');field('facilityType','type');
+  fillFacilities();
+}
+async function history(){
+  const result=await SimaxShared.request('service-reports?customerId='+encodeURIComponent($('customer').value||''));
+  $('history').replaceChildren(...result.reports.map(item=>{
+    const tr=document.createElement('tr');
+    [item.reportNo,'R'+(item.reportRevision||1),item.from+' 至 '+item.to,item.status==='internal-candidate'?'内部候选':item.status==='formal'?'正式':'草稿',item.changeNote||''].forEach(value=>{const td=document.createElement('td');td.textContent=value;tr.append(td);});
+    const td=document.createElement('td');
+    const open=document.createElement('button');open.type='button';open.textContent='打开';
+    open.onclick=async()=>{const report=await SimaxShared.request('service-reports/'+encodeURIComponent(item.id));applyReport(report);};
+    td.append(open);tr.append(td);return tr;
+  }));
+}
+async function loadCustomer(clearReport){
+  const [contracts,rows]=await Promise.all([
+    SimaxShared.request('contracts?customerId='+encodeURIComponent($('customer').value)),
+    SimaxShared.request('facilities?customerId='+encodeURIComponent($('customer').value)),
+  ]);
+  facilities=rows;
+  $('contracts').replaceChildren(...contracts.map(row=>new Option(row.name||row.no||row.id,row.id)));
+  fillChoices();
+  if(clearReport){current=null;pages=[];$('previewBox').replaceChildren();setLocked(true);$('refresh').disabled=true;$('candidate').disabled=true;$('omit').disabled=true;$('revise').disabled=true;$('send').disabled=true;$('download').disabled=true;}
+  await history();
+}
+async function boot(){
+  $('sections').replaceChildren(...SECTION_LIST.map(([value,label])=>{const wrap=document.createElement('label');const box=document.createElement('input');box.type='checkbox';box.value=value;box.checked=true;box.onchange=mark;wrap.append(box,document.createTextNode(label));return wrap;}));
+  for(const id of ['monitor','cause','measure','client','plan','title','changeNote'])$(id).oninput=mark;
+  const customers=await SimaxShared.request('customers');
+  $('customer').replaceChildren(...customers.map(row=>new Option(row.name,row.id)));
+  previousCustomer=$('customer').value;
+  $('customer').onchange=async()=>{
+    if((current||dirty)&&!confirm('切换客户会清除当前报告、旧合同、设备选择、统计结果和归档按钮。未保存的修改将不再留在本页。是否继续？')){$('customer').value=previousCustomer;return;}
+    previousCustomer=$('customer').value;dirty=false;await loadCustomer(true);
+  };
+  await loadRules().catch(error=>{$('rules').textContent=error.message;});
+  if($('customer').value)await loadCustomer(false);
+  $('confirmRule').onclick=async()=>{
+    const ids=[...$('rules').querySelectorAll('input:checked')].map(box=>box.value);
+    const note=$('ruleNote').value.trim();
+    if(!ids.length){$('message').textContent='请选择要留痕的口径。';return;}
+    if(note.length<4){$('message').textContent='确认说明至少 4 个字。系统不会代为认定已经确认。';return;}
+    try{
+      for(const ruleId of ids)await SimaxShared.request('service-reports/rule-confirmations',{method:'POST',key:crypto.randomUUID(),data:{ruleId,note}});
+      await loadRules();
+      $('message').textContent='口径已留痕。这不是系统自动确认。请重新计算预览后再归档。';
+    }catch(error){$('message').textContent=error.message;}
+  };
+  $('pickMonth').onclick=()=>{const month=$('monthValue').value||'2026-11';$('type').value='monthly';$('from').value=month+'-01';$('to').value=monthEnd(month);mark();};
+  $('pickQuarter').onclick=()=>{const month=$('monthValue').value||'2026-11';const quarter=Math.floor((Number(month.slice(5,7))-1)/3)*3+1;const start=month.slice(0,4)+'-'+pad(quarter);$('type').value='quarterly';$('from').value=start+'-01';$('to').value=monthEnd(month.slice(0,4)+'-'+pad(quarter+2));mark();};
+  $('pickYear').onclick=()=>{const year=($('monthValue').value||'2026-11').slice(0,4);$('type').value='annual';$('from').value=year+'-01-01';$('to').value=year+'-12-31';mark();};
+  for(const id of ['site','building','floor','area','defense','facilityType'])$(id).onchange=()=>{fillFacilities();mark();};
+  $('deviceSearch').oninput=()=>fillFacilities();
+  $('selectAll').onclick=()=>{for(const option of $('facilities').options)option.selected=true;mark();};
+  $('clearDevices').onclick=()=>{for(const option of $('facilities').options)option.selected=false;mark();};
+  $('preview').onclick=async()=>{try{const result=await SimaxShared.request('service-reports/preview',{method:'POST',data:payload()});pageIndex=0;showPreview(result);$('message').textContent='已按当前期间和筛选重新计算。';}catch(error){$('message').textContent=error.message;}};
+  $('draft').onclick=async()=>{
+    try{
+      const body=payload();if(current&&current.status==='draft'){body.id=current.id;body.version=current.version;}
+      applyReport(await SimaxShared.request('service-reports',{method:'POST',key:draftKey,data:body}));
+      draftKey=crypto.randomUUID();dirty=false;$('message').textContent='草稿已保存。';await history();
+    }catch(error){$('message').textContent=error.message;}
+  };
+  $('refresh').onclick=async()=>{
+    try{
+      const text=payload().narrative;
+      const saved=await SimaxShared.request('service-reports/'+encodeURIComponent(current.id)+'/refresh',{method:'POST',data:{version:current.version,narrative:text}});
+      applyReport(saved);
+      $('message').textContent=saved.dataChanged?'统计已更新，人工说明仍保留。':'统计没有变化，人工说明仍保留。';
+    }catch(error){$('message').textContent=error.message;}
+  };
+  async function archive(decision){
+    try{
+      const saved=await SimaxShared.request('service-reports/'+encodeURIComponent(current.id)+'/archive',{method:'POST',key:crypto.randomUUID(),data:{version:current.version,ruleDecision:decision,narrative:payload().narrative}});
+      applyReport(saved);await history();
+    }catch(error){$('message').textContent=error.code==='DATA_CHANGED'?'统计数据已变化，请重新预览后再归档。当前文字仍保留。':error.message;}
+  }
+  $('candidate').onclick=()=>archive('internal-candidate');
+  $('omit').onclick=()=>archive('omit-pending');
+  $('revise').onclick=async()=>{
+    try{
+      const saved=await SimaxShared.request('service-reports/'+encodeURIComponent(current.id)+'/revise',{method:'POST',key:crypto.randomUUID(),data:{changeNote:$('changeNote').value,narrative:payload().narrative,sections:checkedSections(),template:$('template').value,chartMode:$('chartMode').value}});
+      applyReport(saved);await history();$('message').textContent='已生成业务版本 R'+saved.reportRevision+'。原正式 PDF 未改变。';
+    }catch(error){$('message').textContent=error.message;}
+  };
+  $('send').onclick=()=>{if(current?.status!=='formal'){$('message').textContent='内部候选报告不能作为正式客户报告发送。';return;}SimaxMail.open({reportId:current.id,version:current.version}).catch(error=>{$('message').textContent=error.message;});};
+  $('download').onclick=()=>{if(current?.pdfFileId)window.open('/api/files/'+encodeURIComponent(current.pdfFileId)+'?inline=1','_blank');};
+  $('zoomIn').onclick=()=>{scale=Math.min(1.8,scale+0.2);$('previewBox').style.transform='scale('+scale+')';};
+  $('zoomOut').onclick=()=>{scale=Math.max(0.6,scale-0.2);$('previewBox').style.transform='scale('+scale+')';};
+  $('prevPage').onclick=()=>{pageIndex=Math.max(0,pageIndex-1);if(viewed)showPreview(viewed);};
+  $('nextPage').onclick=()=>{pageIndex=Math.min(pages.length-1,pageIndex+1);if(viewed)showPreview(viewed);};
+}
+boot().catch(error=>{$('message').textContent=error.message||'请先登录。';});
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+记录时间：2026-12-16
+执行目录：本机 Windows 10
+Node：v26.13.1（node -v）
+
+命令：wsl -e echo wsl-ok
+结果：适用于 Linux 的 Windows 子系统没有已安装的分发。
+提示使用 wsl.exe --list --online 与 wsl.exe --install。
+本轮没有安装 Linux 发行版，也没有改正式云服务器。
+
+命令：docker --version
+结果：docker 不是已识别的命令。本机没有 Docker。
+
+结论：T14 的 Linux 正式 PDF 没有在本机实际生成。
+不能把未执行的部署命令记为通过。
+Windows 上 SimHei TrueType 自检通过；伪造 ttcf 字体会被拒绝，错误码 PDF_FONT_FORMAT。
+详见 08-linux-font.md。

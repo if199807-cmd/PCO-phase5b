@@ -1,0 +1,15 @@
+{
+  "reportId": "c1c5d955-a2e0-4c04-a938-673584d8d72b",
+  "reportNo": "BG-202611-0001",
+  "template": "standard",
+  "pdfDigest": "cb098a07fd0d93d38c7a02efa96d20cbc4942d1625c2c85f1cc8be924312a307",
+  "mailDigest": "cb098a07fd0d93d38c7a02efa96d20cbc4942d1625c2c85f1cc8be924312a307",
+  "fileId": "efac390a-8fa1-476f-8cb6-69c1006375d6",
+  "status": "模拟发送完成",
+  "denied": {
+    "status": 403,
+    "body": {
+      "error": "没有该模块或操作的授权"
+    }
+  }
+}
