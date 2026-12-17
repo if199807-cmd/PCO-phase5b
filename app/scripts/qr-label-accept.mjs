@@ -75,7 +75,7 @@ for (let i = 1; i <= 28; i++) {
 const beforeTokens = facilities.map(item => ({id: item.id, qrToken: item.qrToken}));
 
 const browser = await chromium.launch({
-  executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  executablePath: process.env.SIMAX_CHROME || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   headless: true,
 });
 const context = await browser.newContext({viewport: {width: 1440, height: 1200}, bypassCSP: true, acceptDownloads: true});
