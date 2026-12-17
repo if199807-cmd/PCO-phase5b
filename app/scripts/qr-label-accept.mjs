@@ -62,7 +62,7 @@ async function api(base, method, path, data, cookie) {
   return {value, cookie: response.headers.get('set-cookie')?.split(';')[0] || cookie};
 }
 
-const ipServer = start(31943, 'https://122.51.218.126');
+const ipServer = start(31943, 'https://203.0.113.42');
 await waitUp(ipServer);
 const login = await api(ipServer.base, 'POST', 'login', {username: 'admin', password});
 const customer = (await api(ipServer.base, 'POST', 'customers', {name: '公网IP标签验收客户'}, login.cookie)).value;
@@ -130,10 +130,10 @@ const pdfPages = pdf.toString('latin1').match(/\/Type \/Page(?!s)/g)?.length || 
 const qrTexts = await page.evaluate(() => window.__qrTexts);
 const tokens = new Set(beforeTokens.map(item => item.qrToken));
 const decoded = [...new Set(qrTexts)].map(text => new URL(text));
-const testUrls = decoded.filter(url => url.origin === 'https://122.51.218.126' && decodeURIComponent(url.pathname) === '/PCO共享巡查.html' && tokens.has(url.searchParams.get('facility')));
+const testUrls = decoded.filter(url => url.origin === 'https://203.0.113.42' && decodeURIComponent(url.pathname) === '/PCO共享巡查.html' && tokens.has(url.searchParams.get('facility')));
 
 await stop(ipServer);
-const domainServer = start(31944, 'https://simax.xicopco.cn');
+const domainServer = start(31944, 'https://simax.example.org');
 await waitUp(domainServer);
 await signIn(domainServer.base);
 await page.evaluate(() => {
@@ -177,7 +177,7 @@ const report = {
 };
 writeFileSync(join(evidence, 'report.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
-if (officialBlocked !== publicMessage || previewBlocked !== 0 || page1 !== '1 / 7 页 · 28 枚 · 测试标签' || page7 !== '7 / 7 页 · 28 枚 · 测试标签' || pdfPages !== 7 || testUrls.length < 28 || report.localUrlCount !== 0 || officialStatus.includes('测试标签') || officialUrls[0]?.origin !== 'https://simax.xicopco.cn' || !unchanged) {
+if (officialBlocked !== publicMessage || previewBlocked !== 0 || page1 !== '1 / 7 页 · 28 枚 · 测试标签' || page7 !== '7 / 7 页 · 28 枚 · 测试标签' || pdfPages !== 7 || testUrls.length < 28 || report.localUrlCount !== 0 || officialStatus.includes('测试标签') || officialUrls[0]?.origin !== 'https://simax.example.org' || !unchanged) {
   throw new Error('label acceptance failed');
 }
 await browser.close();

@@ -9,17 +9,17 @@ import {sharedBackend} from '../backend.mjs';
 import {classifyLabelOrigin,publicIpLabelMessage} from '../label-origin.mjs';
 
 test('label origin classifies public IP, domain, and private addresses',()=>{
-  const ip=classifyLabelOrigin('https://122.51.218.126/');
+  const ip=classifyLabelOrigin('https://203.0.113.42/');
   assert.equal(ip.kind,'public-ip');
-  assert.equal(ip.origin,'https://122.51.218.126');
+  assert.equal(ip.origin,'https://203.0.113.42');
   assert.equal(ip.officialEligible,false);
   assert.equal(ip.testEligible,true);
   assert.equal(ip.reason,publicIpLabelMessage);
-  const domain=classifyLabelOrigin('https://simax.xicopco.cn');
+  const domain=classifyLabelOrigin('https://simax.example.org');
   assert.equal(domain.kind,'domain');
   assert.equal(domain.officialEligible,true);
   assert.equal(domain.testEligible,true);
-  for(const blocked of ['','http://122.51.218.126','https://127.0.0.1','https://localhost','https://192.168.1.8','https://10.0.0.5','https://172.16.0.4']){
+  for(const blocked of ['','http://203.0.113.42','https://127.0.0.1','https://localhost','https://192.168.1.8','https://10.0.0.5','https://172.16.0.4']){
     const row=classifyLabelOrigin(blocked);
     assert.equal(row.officialEligible,false,blocked);
     assert.equal(row.testEligible,false,blocked);
@@ -32,7 +32,7 @@ test('label API keeps facility tokens and separates test labels from official la
   const root=mkdtempSync(join(tmpdir(),'simax-label-origin-'));
   process.env.SIMAX_ADMIN_USER='admin_label';
   process.env.SIMAX_ADMIN_PASSWORD=randomUUID();
-  process.env.SIMAX_PUBLIC_ORIGIN='https://122.51.218.126';
+  process.env.SIMAX_PUBLIC_ORIGIN='https://203.0.113.42';
   const backend=sharedBackend(root);
   const password=process.env.SIMAX_ADMIN_PASSWORD;
   delete process.env.SIMAX_ADMIN_PASSWORD;
@@ -72,12 +72,12 @@ test('label API keeps facility tokens and separates test labels from official la
   assert.equal(batch.status,201);
   assert.equal(batch.value.official,false);
   assert.equal(batch.value.labelMode,'test');
-  assert.equal(batch.value.origin,'https://122.51.218.126');
-  process.env.SIMAX_PUBLIC_ORIGIN='https://simax.xicopco.cn';
+  assert.equal(batch.value.origin,'https://203.0.113.42');
+  process.env.SIMAX_PUBLIC_ORIGIN='https://simax.example.org';
   const official=await call('POST','labels',{customerId:customer.value.id,facilityIds:created.map(item=>item.id),mode:'official'},admin);
   assert.equal(official.status,201);
   assert.equal(official.value.official,true);
-  assert.equal(official.value.origin,'https://simax.xicopco.cn');
+  assert.equal(official.value.origin,'https://simax.example.org');
   for(const asset of created){
     const again=await call('GET','facilities/'+asset.id,undefined,admin);
     assert.equal(again.value.id,asset.id);
