@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {createReadStream} from 'node:fs';
 import {lstat,mkdir,readdir,readFile,realpath,statfs,writeFile,copyFile} from 'node:fs/promises';
@@ -7,7 +8,7 @@ import {DatabaseSync} from 'node:sqlite';
 
 export const database='simax.sqlite';
 export const format=1;
-export const systemVersion='Simax 1.0 / stage5-round6';
+export const systemVersion=readFileSync(new URL('../VERSION.txt',import.meta.url),'utf8').trim();
 export const idRule=/^(?:backup|pre_restore)_\d{8}_\d{6}_[a-f0-9]{12}$/;
 export const operationError=(message,status=422)=>Object.assign(new Error(message),{status});
 export const inside=(parent,path)=>{
